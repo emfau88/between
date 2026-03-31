@@ -1,10 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../../app/l10n/app_localizations.dart';
+import '../../../app/locale/app_locale_controller.dart';
+import '../../../app/router/app_router.dart';
 import '../../../shared/widgets/app_scaffold.dart';
 import '../../../shared/widgets/primary_button.dart';
-import 'locale_provider.dart';
 
 class SettingsScreen extends ConsumerWidget {
   const SettingsScreen({super.key});
@@ -22,14 +24,21 @@ class SettingsScreen extends ConsumerWidget {
           const SizedBox(height: 24),
           PrimaryButton(
             label: l10n.selectGerman,
-            onPressed: () =>
-                ref.read(localeProvider.notifier).state = const Locale('de'),
+            onPressed: () => ref
+                .read(appLocaleProvider.notifier)
+                .setLocale(const Locale('de')),
           ),
           const SizedBox(height: 12),
           PrimaryButton(
             label: l10n.selectEnglish,
-            onPressed: () =>
-                ref.read(localeProvider.notifier).state = const Locale('en'),
+            onPressed: () => ref
+                .read(appLocaleProvider.notifier)
+                .setLocale(const Locale('en')),
+          ),
+          const SizedBox(height: 12),
+          PrimaryButton(
+            label: l10n.legalTitle,
+            onPressed: () => context.goNamed(AppRoute.legal.name),
           ),
         ],
       ),

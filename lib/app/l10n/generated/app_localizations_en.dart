@@ -15,8 +15,19 @@ class AppLocalizationsEn extends AppLocalizations {
   String get homeTitle => 'Love Insight Scanner';
 
   @override
+  String get homeWelcomeTitle =>
+      'Start with one connection that is still on your mind.';
+
+  @override
   String get homeIntro =>
-      'A clean foundation for the relationship insight MVP.';
+      'Scan a relationship dynamic, revisit past insights, and keep the next step emotionally clear.';
+
+  @override
+  String get homePrimaryCardTitle => 'Create a new relationship insight';
+
+  @override
+  String get homePrimaryCardBody =>
+      'Use the next scan to check a crush, a situationship, an ex, or someone whose signals still feel mixed.';
 
   @override
   String get homePrimaryCta => 'Scan a new connection';
@@ -25,14 +36,80 @@ class AppLocalizationsEn extends AppLocalizations {
   String get homeSettingsCta => 'Open settings';
 
   @override
+  String get homeRecentSectionTitle => 'Recent insights';
+
+  @override
+  String get homeRecentUnlockedLabel => 'Unlocked report';
+
+  @override
+  String get homeRecentLockedLabel => 'Locked teaser';
+
+  @override
+  String get homeHistoryEmptyTitle => 'No saved connections yet';
+
+  @override
+  String get homeHistoryEmptyBody =>
+      'Your recent relationship insights will appear here after you complete your first scan.';
+
+  @override
+  String get homeHistoryLoadingLabel => 'Loading your recent insights...';
+
+  @override
+  String get homeHistoryErrorTitle => 'Recent insights are unavailable';
+
+  @override
+  String get homeHistoryErrorBody =>
+      'The placeholder history state could not be prepared. Try reopening the app shell.';
+
+  @override
+  String get scanPlaceholderTitle => 'New scan';
+
+  @override
+  String get scanPlaceholderBody =>
+      'The scan input flow will be built in the next block. This route is already wired so home navigation stays stable.';
+
+  @override
   String get placeholderLabel => 'Placeholder route';
+
+  @override
+  String get onboardingStepOne => 'Step 1 of 3';
+
+  @override
+  String get onboardingStepTwo => 'Step 2 of 3';
+
+  @override
+  String get onboardingStepThree => 'Step 3 of 3';
 
   @override
   String get onboardingIntroTitle => 'Relationship clarity, without the noise.';
 
   @override
   String get onboardingIntroBody =>
-      'This is the onboarding foundation for the MVP.';
+      'Get a focused relationship reading that feels personal, emotionally sharp, and easy to revisit.';
+
+  @override
+  String get onboardingIntroCardOneTitle => 'Personalized connection scans';
+
+  @override
+  String get onboardingIntroCardOneBody =>
+      'Start with two names and get a clean, guided reading instead of a generic horoscope feed.';
+
+  @override
+  String get onboardingIntroCardTwoTitle => 'Emotional clarity first';
+
+  @override
+  String get onboardingIntroCardTwoBody =>
+      'The app is built to help you notice attraction, tension, and mixed signals without endless noise.';
+
+  @override
+  String get onboardingIntroCardThreeTitle => 'Private and lightweight';
+
+  @override
+  String get onboardingIntroCardThreeBody =>
+      'Your early MVP data stays local on the device while the experience remains fast and focused.';
+
+  @override
+  String get continueLabel => 'Continue';
 
   @override
   String get disclaimerTitle => 'Entertainment and self-reflection';
@@ -42,11 +119,36 @@ class AppLocalizationsEn extends AppLocalizations {
       'This app is intended for entertainment and self-reflection. It does not replace professional psychological, medical, or legal advice.';
 
   @override
+  String get disclaimerCheckboxLabel =>
+      'I understand that this app is for entertainment and self-reflection.';
+
+  @override
+  String get disclaimerCheckboxHint =>
+      'You need to accept this before continuing.';
+
+  @override
+  String get acceptDisclaimerLabel => 'Accept and continue';
+
+  @override
   String get languageTitle => 'Choose your language';
 
   @override
   String get languageBody =>
-      'German and English are available from the first build.';
+      'Choose the language you want to use from the start. You can change it again later in settings.';
+
+  @override
+  String get languageGermanDescription =>
+      'Use the app interface and copy in German.';
+
+  @override
+  String get languageEnglishDescription =>
+      'Use the app interface and copy in English.';
+
+  @override
+  String get languageContinueHint => 'Pick one language to finish onboarding.';
+
+  @override
+  String get finishOnboardingLabel => 'Finish setup';
 
   @override
   String get settingsTitle => 'Settings';
@@ -54,6 +156,13 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get settingsBody =>
       'Language switching is wired at app level in this baseline.';
+
+  @override
+  String get legalTitle => 'Legal';
+
+  @override
+  String get legalBody =>
+      'Legal, support, and restore placeholders will stay simple until later blocks.';
 
   @override
   String get selectGerman => 'Deutsch';

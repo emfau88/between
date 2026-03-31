@@ -110,11 +110,29 @@ abstract class AppLocalizations {
   /// **'Love Insight Scanner'**
   String get homeTitle;
 
+  /// No description provided for @homeWelcomeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Start with one connection that is still on your mind.'**
+  String get homeWelcomeTitle;
+
   /// No description provided for @homeIntro.
   ///
   /// In en, this message translates to:
-  /// **'A clean foundation for the relationship insight MVP.'**
+  /// **'Scan a relationship dynamic, revisit past insights, and keep the next step emotionally clear.'**
   String get homeIntro;
+
+  /// No description provided for @homePrimaryCardTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Create a new relationship insight'**
+  String get homePrimaryCardTitle;
+
+  /// No description provided for @homePrimaryCardBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Use the next scan to check a crush, a situationship, an ex, or someone whose signals still feel mixed.'**
+  String get homePrimaryCardBody;
 
   /// No description provided for @homePrimaryCta.
   ///
@@ -128,11 +146,89 @@ abstract class AppLocalizations {
   /// **'Open settings'**
   String get homeSettingsCta;
 
+  /// No description provided for @homeRecentSectionTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Recent insights'**
+  String get homeRecentSectionTitle;
+
+  /// No description provided for @homeRecentUnlockedLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Unlocked report'**
+  String get homeRecentUnlockedLabel;
+
+  /// No description provided for @homeRecentLockedLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Locked teaser'**
+  String get homeRecentLockedLabel;
+
+  /// No description provided for @homeHistoryEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No saved connections yet'**
+  String get homeHistoryEmptyTitle;
+
+  /// No description provided for @homeHistoryEmptyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Your recent relationship insights will appear here after you complete your first scan.'**
+  String get homeHistoryEmptyBody;
+
+  /// No description provided for @homeHistoryLoadingLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading your recent insights...'**
+  String get homeHistoryLoadingLabel;
+
+  /// No description provided for @homeHistoryErrorTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Recent insights are unavailable'**
+  String get homeHistoryErrorTitle;
+
+  /// No description provided for @homeHistoryErrorBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The placeholder history state could not be prepared. Try reopening the app shell.'**
+  String get homeHistoryErrorBody;
+
+  /// No description provided for @scanPlaceholderTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'New scan'**
+  String get scanPlaceholderTitle;
+
+  /// No description provided for @scanPlaceholderBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The scan input flow will be built in the next block. This route is already wired so home navigation stays stable.'**
+  String get scanPlaceholderBody;
+
   /// No description provided for @placeholderLabel.
   ///
   /// In en, this message translates to:
   /// **'Placeholder route'**
   String get placeholderLabel;
+
+  /// No description provided for @onboardingStepOne.
+  ///
+  /// In en, this message translates to:
+  /// **'Step 1 of 3'**
+  String get onboardingStepOne;
+
+  /// No description provided for @onboardingStepTwo.
+  ///
+  /// In en, this message translates to:
+  /// **'Step 2 of 3'**
+  String get onboardingStepTwo;
+
+  /// No description provided for @onboardingStepThree.
+  ///
+  /// In en, this message translates to:
+  /// **'Step 3 of 3'**
+  String get onboardingStepThree;
 
   /// No description provided for @onboardingIntroTitle.
   ///
@@ -143,8 +239,50 @@ abstract class AppLocalizations {
   /// No description provided for @onboardingIntroBody.
   ///
   /// In en, this message translates to:
-  /// **'This is the onboarding foundation for the MVP.'**
+  /// **'Get a focused relationship reading that feels personal, emotionally sharp, and easy to revisit.'**
   String get onboardingIntroBody;
+
+  /// No description provided for @onboardingIntroCardOneTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Personalized connection scans'**
+  String get onboardingIntroCardOneTitle;
+
+  /// No description provided for @onboardingIntroCardOneBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Start with two names and get a clean, guided reading instead of a generic horoscope feed.'**
+  String get onboardingIntroCardOneBody;
+
+  /// No description provided for @onboardingIntroCardTwoTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Emotional clarity first'**
+  String get onboardingIntroCardTwoTitle;
+
+  /// No description provided for @onboardingIntroCardTwoBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The app is built to help you notice attraction, tension, and mixed signals without endless noise.'**
+  String get onboardingIntroCardTwoBody;
+
+  /// No description provided for @onboardingIntroCardThreeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Private and lightweight'**
+  String get onboardingIntroCardThreeTitle;
+
+  /// No description provided for @onboardingIntroCardThreeBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Your early MVP data stays local on the device while the experience remains fast and focused.'**
+  String get onboardingIntroCardThreeBody;
+
+  /// No description provided for @continueLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue'**
+  String get continueLabel;
 
   /// No description provided for @disclaimerTitle.
   ///
@@ -158,6 +296,24 @@ abstract class AppLocalizations {
   /// **'This app is intended for entertainment and self-reflection. It does not replace professional psychological, medical, or legal advice.'**
   String get disclaimerBody;
 
+  /// No description provided for @disclaimerCheckboxLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'I understand that this app is for entertainment and self-reflection.'**
+  String get disclaimerCheckboxLabel;
+
+  /// No description provided for @disclaimerCheckboxHint.
+  ///
+  /// In en, this message translates to:
+  /// **'You need to accept this before continuing.'**
+  String get disclaimerCheckboxHint;
+
+  /// No description provided for @acceptDisclaimerLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Accept and continue'**
+  String get acceptDisclaimerLabel;
+
   /// No description provided for @languageTitle.
   ///
   /// In en, this message translates to:
@@ -167,8 +323,32 @@ abstract class AppLocalizations {
   /// No description provided for @languageBody.
   ///
   /// In en, this message translates to:
-  /// **'German and English are available from the first build.'**
+  /// **'Choose the language you want to use from the start. You can change it again later in settings.'**
   String get languageBody;
+
+  /// No description provided for @languageGermanDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Use the app interface and copy in German.'**
+  String get languageGermanDescription;
+
+  /// No description provided for @languageEnglishDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Use the app interface and copy in English.'**
+  String get languageEnglishDescription;
+
+  /// No description provided for @languageContinueHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick one language to finish onboarding.'**
+  String get languageContinueHint;
+
+  /// No description provided for @finishOnboardingLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Finish setup'**
+  String get finishOnboardingLabel;
 
   /// No description provided for @settingsTitle.
   ///
@@ -181,6 +361,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Language switching is wired at app level in this baseline.'**
   String get settingsBody;
+
+  /// No description provided for @legalTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Legal'**
+  String get legalTitle;
+
+  /// No description provided for @legalBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Legal, support, and restore placeholders will stay simple until later blocks.'**
+  String get legalBody;
 
   /// No description provided for @selectGerman.
   ///

@@ -1,16 +1,66 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../features/home/presentation/home_scan_placeholder_screen.dart';
 import '../../features/home/presentation/home_screen.dart';
 import '../../features/onboarding/presentation/disclaimer_screen.dart';
 import '../../features/onboarding/presentation/language_screen.dart';
 import '../../features/onboarding/presentation/onboarding_intro_screen.dart';
+import '../../features/settings/presentation/legal_screen.dart';
 import '../../features/settings/presentation/settings_screen.dart';
+import '../startup/startup_flow.dart';
 
 final appRouterProvider = Provider<GoRouter>((ref) {
+  final onboardingGateStep = ref.watch(onboardingGateStepProvider);
+
   return GoRouter(
-    initialLocation: AppRoute.home.path,
+    initialLocation: AppRoute.startup.path,
+    redirect: (context, state) {
+      final location = state.matchedLocation;
+      final onboardingOnlyLocations = <String>{
+        AppRoute.startup.path,
+        AppRoute.onboardingIntro.path,
+        AppRoute.disclaimer.path,
+        AppRoute.language.path,
+      };
+
+      if (onboardingGateStep == OnboardingGateStep.consentRequired) {
+        if (location == AppRoute.startup.path) {
+          return AppRoute.onboardingIntro.path;
+        }
+
+        if (location == AppRoute.home.path ||
+            location == AppRoute.scan.path ||
+            location == AppRoute.settings.path ||
+            location == AppRoute.language.path) {
+          return AppRoute.onboardingIntro.path;
+        }
+      }
+
+      if (onboardingGateStep == OnboardingGateStep.languageRequired) {
+        if (location == AppRoute.startup.path ||
+            location == AppRoute.onboardingIntro.path ||
+            location == AppRoute.disclaimer.path ||
+            location == AppRoute.home.path ||
+            location == AppRoute.scan.path ||
+            location == AppRoute.settings.path) {
+          return AppRoute.language.path;
+        }
+      }
+
+      if (onboardingGateStep == OnboardingGateStep.complete &&
+          onboardingOnlyLocations.contains(location)) {
+        return AppRoute.home.path;
+      }
+
+      return null;
+    },
     routes: [
+      GoRoute(
+        path: AppRoute.startup.path,
+        name: AppRoute.startup.name,
+        builder: (context, state) => const OnboardingIntroScreen(),
+      ),
       GoRoute(
         path: AppRoute.onboardingIntro.path,
         name: AppRoute.onboardingIntro.name,
@@ -32,20 +82,33 @@ final appRouterProvider = Provider<GoRouter>((ref) {
         builder: (context, state) => const HomeScreen(),
       ),
       GoRoute(
+        path: AppRoute.scan.path,
+        name: AppRoute.scan.name,
+        builder: (context, state) => const HomeScanPlaceholderScreen(),
+      ),
+      GoRoute(
         path: AppRoute.settings.path,
         name: AppRoute.settings.name,
         builder: (context, state) => const SettingsScreen(),
+      ),
+      GoRoute(
+        path: AppRoute.legal.path,
+        name: AppRoute.legal.name,
+        builder: (context, state) => const LegalScreen(),
       ),
     ],
   );
 });
 
 enum AppRoute {
+  startup('/startup'),
   onboardingIntro('/onboarding'),
   disclaimer('/onboarding/disclaimer'),
   language('/onboarding/language'),
   home('/'),
-  settings('/settings');
+  scan('/scan'),
+  settings('/settings'),
+  legal('/settings/legal');
 
   const AppRoute(this.path);
 

@@ -1,26 +1,62 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../../app/l10n/app_localizations.dart';
+import '../../../app/router/app_router.dart';
 import '../../../shared/widgets/app_scaffold.dart';
+import '../../../shared/widgets/primary_button.dart';
+import 'onboarding_flow_controller.dart';
+import 'widgets/onboarding_stage_layout.dart';
 
-class DisclaimerScreen extends StatelessWidget {
+class DisclaimerScreen extends ConsumerWidget {
   const DisclaimerScreen({super.key});
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context)!;
+    final flowState = ref.watch(onboardingFlowProvider);
 
     return AppScaffold(
-      title: l10n.placeholderLabel,
-      body: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
+      title: l10n.disclaimerTitle,
+      body: OnboardingStageLayout(
+        stepLabel: l10n.onboardingStepTwo,
+        title: l10n.disclaimerTitle,
+        description: l10n.disclaimerBody,
         children: [
-          Text(
-            l10n.disclaimerTitle,
-            style: Theme.of(context).textTheme.headlineMedium,
+          Card(
+            child: CheckboxListTile(
+              value: flowState.hasAcceptedDisclaimerCheckbox,
+              onChanged: (value) {
+                ref
+                    .read(onboardingFlowProvider.notifier)
+                    .toggleDisclaimerAcceptance(value ?? false);
+              },
+              title: Text(l10n.disclaimerCheckboxLabel),
+              subtitle: Text(l10n.disclaimerCheckboxHint),
+              controlAffinity: ListTileControlAffinity.leading,
+            ),
           ),
           const SizedBox(height: 16),
-          Text(l10n.disclaimerBody),
+          PrimaryButton(
+            label: l10n.acceptDisclaimerLabel,
+            onPressed: flowState.canSubmitDisclaimer
+                ? () async {
+                    final success = await ref
+                        .read(onboardingFlowProvider.notifier)
+                        .submitDisclaimer();
+
+                    if (success && context.mounted) {
+                      context.goNamed(AppRoute.language.name);
+                    }
+                  }
+                : null,
+          ),
+          const SizedBox(height: 12),
+          PrimaryButton(
+            label: l10n.legalTitle,
+            onPressed: () => context.goNamed(AppRoute.legal.name),
+          ),
         ],
       ),
     );

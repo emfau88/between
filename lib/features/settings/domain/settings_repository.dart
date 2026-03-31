@@ -1,0 +1,17 @@
+import 'package:flutter/widgets.dart';
+
+import 'app_disclaimer.dart';
+
+abstract interface class SettingsRepository {
+  AppDisclaimer loadDisclaimer();
+
+  Future<void> acceptCurrentDisclaimer();
+
+  bool loadOnboardingCompleted();
+
+  Future<void> saveOnboardingCompleted(bool completed);
+
+  Locale? loadPreferredLocale();
+
+  Future<void> savePreferredLocale(Locale locale);
+}

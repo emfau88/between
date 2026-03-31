@@ -1,0 +1,81 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+
+import '../domain/app_disclaimer.dart';
+
+final sharedPreferencesProvider = Provider<SharedPreferences>((ref) {
+  throw UnimplementedError(
+    'SharedPreferences must be overridden at app start.',
+  );
+});
+
+final settingsLocalStorageProvider = Provider<SettingsLocalStorage>((ref) {
+  final sharedPreferences = ref.watch(sharedPreferencesProvider);
+  return SettingsLocalStorage(sharedPreferences);
+});
+
+class SettingsLocalStorage {
+  SettingsLocalStorage(this._sharedPreferences);
+
+  static const _disclaimerAcceptedKey = 'settings.disclaimer.accepted';
+  static const _disclaimerAcceptedAtKey = 'settings.disclaimer.accepted_at';
+  static const _disclaimerVersionKey = 'settings.disclaimer.version';
+  static const _onboardingCompletedKey = 'settings.onboarding.completed';
+  static const _localeLanguageCodeKey = 'settings.locale.language_code';
+
+  final SharedPreferences _sharedPreferences;
+
+  AppDisclaimer loadDisclaimer() {
+    final accepted =
+        _sharedPreferences.getBool(_disclaimerAcceptedKey) ?? false;
+    final version =
+        _sharedPreferences.getString(_disclaimerVersionKey) ??
+        AppDisclaimer.currentVersion;
+    final acceptedAtIso8601 = _sharedPreferences.getString(
+      _disclaimerAcceptedAtKey,
+    );
+
+    return AppDisclaimer(
+      version: version,
+      accepted: accepted,
+      acceptedAtIso8601: acceptedAtIso8601,
+    );
+  }
+
+  Future<void> saveDisclaimer(AppDisclaimer disclaimer) async {
+    await _sharedPreferences.setBool(
+      _disclaimerAcceptedKey,
+      disclaimer.accepted,
+    );
+    await _sharedPreferences.setString(
+      _disclaimerVersionKey,
+      disclaimer.version,
+    );
+
+    if (disclaimer.acceptedAtIso8601 == null) {
+      await _sharedPreferences.remove(_disclaimerAcceptedAtKey);
+      return;
+    }
+
+    await _sharedPreferences.setString(
+      _disclaimerAcceptedAtKey,
+      disclaimer.acceptedAtIso8601!,
+    );
+  }
+
+  bool loadOnboardingCompleted() {
+    return _sharedPreferences.getBool(_onboardingCompletedKey) ?? false;
+  }
+
+  Future<void> saveOnboardingCompleted(bool completed) {
+    return _sharedPreferences.setBool(_onboardingCompletedKey, completed);
+  }
+
+  String? loadPreferredLocaleLanguageCode() {
+    return _sharedPreferences.getString(_localeLanguageCodeKey);
+  }
+
+  Future<void> savePreferredLocaleLanguageCode(String languageCode) {
+    return _sharedPreferences.setString(_localeLanguageCodeKey, languageCode);
+  }
+}

@@ -2,8 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../features/settings/presentation/locale_provider.dart';
 import 'l10n/generated/app_localizations.dart';
+import 'locale/app_locale_controller.dart';
 import 'router/app_router.dart';
 import 'theme/app_theme.dart';
 
@@ -13,7 +13,7 @@ class LoveInsightScannerApp extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final router = ref.watch(appRouterProvider);
-    final locale = ref.watch(localeProvider);
+    final locale = ref.watch(appLocaleProvider);
 
     return MaterialApp.router(
       onGenerateTitle: (context) => AppLocalizations.of(context)!.appTitle,

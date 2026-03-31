@@ -1,0 +1,38 @@
+import 'package:flutter/material.dart';
+
+import '../../../../features/history/presentation/recent_history_provider.dart';
+
+class RecentHistoryPreviewCard extends StatelessWidget {
+  const RecentHistoryPreviewCard({
+    super.key,
+    required this.item,
+    required this.unlockedLabel,
+    required this.lockedLabel,
+  });
+
+  final RecentHistoryPreviewItem item;
+  final String unlockedLabel;
+  final String lockedLabel;
+
+  @override
+  Widget build(BuildContext context) {
+    return Card(
+      child: Padding(
+        padding: const EdgeInsets.all(16),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(item.title, style: Theme.of(context).textTheme.titleLarge),
+            const SizedBox(height: 8),
+            Text(item.subtitle),
+            const SizedBox(height: 12),
+            Text(
+              item.isUnlocked ? unlockedLabel : lockedLabel,
+              style: Theme.of(context).textTheme.labelLarge,
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
