@@ -180,7 +180,7 @@ void main() {
     expect(find.text('Settings'), findsWidgets);
   });
 
-  testWidgets('home CTA navigates to scan placeholder', (tester) async {
+  testWidgets('home CTA navigates to scan form', (tester) async {
     await pumpApp(
       tester,
       storedValues: {
@@ -195,12 +195,8 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('New scan'), findsWidgets);
-    expect(
-      find.text(
-        'The scan input flow will be built in the next block. This route is already wired so home navigation stays stable.',
-      ),
-      findsOneWidget,
-    );
+    expect(find.text('Your name'), findsOneWidget);
+    expect(find.text('Other person'), findsOneWidget);
   });
 
   testWidgets('home renders loading state from recent history provider', (

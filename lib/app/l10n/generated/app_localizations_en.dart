@@ -69,6 +69,88 @@ class AppLocalizationsEn extends AppLocalizations {
       'The scan input flow will be built in the next block. This route is already wired so home navigation stays stable.';
 
   @override
+  String get scanScreenTitle => 'New scan';
+
+  @override
+  String get scanScreenIntro =>
+      'Add the two people involved, then refine the connection with a few optional details.';
+
+  @override
+  String get scanYourNameLabel => 'Your name';
+
+  @override
+  String get scanOtherPersonLabel => 'Other person';
+
+  @override
+  String get scanYourBirthdayLabel => 'Your birthday (optional)';
+
+  @override
+  String get scanOtherBirthdayLabel => 'Other person\'s birthday (optional)';
+
+  @override
+  String get scanRelationshipTypeLabel => 'Relationship status';
+
+  @override
+  String get scanConcernLabel => 'What is on your mind right now?';
+
+  @override
+  String get scanOptionalSelectionLabel => 'Select if relevant';
+
+  @override
+  String get scanSubmitLabel => 'Generate insight';
+
+  @override
+  String get scanRequiredNameError => 'Please enter a name.';
+
+  @override
+  String get scanClearDateLabel => 'Clear';
+
+  @override
+  String get relationshipTypeTalkingStage => 'Talking stage';
+
+  @override
+  String get relationshipTypeSituationship => 'Situationship';
+
+  @override
+  String get relationshipTypeDating => 'Dating';
+
+  @override
+  String get relationshipTypeRelationship => 'Relationship';
+
+  @override
+  String get relationshipTypeBreakupEx => 'Ex / breakup';
+
+  @override
+  String get relationshipTypeCrush => 'Crush';
+
+  @override
+  String get relationshipTypeUndefined => 'Undefined';
+
+  @override
+  String get concernTrust => 'Trust';
+
+  @override
+  String get concernMixedSignals => 'Mixed signals';
+
+  @override
+  String get concernFuturePotential => 'Future';
+
+  @override
+  String get concernCommitment => 'Commitment';
+
+  @override
+  String get concernEmotionalDistance => 'Emotional distance';
+
+  @override
+  String get concernReunion => 'Reunion';
+
+  @override
+  String get concernRedFlags => 'Red flags';
+
+  @override
+  String get concernGeneral => 'General';
+
+  @override
   String get placeholderLabel => 'Placeholder route';
 
   @override

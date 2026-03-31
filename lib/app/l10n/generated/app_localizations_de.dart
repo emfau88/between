@@ -70,6 +70,89 @@ class AppLocalizationsDe extends AppLocalizations {
       'Der Scan-Input-Flow wird im naechsten Block gebaut. Diese Route ist bereits verbunden, damit die Home-Navigation stabil bleibt.';
 
   @override
+  String get scanScreenTitle => 'Neuer Scan';
+
+  @override
+  String get scanScreenIntro =>
+      'Fuege die beiden beteiligten Personen hinzu und verfeinere die Verbindung danach mit ein paar optionalen Angaben.';
+
+  @override
+  String get scanYourNameLabel => 'Dein Name';
+
+  @override
+  String get scanOtherPersonLabel => 'Andere Person';
+
+  @override
+  String get scanYourBirthdayLabel => 'Dein Geburtstag (optional)';
+
+  @override
+  String get scanOtherBirthdayLabel =>
+      'Geburtstag der anderen Person (optional)';
+
+  @override
+  String get scanRelationshipTypeLabel => 'Beziehungsstatus';
+
+  @override
+  String get scanConcernLabel => 'Was beschaeftigt dich gerade?';
+
+  @override
+  String get scanOptionalSelectionLabel => 'Falls relevant auswaehlen';
+
+  @override
+  String get scanSubmitLabel => 'Insight erstellen';
+
+  @override
+  String get scanRequiredNameError => 'Bitte gib einen Namen ein.';
+
+  @override
+  String get scanClearDateLabel => 'Entfernen';
+
+  @override
+  String get relationshipTypeTalkingStage => 'Kennenlernphase';
+
+  @override
+  String get relationshipTypeSituationship => 'Situationship';
+
+  @override
+  String get relationshipTypeDating => 'Dating';
+
+  @override
+  String get relationshipTypeRelationship => 'Beziehung';
+
+  @override
+  String get relationshipTypeBreakupEx => 'Ex / Trennung';
+
+  @override
+  String get relationshipTypeCrush => 'Crush';
+
+  @override
+  String get relationshipTypeUndefined => 'Unklar';
+
+  @override
+  String get concernTrust => 'Vertrauen';
+
+  @override
+  String get concernMixedSignals => 'Gemischte Signale';
+
+  @override
+  String get concernFuturePotential => 'Zukunft';
+
+  @override
+  String get concernCommitment => 'Commitment';
+
+  @override
+  String get concernEmotionalDistance => 'Emotionale Distanz';
+
+  @override
+  String get concernReunion => 'Wiedersehen';
+
+  @override
+  String get concernRedFlags => 'Red Flags';
+
+  @override
+  String get concernGeneral => 'Allgemein';
+
+  @override
   String get placeholderLabel => 'Platzhalter-Route';
 
   @override

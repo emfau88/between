@@ -1,0 +1,95 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+
+import '../domain/current_concern.dart';
+import '../domain/relationship_type.dart';
+import '../domain/scan_input.dart';
+import '../domain/scan_input_sanitizer.dart';
+import '../domain/scan_input_validator.dart';
+import 'scanner_form_state.dart';
+
+final scanInputSanitizerProvider = Provider<ScanInputSanitizer>((ref) {
+  return const ScanInputSanitizer();
+});
+
+final scanInputValidatorProvider = Provider<ScanInputValidator>((ref) {
+  return const ScanInputValidator();
+});
+
+final scannerFormProvider =
+    NotifierProvider.autoDispose<ScannerFormController, ScannerFormState>(
+      ScannerFormController.new,
+    );
+
+class ScannerFormController extends AutoDisposeNotifier<ScannerFormState> {
+  @override
+  ScannerFormState build() {
+    return const ScannerFormState();
+  }
+
+  void updatePersonAName(String value) {
+    final sanitized = ref.read(scanInputSanitizerProvider).sanitizeName(value);
+    _updateInput(state.input.copyWith(personAName: sanitized));
+  }
+
+  void updatePersonBName(String value) {
+    final sanitized = ref.read(scanInputSanitizerProvider).sanitizeName(value);
+    _updateInput(state.input.copyWith(personBName: sanitized));
+  }
+
+  void updatePersonABirthday(DateTime? value) {
+    _updateInput(
+      state.input.copyWith(
+        personABirthday: value,
+        clearPersonABirthday: value == null,
+      ),
+    );
+  }
+
+  void updatePersonBBirthday(DateTime? value) {
+    _updateInput(
+      state.input.copyWith(
+        personBBirthday: value,
+        clearPersonBBirthday: value == null,
+      ),
+    );
+  }
+
+  void updateRelationshipType(RelationshipType? value) {
+    _updateInput(
+      state.input.copyWith(
+        relationshipType: value,
+        clearRelationshipType: value == null,
+      ),
+    );
+  }
+
+  void updateCurrentConcern(CurrentConcern? value) {
+    _updateInput(
+      state.input.copyWith(
+        currentConcern: value,
+        clearCurrentConcern: value == null,
+      ),
+    );
+  }
+
+  bool submit() {
+    final validationResult = ref
+        .read(scanInputValidatorProvider)
+        .validate(state.input);
+
+    state = state.copyWith(
+      validationResult: validationResult,
+      hasSubmitted: true,
+    );
+
+    return validationResult.isValid;
+  }
+
+  void _updateInput(ScanInput input) {
+    final validationResult = state.showErrors
+        ? ref.read(scanInputValidatorProvider).validate(input)
+        : state.validationResult;
+
+    state = state.copyWith(input: input, validationResult: validationResult);
+  }
+}

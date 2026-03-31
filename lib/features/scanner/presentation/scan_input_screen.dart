@@ -1,0 +1,175 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+
+import '../../../app/l10n/app_localizations.dart';
+import '../../../shared/widgets/app_scaffold.dart';
+import '../../../shared/widgets/primary_button.dart';
+import '../domain/scan_input_validator.dart';
+import 'scanner_form_provider.dart';
+import 'scanner_form_state.dart';
+import 'widgets/current_concern_selector.dart';
+import 'widgets/relationship_type_selector.dart';
+import 'widgets/scanner_date_field.dart';
+import 'widgets/scanner_name_fields_section.dart';
+
+class ScanInputScreen extends ConsumerStatefulWidget {
+  const ScanInputScreen({super.key});
+
+  @override
+  ConsumerState<ScanInputScreen> createState() => _ScanInputScreenState();
+}
+
+class _ScanInputScreenState extends ConsumerState<ScanInputScreen> {
+  late final TextEditingController _personAController;
+  late final TextEditingController _personBController;
+
+  @override
+  void initState() {
+    super.initState();
+    _personAController = TextEditingController();
+    _personBController = TextEditingController();
+  }
+
+  @override
+  void dispose() {
+    _personAController.dispose();
+    _personBController.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    final formState = ref.watch(scannerFormProvider);
+    final controller = ref.read(scannerFormProvider.notifier);
+    final input = formState.input;
+
+    _syncControllers(input.personAName, input.personBName);
+
+    return AppScaffold(
+      title: l10n.scanScreenTitle,
+      body: SingleChildScrollView(
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              l10n.scanScreenIntro,
+              style: Theme.of(context).textTheme.bodyLarge,
+            ),
+            const SizedBox(height: 24),
+            ScannerNameFieldsSection(
+              personAController: _personAController,
+              personBController: _personBController,
+              personAErrorText: _errorTextFor(
+                l10n,
+                formState,
+                ScanInputField.personAName,
+              ),
+              personBErrorText: _errorTextFor(
+                l10n,
+                formState,
+                ScanInputField.personBName,
+              ),
+              personALabel: l10n.scanYourNameLabel,
+              personBLabel: l10n.scanOtherPersonLabel,
+              onPersonAChanged: controller.updatePersonAName,
+              onPersonBChanged: controller.updatePersonBName,
+            ),
+            const SizedBox(height: 24),
+            ScannerDateField(
+              label: l10n.scanYourBirthdayLabel,
+              localeName: Localizations.localeOf(context).toLanguageTag(),
+              clearLabel: l10n.scanClearDateLabel,
+              value: input.personABirthday,
+              onSelectDate: () => _selectDate(
+                initialDate: input.personABirthday,
+                onSelected: controller.updatePersonABirthday,
+              ),
+              onClear: () => controller.updatePersonABirthday(null),
+            ),
+            const SizedBox(height: 16),
+            ScannerDateField(
+              label: l10n.scanOtherBirthdayLabel,
+              localeName: Localizations.localeOf(context).toLanguageTag(),
+              clearLabel: l10n.scanClearDateLabel,
+              value: input.personBBirthday,
+              onSelectDate: () => _selectDate(
+                initialDate: input.personBBirthday,
+                onSelected: controller.updatePersonBBirthday,
+              ),
+              onClear: () => controller.updatePersonBBirthday(null),
+            ),
+            const SizedBox(height: 16),
+            RelationshipTypeSelector(
+              value: input.relationshipType,
+              onChanged: controller.updateRelationshipType,
+            ),
+            const SizedBox(height: 16),
+            CurrentConcernSelector(
+              value: input.currentConcern,
+              onChanged: controller.updateCurrentConcern,
+            ),
+            const SizedBox(height: 24),
+            PrimaryButton(
+              label: l10n.scanSubmitLabel,
+              onPressed: controller.submit,
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  String? _errorTextFor(
+    AppLocalizations l10n,
+    ScannerFormState state,
+    ScanInputField field,
+  ) {
+    if (!state.showErrors) {
+      return null;
+    }
+
+    final error = state.validationResult.errorFor(field);
+    if (error == null) {
+      return null;
+    }
+
+    switch (error) {
+      case ScanValidationError.required:
+        return l10n.scanRequiredNameError;
+    }
+  }
+
+  Future<void> _selectDate({
+    required DateTime? initialDate,
+    required ValueChanged<DateTime?> onSelected,
+  }) async {
+    final now = DateTime.now();
+    final pickedDate = await showDatePicker(
+      context: context,
+      initialDate: initialDate ?? DateTime(now.year - 25),
+      firstDate: DateTime(1900),
+      lastDate: now,
+    );
+
+    if (pickedDate != null) {
+      onSelected(pickedDate);
+    }
+  }
+
+  void _syncControllers(String personAName, String personBName) {
+    if (_personAController.text != personAName) {
+      _personAController.value = _personAController.value.copyWith(
+        text: personAName,
+        selection: TextSelection.collapsed(offset: personAName.length),
+      );
+    }
+
+    if (_personBController.text != personBName) {
+      _personBController.value = _personBController.value.copyWith(
+        text: personBName,
+        selection: TextSelection.collapsed(offset: personBName.length),
+      );
+    }
+  }
+}

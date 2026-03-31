@@ -206,6 +206,168 @@ abstract class AppLocalizations {
   /// **'The scan input flow will be built in the next block. This route is already wired so home navigation stays stable.'**
   String get scanPlaceholderBody;
 
+  /// No description provided for @scanScreenTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'New scan'**
+  String get scanScreenTitle;
+
+  /// No description provided for @scanScreenIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Add the two people involved, then refine the connection with a few optional details.'**
+  String get scanScreenIntro;
+
+  /// No description provided for @scanYourNameLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Your name'**
+  String get scanYourNameLabel;
+
+  /// No description provided for @scanOtherPersonLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Other person'**
+  String get scanOtherPersonLabel;
+
+  /// No description provided for @scanYourBirthdayLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Your birthday (optional)'**
+  String get scanYourBirthdayLabel;
+
+  /// No description provided for @scanOtherBirthdayLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Other person\'s birthday (optional)'**
+  String get scanOtherBirthdayLabel;
+
+  /// No description provided for @scanRelationshipTypeLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Relationship status'**
+  String get scanRelationshipTypeLabel;
+
+  /// No description provided for @scanConcernLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'What is on your mind right now?'**
+  String get scanConcernLabel;
+
+  /// No description provided for @scanOptionalSelectionLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Select if relevant'**
+  String get scanOptionalSelectionLabel;
+
+  /// No description provided for @scanSubmitLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Generate insight'**
+  String get scanSubmitLabel;
+
+  /// No description provided for @scanRequiredNameError.
+  ///
+  /// In en, this message translates to:
+  /// **'Please enter a name.'**
+  String get scanRequiredNameError;
+
+  /// No description provided for @scanClearDateLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear'**
+  String get scanClearDateLabel;
+
+  /// No description provided for @relationshipTypeTalkingStage.
+  ///
+  /// In en, this message translates to:
+  /// **'Talking stage'**
+  String get relationshipTypeTalkingStage;
+
+  /// No description provided for @relationshipTypeSituationship.
+  ///
+  /// In en, this message translates to:
+  /// **'Situationship'**
+  String get relationshipTypeSituationship;
+
+  /// No description provided for @relationshipTypeDating.
+  ///
+  /// In en, this message translates to:
+  /// **'Dating'**
+  String get relationshipTypeDating;
+
+  /// No description provided for @relationshipTypeRelationship.
+  ///
+  /// In en, this message translates to:
+  /// **'Relationship'**
+  String get relationshipTypeRelationship;
+
+  /// No description provided for @relationshipTypeBreakupEx.
+  ///
+  /// In en, this message translates to:
+  /// **'Ex / breakup'**
+  String get relationshipTypeBreakupEx;
+
+  /// No description provided for @relationshipTypeCrush.
+  ///
+  /// In en, this message translates to:
+  /// **'Crush'**
+  String get relationshipTypeCrush;
+
+  /// No description provided for @relationshipTypeUndefined.
+  ///
+  /// In en, this message translates to:
+  /// **'Undefined'**
+  String get relationshipTypeUndefined;
+
+  /// No description provided for @concernTrust.
+  ///
+  /// In en, this message translates to:
+  /// **'Trust'**
+  String get concernTrust;
+
+  /// No description provided for @concernMixedSignals.
+  ///
+  /// In en, this message translates to:
+  /// **'Mixed signals'**
+  String get concernMixedSignals;
+
+  /// No description provided for @concernFuturePotential.
+  ///
+  /// In en, this message translates to:
+  /// **'Future'**
+  String get concernFuturePotential;
+
+  /// No description provided for @concernCommitment.
+  ///
+  /// In en, this message translates to:
+  /// **'Commitment'**
+  String get concernCommitment;
+
+  /// No description provided for @concernEmotionalDistance.
+  ///
+  /// In en, this message translates to:
+  /// **'Emotional distance'**
+  String get concernEmotionalDistance;
+
+  /// No description provided for @concernReunion.
+  ///
+  /// In en, this message translates to:
+  /// **'Reunion'**
+  String get concernReunion;
+
+  /// No description provided for @concernRedFlags.
+  ///
+  /// In en, this message translates to:
+  /// **'Red flags'**
+  String get concernRedFlags;
+
+  /// No description provided for @concernGeneral.
+  ///
+  /// In en, this message translates to:
+  /// **'General'**
+  String get concernGeneral;
+
   /// No description provided for @placeholderLabel.
   ///
   /// In en, this message translates to:

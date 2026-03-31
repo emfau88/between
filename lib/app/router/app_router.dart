@@ -1,11 +1,11 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
-import '../../features/home/presentation/home_scan_placeholder_screen.dart';
 import '../../features/home/presentation/home_screen.dart';
 import '../../features/onboarding/presentation/disclaimer_screen.dart';
 import '../../features/onboarding/presentation/language_screen.dart';
 import '../../features/onboarding/presentation/onboarding_intro_screen.dart';
+import '../../features/scanner/presentation/scan_input_screen.dart';
 import '../../features/settings/presentation/legal_screen.dart';
 import '../../features/settings/presentation/settings_screen.dart';
 import '../startup/startup_flow.dart';
@@ -84,7 +84,7 @@ final appRouterProvider = Provider<GoRouter>((ref) {
       GoRoute(
         path: AppRoute.scan.path,
         name: AppRoute.scan.name,
-        builder: (context, state) => const HomeScanPlaceholderScreen(),
+        builder: (context, state) => const ScanInputScreen(),
       ),
       GoRoute(
         path: AppRoute.settings.path,
