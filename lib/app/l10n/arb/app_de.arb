@@ -1,0 +1,19 @@
+{
+  "@@locale": "de",
+  "appTitle": "Love Insight Scanner",
+  "homeTitle": "Love Insight Scanner",
+  "homeIntro": "Ein sauberes Fundament fuer die Relationship-Insight-MVP.",
+  "homePrimaryCta": "Neue Verbindung scannen",
+  "homeSettingsCta": "Einstellungen oeffnen",
+  "placeholderLabel": "Platzhalter-Route",
+  "onboardingIntroTitle": "Beziehungsklarheit ohne unnoetigen Ballast.",
+  "onboardingIntroBody": "Das ist das Onboarding-Fundament fuer die MVP.",
+  "disclaimerTitle": "Unterhaltung und Selbstreflexion",
+  "disclaimerBody": "Diese App dient der Unterhaltung und Selbstreflexion. Sie ersetzt keine professionelle psychologische, medizinische oder rechtliche Beratung.",
+  "languageTitle": "Sprache waehlen",
+  "languageBody": "Deutsch und Englisch sind ab dem ersten Build verfuegbar.",
+  "settingsTitle": "Einstellungen",
+  "settingsBody": "Die Sprachumschaltung ist in diesem Grundgeruest auf App-Ebene verbunden.",
+  "selectGerman": "Deutsch",
+  "selectEnglish": "English"
+}
