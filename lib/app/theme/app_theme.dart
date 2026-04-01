@@ -29,7 +29,7 @@ abstract final class AppTheme {
       useMaterial3: true,
       brightness: Brightness.dark,
       colorScheme: scheme,
-      scaffoldBackgroundColor: AppColors.background,
+      scaffoldBackgroundColor: const Color(0xFF080412),
       textTheme: textTheme,
       appBarTheme: AppBarTheme(
         centerTitle: false,
@@ -45,7 +45,8 @@ abstract final class AppTheme {
       cardTheme: CardThemeData(
         elevation: 0,
         margin: EdgeInsets.zero,
-        color: AppColors.cardBackground,
+        color: const Color(0x14FFFFFF),
+        shadowColor: Colors.transparent,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(20),
           side: const BorderSide(color: AppColors.cardBorder, width: 0.5),
@@ -87,7 +88,7 @@ abstract final class AppTheme {
           elevation: 0,
         ),
       ),
-      canvasColor: AppColors.background,
+      canvasColor: const Color(0xFF080412),
       splashFactory: InkRipple.splashFactory,
       checkboxTheme: CheckboxThemeData(
         fillColor: WidgetStateProperty.resolveWith((states) {

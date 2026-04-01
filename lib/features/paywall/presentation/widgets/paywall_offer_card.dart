@@ -29,7 +29,9 @@ class PaywallOfferCard extends StatelessWidget {
     final colorScheme = Theme.of(context).colorScheme;
 
     return Card(
-      color: AppColors.cardBackground,
+      color: Colors.transparent,
+      shadowColor: Colors.transparent,
+      elevation: 0,
       shape: RoundedRectangleBorder(
         side: BorderSide(
           color: selected ? colorScheme.primary : colorScheme.outlineVariant,
@@ -61,7 +63,7 @@ class PaywallOfferCard extends StatelessWidget {
                         vertical: 6,
                       ),
                       decoration: BoxDecoration(
-                        color: colorScheme.primaryContainer,
+                        color: AppColors.cardBackground,
                         borderRadius: BorderRadius.circular(999),
                         border: Border.all(
                           color: AppColors.cardBorder,

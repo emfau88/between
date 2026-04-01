@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 
+import '../../../../app/theme/app_colors.dart';
+
 class ScannerDateField extends StatelessWidget {
   const ScannerDateField({
     super.key,
@@ -26,6 +28,13 @@ class ScannerDateField extends StatelessWidget {
         : DateFormat.yMMMd(localeName).format(value!);
 
     return Card(
+      color: Colors.transparent,
+      shadowColor: Colors.transparent,
+      elevation: 0,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(20),
+        side: const BorderSide(color: AppColors.cardBorder, width: 0.5),
+      ),
       child: Padding(
         padding: const EdgeInsets.all(16),
         child: Column(

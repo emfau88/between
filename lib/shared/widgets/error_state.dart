@@ -9,6 +9,9 @@ class ErrorState extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Card(
+      color: Colors.transparent,
+      shadowColor: Colors.transparent,
+      elevation: 0,
       child: Padding(
         padding: const EdgeInsets.all(20),
         child: Column(

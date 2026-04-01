@@ -4,7 +4,6 @@ import 'package:go_router/go_router.dart';
 
 import '../../../app/l10n/app_localizations.dart';
 import '../../../app/router/app_router.dart';
-import '../../../shared/widgets/app_background.dart';
 import '../../../shared/widgets/app_scaffold.dart';
 import '../../../shared/widgets/empty_state.dart';
 import '../../../shared/widgets/primary_button.dart';
@@ -40,100 +39,95 @@ class PaywallScreen extends ConsumerWidget {
           }
         },
       ),
-      body: AppBackground(
-        overlayOpacity: 0.65,
-        child: draft == null
-            ? EmptyState(
-                title: l10n.resultsDraftMissingTitle,
-                body: l10n.resultsDraftMissingBody,
-              )
-            : SingleChildScrollView(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    PaywallHeroCard(
-                      title: l10n.paywallHeadline,
-                      body: l10n.paywallBody,
-                      relevanceText: l10n.paywallRelevanceText(
-                        draft.input.personAName,
-                        draft.input.personBName,
-                      ),
+      body: draft == null
+          ? EmptyState(
+              title: l10n.resultsDraftMissingTitle,
+              body: l10n.resultsDraftMissingBody,
+            )
+          : SingleChildScrollView(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  PaywallHeroCard(
+                    title: l10n.paywallHeadline,
+                    body: l10n.paywallBody,
+                    relevanceText: l10n.paywallRelevanceText(
+                      draft.input.personAName,
+                      draft.input.personBName,
                     ),
-                    const SizedBox(height: 16),
-                    for (final offer in offers) ...[
-                      PaywallOfferCard(
-                        title: _titleFor(l10n, offer),
-                        priceLabel: offer.priceLabel,
-                        billingPeriodLabel: _billingPeriodFor(l10n, offer),
-                        subtitle: _subtitleFor(l10n, offer),
-                        selected:
-                            (selectedOfferId ??
-                                _defaultSelectedOfferId(offers)) ==
-                            offer.id,
-                        isRecommended: offer.isRecommended,
-                        recommendedLabel: offer.isRecommended
-                            ? l10n.paywallRecommendedBadge
-                            : null,
-                        onTap: () {
-                          ref
-                                  .read(selectedPaywallOfferIdProvider.notifier)
-                                  .state =
-                              offer.id;
-                        },
-                      ),
-                      const SizedBox(height: 12),
-                    ],
-                    PrimaryButton(
-                      label: _ctaLabelFor(
-                        l10n,
-                        _selectedOffer(offers, selectedOfferId),
-                      ),
-                      onPressed: entitlement.isUnlocking
-                          ? null
-                          : () async {
-                              final selectedOffer = _selectedOffer(
-                                offers,
-                                selectedOfferId,
-                              );
-
-                              ref
-                                  .read(entitlementProvider.notifier)
-                                  .setUnlocking(true);
-
-                              try {
-                                final savedScan = await ref
-                                    .read(premiumUnlockControllerProvider)
-                                    .unlockCurrentDraft(
-                                      offerId: selectedOffer.id,
-                                      locale: Localizations.localeOf(context),
-                                    );
-
-                                if (savedScan != null && context.mounted) {
-                                  context.goNamed(AppRoute.premiumReport.name);
-                                }
-                              } finally {
-                                ref
-                                    .read(entitlementProvider.notifier)
-                                    .setUnlocking(false);
-                              }
-                            },
-                    ),
-                    const SizedBox(height: 8),
-                    PaywallRestoreEntry(
-                      label: entitlement.isRestoring
-                          ? l10n.paywallRestoreInProgressLabel
-                          : l10n.paywallRestoreLabel,
-                      isLoading: entitlement.isRestoring,
-                      onPressed: () {
+                  ),
+                  const SizedBox(height: 16),
+                  for (final offer in offers) ...[
+                    PaywallOfferCard(
+                      title: _titleFor(l10n, offer),
+                      priceLabel: offer.priceLabel,
+                      billingPeriodLabel: _billingPeriodFor(l10n, offer),
+                      subtitle: _subtitleFor(l10n, offer),
+                      selected:
+                          (selectedOfferId ??
+                              _defaultSelectedOfferId(offers)) ==
+                          offer.id,
+                      isRecommended: offer.isRecommended,
+                      recommendedLabel: offer.isRecommended
+                          ? l10n.paywallRecommendedBadge
+                          : null,
+                      onTap: () {
                         ref
-                            .read(entitlementProvider.notifier)
-                            .restorePurchases();
+                                .read(selectedPaywallOfferIdProvider.notifier)
+                                .state =
+                            offer.id;
                       },
                     ),
+                    const SizedBox(height: 12),
                   ],
-                ),
+                  PrimaryButton(
+                    label: _ctaLabelFor(
+                      l10n,
+                      _selectedOffer(offers, selectedOfferId),
+                    ),
+                    onPressed: entitlement.isUnlocking
+                        ? null
+                        : () async {
+                            final selectedOffer = _selectedOffer(
+                              offers,
+                              selectedOfferId,
+                            );
+
+                            ref
+                                .read(entitlementProvider.notifier)
+                                .setUnlocking(true);
+
+                            try {
+                              final savedScan = await ref
+                                  .read(premiumUnlockControllerProvider)
+                                  .unlockCurrentDraft(
+                                    offerId: selectedOffer.id,
+                                    locale: Localizations.localeOf(context),
+                                  );
+
+                              if (savedScan != null && context.mounted) {
+                                context.goNamed(AppRoute.premiumReport.name);
+                              }
+                            } finally {
+                              ref
+                                  .read(entitlementProvider.notifier)
+                                  .setUnlocking(false);
+                            }
+                          },
+                  ),
+                  const SizedBox(height: 8),
+                  PaywallRestoreEntry(
+                    label: entitlement.isRestoring
+                        ? l10n.paywallRestoreInProgressLabel
+                        : l10n.paywallRestoreLabel,
+                    isLoading: entitlement.isRestoring,
+                    onPressed: () {
+                      ref.read(entitlementProvider.notifier).restorePurchases();
+                    },
+                  ),
+                ],
               ),
-      ),
+            ),
     );
   }
 

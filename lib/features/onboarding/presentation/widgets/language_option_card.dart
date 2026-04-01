@@ -21,7 +21,16 @@ class LanguageOptionCard extends StatelessWidget {
     final colorScheme = Theme.of(context).colorScheme;
 
     return Card(
-      color: selected ? colorScheme.primaryContainer : AppColors.cardBackground,
+      color: selected ? colorScheme.primaryContainer : Colors.transparent,
+      shadowColor: Colors.transparent,
+      elevation: 0,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(20),
+        side: BorderSide(
+          color: selected ? colorScheme.primary : AppColors.cardBorder,
+          width: selected ? 1 : 0.5,
+        ),
+      ),
       child: InkWell(
         borderRadius: BorderRadius.circular(20),
         onTap: onTap,

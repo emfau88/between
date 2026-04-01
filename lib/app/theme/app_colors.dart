@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
 abstract final class AppColors {
-  static const background = Color(0xFF0D0515);
+  static const background = Color(0xFF080412);
   static const cardBackground = Color(0x0FFFFFFF);
   static const cardBorder = Color(0x1AFFFFFF);
   static const primaryAccent = Color(0xFFC084F5);
