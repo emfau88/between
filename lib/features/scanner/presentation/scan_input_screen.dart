@@ -74,7 +74,7 @@ class _ScanInputScreenState extends ConsumerState<ScanInputScreen> {
               l10n.scanScreenIntro,
               style: Theme.of(context).textTheme.bodyLarge,
             ),
-            const SizedBox(height: 24),
+            const SizedBox(height: 28),
             ScannerNameFieldsSection(
               personAController: _personAController,
               personBController: _personBController,
@@ -93,7 +93,7 @@ class _ScanInputScreenState extends ConsumerState<ScanInputScreen> {
               onPersonAChanged: controller.updatePersonAName,
               onPersonBChanged: controller.updatePersonBName,
             ),
-            const SizedBox(height: 24),
+            const SizedBox(height: 28),
             ScannerDateField(
               label: l10n.scanYourBirthdayLabel,
               localeName: Localizations.localeOf(context).toLanguageTag(),
@@ -105,7 +105,7 @@ class _ScanInputScreenState extends ConsumerState<ScanInputScreen> {
               ),
               onClear: () => controller.updatePersonABirthday(null),
             ),
-            const SizedBox(height: 16),
+            const SizedBox(height: 18),
             ScannerDateField(
               label: l10n.scanOtherBirthdayLabel,
               localeName: Localizations.localeOf(context).toLanguageTag(),
@@ -117,20 +117,20 @@ class _ScanInputScreenState extends ConsumerState<ScanInputScreen> {
               ),
               onClear: () => controller.updatePersonBBirthday(null),
             ),
-            const SizedBox(height: 16),
+            const SizedBox(height: 28),
             CurrentConcernSelector(
               value: input.currentConcern,
               onChanged: controller.updateCurrentConcern,
             ),
-            const SizedBox(height: 16),
+            const SizedBox(height: 20),
             RelationshipTypeSelector(
               value: input.relationshipType,
               onChanged: controller.updateRelationshipType,
             ),
             if (input.relationshipType == RelationshipType.crush) ...[
-              const SizedBox(height: 16),
+              const SizedBox(height: 22),
               Padding(
-                padding: const EdgeInsets.only(top: 8, bottom: 4),
+                padding: const EdgeInsets.only(bottom: 10),
                 child: Text(
                   l10n.scanSettingQuestionsLabel,
                   style: const TextStyle(
@@ -155,9 +155,9 @@ class _ScanInputScreenState extends ConsumerState<ScanInputScreen> {
               ),
             ],
             if (input.relationshipType == RelationshipType.talkingStage) ...[
-              const SizedBox(height: 16),
+              const SizedBox(height: 22),
               Padding(
-                padding: const EdgeInsets.only(top: 8, bottom: 4),
+                padding: const EdgeInsets.only(bottom: 10),
                 child: Text(
                   l10n.scanSettingQuestionsLabel,
                   style: const TextStyle(
@@ -184,9 +184,9 @@ class _ScanInputScreenState extends ConsumerState<ScanInputScreen> {
               ),
             ],
             if (input.relationshipType == RelationshipType.situationship) ...[
-              const SizedBox(height: 16),
+              const SizedBox(height: 22),
               Padding(
-                padding: const EdgeInsets.only(top: 8, bottom: 4),
+                padding: const EdgeInsets.only(bottom: 10),
                 child: Text(
                   l10n.scanSettingQuestionsLabel,
                   style: const TextStyle(
@@ -213,9 +213,9 @@ class _ScanInputScreenState extends ConsumerState<ScanInputScreen> {
               ),
             ],
             if (input.relationshipType == RelationshipType.breakupEx) ...[
-              const SizedBox(height: 16),
+              const SizedBox(height: 22),
               Padding(
-                padding: const EdgeInsets.only(top: 8, bottom: 4),
+                padding: const EdgeInsets.only(bottom: 10),
                 child: Text(
                   l10n.scanSettingQuestionsLabel,
                   style: const TextStyle(
@@ -240,9 +240,9 @@ class _ScanInputScreenState extends ConsumerState<ScanInputScreen> {
               ),
             ],
             if (input.relationshipType == RelationshipType.relationship) ...[
-              const SizedBox(height: 16),
+              const SizedBox(height: 22),
               Padding(
-                padding: const EdgeInsets.only(top: 8, bottom: 4),
+                padding: const EdgeInsets.only(bottom: 10),
                 child: Text(
                   l10n.scanSettingQuestionsLabel,
                   style: const TextStyle(
@@ -268,7 +268,7 @@ class _ScanInputScreenState extends ConsumerState<ScanInputScreen> {
                     controller.updateRelationshipDirection,
               ),
             ],
-            const SizedBox(height: 24),
+            const SizedBox(height: 32),
             PrimaryButton(
               label: l10n.scanSubmitLabel,
               onPressed: () {

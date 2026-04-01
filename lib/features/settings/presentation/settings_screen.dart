@@ -17,6 +17,16 @@ class SettingsScreen extends ConsumerWidget {
 
     return AppScaffold(
       title: l10n.settingsTitle,
+      leading: IconButton(
+        icon: const Icon(Icons.arrow_back_ios_new),
+        onPressed: () {
+          if (context.canPop()) {
+            context.pop();
+          } else {
+            context.goNamed(AppRoute.home.name);
+          }
+        },
+      ),
       body: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [

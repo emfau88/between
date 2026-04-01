@@ -45,7 +45,7 @@ class SituationshipQuestionsSection extends StatelessWidget {
           labelBuilder: (value) => value.localizedLabel(l10n),
           onChanged: onSituationshipClarityChanged,
         ),
-        const SizedBox(height: 20),
+        const SizedBox(height: 24),
         ScanChipQuestion<CommitmentAvoidance>(
           label: l10n.situationshipCommitmentAvoidanceQuestion,
           options: CommitmentAvoidance.values,
@@ -53,7 +53,7 @@ class SituationshipQuestionsSection extends StatelessWidget {
           labelBuilder: (value) => value.localizedLabel(l10n),
           onChanged: onCommitmentAvoidanceChanged,
         ),
-        const SizedBox(height: 20),
+        const SizedBox(height: 24),
         ScanChipQuestion<EmotionalBalance>(
           label: l10n.situationshipEmotionalBalanceQuestion,
           options: EmotionalBalance.values,
@@ -61,7 +61,7 @@ class SituationshipQuestionsSection extends StatelessWidget {
           labelBuilder: (value) => value.localizedLabel(l10n),
           onChanged: onEmotionalBalanceChanged,
         ),
-        const SizedBox(height: 20),
+        const SizedBox(height: 24),
         ScanChipQuestion<StayReason>(
           label: l10n.situationshipStayReasonQuestion,
           options: StayReason.values,
@@ -69,7 +69,7 @@ class SituationshipQuestionsSection extends StatelessWidget {
           labelBuilder: (value) => value.localizedLabel(l10n),
           onChanged: onStayReasonChanged,
         ),
-        const SizedBox(height: 20),
+        const SizedBox(height: 24),
         ScanChipQuestion<SituationshipDirection>(
           label: l10n.situationshipDirectionQuestion,
           options: SituationshipDirection.values,

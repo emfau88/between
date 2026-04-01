@@ -45,7 +45,7 @@ class TalkingStageQuestionsSection extends StatelessWidget {
           labelBuilder: (value) => value.localizedLabel(l10n),
           onChanged: onContactInitiativeChanged,
         ),
-        const SizedBox(height: 20),
+        const SizedBox(height: 24),
         ScanChipQuestion<InterestQuality>(
           label: l10n.talkingStageInterestQualityQuestion,
           options: InterestQuality.values,
@@ -53,7 +53,7 @@ class TalkingStageQuestionsSection extends StatelessWidget {
           labelBuilder: (value) => value.localizedLabel(l10n),
           onChanged: onInterestQualityChanged,
         ),
-        const SizedBox(height: 20),
+        const SizedBox(height: 24),
         ScanChipQuestion<ContactConsistency>(
           label: l10n.talkingStageContactConsistencyQuestion,
           options: ContactConsistency.values,
@@ -61,7 +61,7 @@ class TalkingStageQuestionsSection extends StatelessWidget {
           labelBuilder: (value) => value.localizedLabel(l10n),
           onChanged: onContactConsistencyChanged,
         ),
-        const SizedBox(height: 20),
+        const SizedBox(height: 24),
         ScanChipQuestion<TalkingStageBlockade>(
           label: l10n.talkingStageBlockadeQuestion,
           options: TalkingStageBlockade.values,
@@ -69,7 +69,7 @@ class TalkingStageQuestionsSection extends StatelessWidget {
           labelBuilder: (value) => value.localizedLabel(l10n),
           onChanged: onTalkingStageBlockadeChanged,
         ),
-        const SizedBox(height: 20),
+        const SizedBox(height: 24),
         ScanChipQuestion<TalkingStageDirection>(
           label: l10n.talkingStageDirectionQuestion,
           options: TalkingStageDirection.values,

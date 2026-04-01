@@ -45,7 +45,7 @@ class BreakupQuestionsSection extends StatelessWidget {
           labelBuilder: (value) => value.localizedLabel(l10n),
           onChanged: onBreakupInitiativeChanged,
         ),
-        const SizedBox(height: 20),
+        const SizedBox(height: 24),
         ScanChipQuestion<BreakupContact>(
           label: l10n.breakupContactQuestion,
           options: BreakupContact.values,
@@ -53,7 +53,7 @@ class BreakupQuestionsSection extends StatelessWidget {
           labelBuilder: (value) => value.localizedLabel(l10n),
           onChanged: onBreakupContactChanged,
         ),
-        const SizedBox(height: 20),
+        const SizedBox(height: 24),
         ScanChipQuestion<BreakupUnresolved>(
           label: l10n.breakupUnresolvedQuestion,
           options: BreakupUnresolved.values,
@@ -61,7 +61,7 @@ class BreakupQuestionsSection extends StatelessWidget {
           labelBuilder: (value) => value.localizedLabel(l10n),
           onChanged: onBreakupUnresolvedChanged,
         ),
-        const SizedBox(height: 20),
+        const SizedBox(height: 24),
         ScanChipQuestion<BreakupEmotionalStand>(
           label: l10n.breakupEmotionalStandQuestion,
           options: BreakupEmotionalStand.values,
@@ -69,7 +69,7 @@ class BreakupQuestionsSection extends StatelessWidget {
           labelBuilder: (value) => value.localizedLabel(l10n),
           onChanged: onBreakupEmotionalStandChanged,
         ),
-        const SizedBox(height: 20),
+        const SizedBox(height: 24),
         ScanChipQuestion<BreakupDirection>(
           label: l10n.breakupDirectionQuestion,
           options: BreakupDirection.values,

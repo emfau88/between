@@ -45,7 +45,7 @@ class CrushQuestionsSection extends StatelessWidget {
           labelBuilder: (value) => value.localizedLabel(l10n),
           onChanged: onContactFrequencyChanged,
         ),
-        const SizedBox(height: 20),
+        const SizedBox(height: 24),
         ScanChipQuestion<PersonReaction>(
           label: l10n.crushPersonReactionQuestion,
           options: PersonReaction.values,
@@ -53,7 +53,7 @@ class CrushQuestionsSection extends StatelessWidget {
           labelBuilder: (value) => value.localizedLabel(l10n),
           onChanged: onPersonReactionChanged,
         ),
-        const SizedBox(height: 20),
+        const SizedBox(height: 24),
         ScanChipQuestion<SignalClarity>(
           label: l10n.crushSignalClarityQuestion,
           options: SignalClarity.values,
@@ -61,7 +61,7 @@ class CrushQuestionsSection extends StatelessWidget {
           labelBuilder: (value) => value.localizedLabel(l10n),
           onChanged: onSignalClarityChanged,
         ),
-        const SizedBox(height: 20),
+        const SizedBox(height: 24),
         ScanChipQuestion<BlockadeType>(
           label: l10n.crushBlockadeTypeQuestion,
           options: BlockadeType.values,
@@ -69,7 +69,7 @@ class CrushQuestionsSection extends StatelessWidget {
           labelBuilder: (value) => value.localizedLabel(l10n),
           onChanged: onBlockadeTypeChanged,
         ),
-        const SizedBox(height: 20),
+        const SizedBox(height: 24),
         ScanChipQuestion<SituationDirection>(
           label: l10n.crushSituationDirectionQuestion,
           options: SituationDirection.values,
