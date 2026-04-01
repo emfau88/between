@@ -260,6 +260,126 @@ abstract class AppLocalizations {
   /// **'Select if relevant'**
   String get scanOptionalSelectionLabel;
 
+  /// No description provided for @crushContactFrequencyQuestion.
+  ///
+  /// In en, this message translates to:
+  /// **'How much contact is there?'**
+  String get crushContactFrequencyQuestion;
+
+  /// No description provided for @crushContactFrequencyNone.
+  ///
+  /// In en, this message translates to:
+  /// **'None'**
+  String get crushContactFrequencyNone;
+
+  /// No description provided for @crushContactFrequencyOccasional.
+  ///
+  /// In en, this message translates to:
+  /// **'Occasional'**
+  String get crushContactFrequencyOccasional;
+
+  /// No description provided for @crushContactFrequencyRegular.
+  ///
+  /// In en, this message translates to:
+  /// **'Regular'**
+  String get crushContactFrequencyRegular;
+
+  /// No description provided for @crushPersonReactionQuestion.
+  ///
+  /// In en, this message translates to:
+  /// **'How does the person react when you meet?'**
+  String get crushPersonReactionQuestion;
+
+  /// No description provided for @crushPersonReactionNoReaction.
+  ///
+  /// In en, this message translates to:
+  /// **'Barely any reaction'**
+  String get crushPersonReactionNoReaction;
+
+  /// No description provided for @crushPersonReactionFriendlyNeutral.
+  ///
+  /// In en, this message translates to:
+  /// **'Friendly but neutral'**
+  String get crushPersonReactionFriendlyNeutral;
+
+  /// No description provided for @crushPersonReactionNoticeablyDifferent.
+  ///
+  /// In en, this message translates to:
+  /// **'Noticeably different than with others'**
+  String get crushPersonReactionNoticeablyDifferent;
+
+  /// No description provided for @crushSignalClarityQuestion.
+  ///
+  /// In en, this message translates to:
+  /// **'Has the person given any signal?'**
+  String get crushSignalClarityQuestion;
+
+  /// No description provided for @crushSignalClarityNothing.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing noticeable'**
+  String get crushSignalClarityNothing;
+
+  /// No description provided for @crushSignalClarityAmbiguous.
+  ///
+  /// In en, this message translates to:
+  /// **'Ambiguous'**
+  String get crushSignalClarityAmbiguous;
+
+  /// No description provided for @crushSignalClarityClearlyPositive.
+  ///
+  /// In en, this message translates to:
+  /// **'Clearly positive'**
+  String get crushSignalClarityClearlyPositive;
+
+  /// No description provided for @crushBlockadeTypeQuestion.
+  ///
+  /// In en, this message translates to:
+  /// **'What is blocking you right now?'**
+  String get crushBlockadeTypeQuestion;
+
+  /// No description provided for @crushBlockadeTypeBarelyKnow.
+  ///
+  /// In en, this message translates to:
+  /// **'I barely know the person'**
+  String get crushBlockadeTypeBarelyKnow;
+
+  /// No description provided for @crushBlockadeTypeUnclearStanding.
+  ///
+  /// In en, this message translates to:
+  /// **'I do not know how they feel about me'**
+  String get crushBlockadeTypeUnclearStanding;
+
+  /// No description provided for @crushBlockadeTypeSelfHesitation.
+  ///
+  /// In en, this message translates to:
+  /// **'I do not dare to make a move'**
+  String get crushBlockadeTypeSelfHesitation;
+
+  /// No description provided for @crushSituationDirectionQuestion.
+  ///
+  /// In en, this message translates to:
+  /// **'How is the situation developing right now?'**
+  String get crushSituationDirectionQuestion;
+
+  /// No description provided for @crushSituationDirectionNotMoving.
+  ///
+  /// In en, this message translates to:
+  /// **'Not moving at all'**
+  String get crushSituationDirectionNotMoving;
+
+  /// No description provided for @crushSituationDirectionHardToRead.
+  ///
+  /// In en, this message translates to:
+  /// **'Hard to read'**
+  String get crushSituationDirectionHardToRead;
+
+  /// No description provided for @crushSituationDirectionSlowlyMoving.
+  ///
+  /// In en, this message translates to:
+  /// **'Slowly moving'**
+  String get crushSituationDirectionSlowlyMoving;
+
   /// No description provided for @scanSubmitLabel.
   ///
   /// In en, this message translates to:
@@ -344,6 +464,24 @@ abstract class AppLocalizations {
   /// **'Unlock full insight'**
   String get resultsUnlockCta;
 
+  /// No description provided for @premiumReportTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Premium insight'**
+  String get premiumReportTitle;
+
+  /// No description provided for @premiumReportMissingTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No premium report is ready'**
+  String get premiumReportMissingTitle;
+
+  /// No description provided for @premiumReportMissingBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Complete the unlock flow first so the premium report has content to show.'**
+  String get premiumReportMissingBody;
+
   /// No description provided for @paywallTitle.
   ///
   /// In en, this message translates to:
@@ -362,11 +500,47 @@ abstract class AppLocalizations {
   /// **'This shell keeps the paywall entry clean while billing stays out of scope for this block.'**
   String get paywallBody;
 
+  /// No description provided for @paywallRelevanceText.
+  ///
+  /// In en, this message translates to:
+  /// **'This offer is prepared for {personA} and {personB}.'**
+  String paywallRelevanceText(Object personA, Object personB);
+
+  /// No description provided for @paywallSingleUnlockTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Single insight unlock'**
+  String get paywallSingleUnlockTitle;
+
+  /// No description provided for @paywallSingleUnlockSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Best if you only want this one relationship read right now.'**
+  String get paywallSingleUnlockSubtitle;
+
   /// No description provided for @paywallSingleUnlockLabel.
   ///
   /// In en, this message translates to:
   /// **'Unlock this insight'**
   String get paywallSingleUnlockLabel;
+
+  /// No description provided for @paywallSubscriptionTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Unlimited relationship insights'**
+  String get paywallSubscriptionTitle;
+
+  /// No description provided for @paywallSubscriptionSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Better if you want ongoing clarity across multiple scans.'**
+  String get paywallSubscriptionSubtitle;
+
+  /// No description provided for @paywallSubscriptionPeriodLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'per month'**
+  String get paywallSubscriptionPeriodLabel;
 
   /// No description provided for @paywallUnlimitedLabel.
   ///
@@ -374,11 +548,23 @@ abstract class AppLocalizations {
   /// **'Get unlimited insights'**
   String get paywallUnlimitedLabel;
 
+  /// No description provided for @paywallRecommendedBadge.
+  ///
+  /// In en, this message translates to:
+  /// **'Recommended'**
+  String get paywallRecommendedBadge;
+
   /// No description provided for @paywallRestoreLabel.
   ///
   /// In en, this message translates to:
   /// **'Restore purchases'**
   String get paywallRestoreLabel;
+
+  /// No description provided for @paywallRestoreInProgressLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Restoring purchases...'**
+  String get paywallRestoreInProgressLabel;
 
   /// No description provided for @relationshipTypeTalkingStage.
   ///

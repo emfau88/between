@@ -1,17 +1,30 @@
 class PricingConfig {
-  const PricingConfig({
-    required this.singleReportPriceLabel,
-    required this.subscriptionPriceLabel,
-    required this.recommendedPlanId,
-  });
+  const PricingConfig({required this.plans, required this.recommendedPlanId});
 
-  final String singleReportPriceLabel;
-  final String subscriptionPriceLabel;
+  final List<StaticPricingPlan> plans;
   final String recommendedPlanId;
 
   static const PricingConfig baseline = PricingConfig(
-    singleReportPriceLabel: '3.99',
-    subscriptionPriceLabel: '9.99',
+    plans: [
+      StaticPricingPlan(id: 'single_unlock', priceLabel: 'EUR 3.99'),
+      StaticPricingPlan(
+        id: 'monthly_subscription',
+        priceLabel: 'EUR 9.99',
+        billingPeriodLabel: 'per month',
+      ),
+    ],
     recommendedPlanId: 'monthly_subscription',
   );
+}
+
+class StaticPricingPlan {
+  const StaticPricingPlan({
+    required this.id,
+    required this.priceLabel,
+    this.billingPeriodLabel,
+  });
+
+  final String id;
+  final String priceLabel;
+  final String? billingPeriodLabel;
 }

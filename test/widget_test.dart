@@ -1,9 +1,18 @@
+import 'dart:async';
+import 'dart:convert';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:love_insight_scanner/app/app.dart';
 import 'package:love_insight_scanner/app/router/app_router.dart';
+import 'package:love_insight_scanner/features/history/domain/saved_scan.dart';
 import 'package:love_insight_scanner/features/history/presentation/recent_history_provider.dart';
+import 'package:love_insight_scanner/features/results/domain/insight_teaser.dart';
+import 'package:love_insight_scanner/features/results/domain/premium_insight_report.dart';
+import 'package:love_insight_scanner/features/results/domain/premium_insight_section.dart';
+import 'package:love_insight_scanner/features/results/domain/signal_profile.dart';
+import 'package:love_insight_scanner/features/scanner/domain/scan_input.dart';
 import 'package:love_insight_scanner/features/settings/data/settings_local_storage.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -164,6 +173,26 @@ void main() {
     expect(find.text('No saved connections yet'), findsOneWidget);
   });
 
+  testWidgets('home recent history preview reflects latest saved item', (
+    tester,
+  ) async {
+    await pumpApp(
+      tester,
+      storedValues: {
+        'settings.disclaimer.accepted': true,
+        'settings.disclaimer.version': 'v1',
+        'settings.onboarding.completed': true,
+        'history.saved_scans': jsonEncode([
+          _savedScan(title: 'Anna', other: 'Ben').toJson(),
+        ]),
+      },
+    );
+
+    expect(find.text('Anna x Ben'), findsOneWidget);
+    expect(find.text('Unlocked report'), findsOneWidget);
+    expect(find.text('Core dynamic body'), findsOneWidget);
+  });
+
   testWidgets('home settings action opens settings screen', (tester) async {
     await pumpApp(
       tester,
@@ -210,7 +239,9 @@ void main() {
         'settings.onboarding.completed': true,
       },
       overrides: [
-        recentHistoryProvider.overrideWith((ref) => const AsyncValue.loading()),
+        recentHistoryProvider.overrideWith(
+          (ref) => Completer<List<RecentHistoryPreviewItem>>().future,
+        ),
       ],
       settle: false,
     );
@@ -229,9 +260,9 @@ void main() {
         'settings.onboarding.completed': true,
       },
       overrides: [
-        recentHistoryProvider.overrideWith(
-          (ref) => AsyncValue.error(Exception('stub error'), StackTrace.empty),
-        ),
+        recentHistoryProvider.overrideWith((ref) async {
+          throw Exception('stub error');
+        }),
       ],
     );
 
@@ -250,4 +281,45 @@ void main() {
     expect(find.text('Relationship clarity, without the noise.'), findsWidgets);
     expect(find.text('New scan'), findsNothing);
   });
+}
+
+SavedScan _savedScan({required String title, required String other}) {
+  return SavedScan(
+    id: 'saved-1',
+    timestampIso8601: '2026-03-01T00:00:00.000Z',
+    localeCode: 'en',
+    input: ScanInput(personAName: title, personBName: other),
+    signalProfile: const SignalProfile(
+      seed: 1,
+      generatorVersion: 'mvp_v1',
+      attraction: 80,
+      emotionalAlignment: 65,
+      tension: 70,
+      trustFriction: 55,
+      futurePull: 74,
+      imbalance: 40,
+    ),
+    teaser: const InsightTeaser(
+      generatorVersion: 'mvp_v1',
+      headline: 'Teaser headline',
+      tensionLine: 'Tension',
+      potentialLine: 'Potential',
+      lockedHook: 'Hook',
+    ),
+    premiumUnlocked: true,
+    premiumReport: const PremiumInsightReport(
+      generatorVersion: 'mvp_v1',
+      coreDynamic: PremiumInsightSection(
+        title: 'Core dynamic',
+        body: 'Core dynamic body',
+      ),
+      attractionGlue: PremiumInsightSection(title: 'Attraction', body: 'Body'),
+      friction: PremiumInsightSection(title: 'Friction', body: 'Body'),
+      hiddenImbalance: PremiumInsightSection(title: 'Imbalance', body: 'Body'),
+      timingOutlook: PremiumInsightSection(title: 'Timing', body: 'Body'),
+      guidance: PremiumInsightSection(title: 'Guidance', body: 'Body'),
+      redGreenSummary: PremiumInsightSection(title: 'Summary', body: 'Body'),
+    ),
+    generatorVersion: 'mvp_v1',
+  );
 }

@@ -7,6 +7,16 @@ class InsightTeaser {
     required this.lockedHook,
   });
 
+  factory InsightTeaser.fromJson(Map<String, dynamic> json) {
+    return InsightTeaser(
+      generatorVersion: json['generatorVersion'] as String,
+      headline: json['headline'] as String,
+      tensionLine: json['tensionLine'] as String,
+      potentialLine: json['potentialLine'] as String,
+      lockedHook: json['lockedHook'] as String,
+    );
+  }
+
   final String generatorVersion;
   final String headline;
   final String tensionLine;
@@ -35,4 +45,14 @@ class InsightTeaser {
     potentialLine,
     lockedHook,
   );
+
+  Map<String, dynamic> toJson() {
+    return {
+      'generatorVersion': generatorVersion,
+      'headline': headline,
+      'tensionLine': tensionLine,
+      'potentialLine': potentialLine,
+      'lockedHook': lockedHook,
+    };
+  }
 }

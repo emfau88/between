@@ -1,9 +1,24 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-final recentHistoryProvider =
-    Provider<AsyncValue<List<RecentHistoryPreviewItem>>>((ref) {
-      return const AsyncValue.data([]);
-    });
+import '../domain/history_repository_provider.dart';
+
+final recentHistoryProvider = FutureProvider<List<RecentHistoryPreviewItem>>((
+  ref,
+) async {
+  final scans = await ref.watch(historyRepositoryProvider).loadSavedScans();
+
+  return scans
+      .map(
+        (scan) => RecentHistoryPreviewItem(
+          title: '${scan.input.personAName} x ${scan.input.personBName}',
+          subtitle: scan.premiumUnlocked
+              ? scan.premiumReport?.coreDynamic.body ?? scan.teaser.headline
+              : scan.teaser.headline,
+          isUnlocked: scan.premiumUnlocked,
+        ),
+      )
+      .toList(growable: false);
+});
 
 class RecentHistoryPreviewItem {
   const RecentHistoryPreviewItem({

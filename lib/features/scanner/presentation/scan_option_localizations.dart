@@ -1,4 +1,5 @@
 import '../../../app/l10n/app_localizations.dart';
+import '../domain/crush_signal_enums.dart';
 import '../domain/current_concern.dart';
 import '../domain/relationship_type.dart';
 
@@ -19,6 +20,71 @@ extension RelationshipTypeLocalization on RelationshipType {
         return l10n.relationshipTypeCrush;
       case RelationshipType.undefined:
         return l10n.relationshipTypeUndefined;
+    }
+  }
+}
+
+extension ContactFrequencyLocalization on ContactFrequency {
+  String localizedLabel(AppLocalizations l10n) {
+    switch (this) {
+      case ContactFrequency.none:
+        return l10n.crushContactFrequencyNone;
+      case ContactFrequency.occasional:
+        return l10n.crushContactFrequencyOccasional;
+      case ContactFrequency.regular:
+        return l10n.crushContactFrequencyRegular;
+    }
+  }
+}
+
+extension PersonReactionLocalization on PersonReaction {
+  String localizedLabel(AppLocalizations l10n) {
+    switch (this) {
+      case PersonReaction.noReaction:
+        return l10n.crushPersonReactionNoReaction;
+      case PersonReaction.friendlyNeutral:
+        return l10n.crushPersonReactionFriendlyNeutral;
+      case PersonReaction.noticeablyDifferent:
+        return l10n.crushPersonReactionNoticeablyDifferent;
+    }
+  }
+}
+
+extension SignalClarityLocalization on SignalClarity {
+  String localizedLabel(AppLocalizations l10n) {
+    switch (this) {
+      case SignalClarity.nothing:
+        return l10n.crushSignalClarityNothing;
+      case SignalClarity.ambiguous:
+        return l10n.crushSignalClarityAmbiguous;
+      case SignalClarity.clearlyPositive:
+        return l10n.crushSignalClarityClearlyPositive;
+    }
+  }
+}
+
+extension BlockadeTypeLocalization on BlockadeType {
+  String localizedLabel(AppLocalizations l10n) {
+    switch (this) {
+      case BlockadeType.barelyKnow:
+        return l10n.crushBlockadeTypeBarelyKnow;
+      case BlockadeType.unclearStanding:
+        return l10n.crushBlockadeTypeUnclearStanding;
+      case BlockadeType.selfHesitation:
+        return l10n.crushBlockadeTypeSelfHesitation;
+    }
+  }
+}
+
+extension SituationDirectionLocalization on SituationDirection {
+  String localizedLabel(AppLocalizations l10n) {
+    switch (this) {
+      case SituationDirection.notMoving:
+        return l10n.crushSituationDirectionNotMoving;
+      case SituationDirection.hardToRead:
+        return l10n.crushSituationDirectionHardToRead;
+      case SituationDirection.slowlyMoving:
+        return l10n.crushSituationDirectionSlowlyMoving;
     }
   }
 }

@@ -6,9 +6,11 @@ import '../../../app/l10n/app_localizations.dart';
 import '../../../app/router/app_router.dart';
 import '../../../shared/widgets/app_scaffold.dart';
 import '../../../shared/widgets/primary_button.dart';
+import '../domain/relationship_type.dart';
 import '../domain/scan_input_validator.dart';
 import 'scanner_form_provider.dart';
 import 'scanner_form_state.dart';
+import 'widgets/crush_questions_section.dart';
 import 'widgets/current_concern_selector.dart';
 import 'widgets/relationship_type_selector.dart';
 import 'widgets/scanner_date_field.dart';
@@ -111,6 +113,22 @@ class _ScanInputScreenState extends ConsumerState<ScanInputScreen> {
               value: input.currentConcern,
               onChanged: controller.updateCurrentConcern,
             ),
+            if (input.relationshipType == RelationshipType.crush) ...[
+              const SizedBox(height: 16),
+              CrushQuestionsSection(
+                contactFrequency: input.contactFrequency,
+                personReaction: input.personReaction,
+                signalClarity: input.signalClarity,
+                blockadeType: input.blockadeType,
+                situationDirection: input.situationDirection,
+                onContactFrequencyChanged: controller.updateContactFrequency,
+                onPersonReactionChanged: controller.updatePersonReaction,
+                onSignalClarityChanged: controller.updateSignalClarity,
+                onBlockadeTypeChanged: controller.updateBlockadeType,
+                onSituationDirectionChanged:
+                    controller.updateSituationDirection,
+              ),
+            ],
             const SizedBox(height: 24),
             PrimaryButton(
               label: l10n.scanSubmitLabel,

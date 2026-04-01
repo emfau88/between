@@ -6,6 +6,7 @@ import '../../features/onboarding/presentation/disclaimer_screen.dart';
 import '../../features/onboarding/presentation/language_screen.dart';
 import '../../features/onboarding/presentation/onboarding_intro_screen.dart';
 import '../../features/paywall/presentation/paywall_screen.dart';
+import '../../features/results/presentation/premium_report_screen.dart';
 import '../../features/results/presentation/teaser_result_screen.dart';
 import '../../features/scanner/presentation/scan_input_screen.dart';
 import '../../features/settings/presentation/legal_screen.dart';
@@ -35,6 +36,7 @@ final appRouterProvider = Provider<GoRouter>((ref) {
             location == AppRoute.scan.path ||
             location == AppRoute.results.path ||
             location == AppRoute.paywall.path ||
+            location == AppRoute.premiumReport.path ||
             location == AppRoute.settings.path ||
             location == AppRoute.language.path) {
           return AppRoute.onboardingIntro.path;
@@ -49,6 +51,7 @@ final appRouterProvider = Provider<GoRouter>((ref) {
             location == AppRoute.scan.path ||
             location == AppRoute.results.path ||
             location == AppRoute.paywall.path ||
+            location == AppRoute.premiumReport.path ||
             location == AppRoute.settings.path) {
           return AppRoute.language.path;
         }
@@ -103,6 +106,11 @@ final appRouterProvider = Provider<GoRouter>((ref) {
         builder: (context, state) => const PaywallScreen(),
       ),
       GoRoute(
+        path: AppRoute.premiumReport.path,
+        name: AppRoute.premiumReport.name,
+        builder: (context, state) => const PremiumReportScreen(),
+      ),
+      GoRoute(
         path: AppRoute.settings.path,
         name: AppRoute.settings.name,
         builder: (context, state) => const SettingsScreen(),
@@ -125,6 +133,7 @@ enum AppRoute {
   scan('/scan'),
   results('/results'),
   paywall('/paywall'),
+  premiumReport('/report'),
   settings('/settings'),
   legal('/settings/legal');
 

@@ -97,6 +97,70 @@ class AppLocalizationsEn extends AppLocalizations {
   String get scanOptionalSelectionLabel => 'Select if relevant';
 
   @override
+  String get crushContactFrequencyQuestion => 'How much contact is there?';
+
+  @override
+  String get crushContactFrequencyNone => 'None';
+
+  @override
+  String get crushContactFrequencyOccasional => 'Occasional';
+
+  @override
+  String get crushContactFrequencyRegular => 'Regular';
+
+  @override
+  String get crushPersonReactionQuestion =>
+      'How does the person react when you meet?';
+
+  @override
+  String get crushPersonReactionNoReaction => 'Barely any reaction';
+
+  @override
+  String get crushPersonReactionFriendlyNeutral => 'Friendly but neutral';
+
+  @override
+  String get crushPersonReactionNoticeablyDifferent =>
+      'Noticeably different than with others';
+
+  @override
+  String get crushSignalClarityQuestion => 'Has the person given any signal?';
+
+  @override
+  String get crushSignalClarityNothing => 'Nothing noticeable';
+
+  @override
+  String get crushSignalClarityAmbiguous => 'Ambiguous';
+
+  @override
+  String get crushSignalClarityClearlyPositive => 'Clearly positive';
+
+  @override
+  String get crushBlockadeTypeQuestion => 'What is blocking you right now?';
+
+  @override
+  String get crushBlockadeTypeBarelyKnow => 'I barely know the person';
+
+  @override
+  String get crushBlockadeTypeUnclearStanding =>
+      'I do not know how they feel about me';
+
+  @override
+  String get crushBlockadeTypeSelfHesitation => 'I do not dare to make a move';
+
+  @override
+  String get crushSituationDirectionQuestion =>
+      'How is the situation developing right now?';
+
+  @override
+  String get crushSituationDirectionNotMoving => 'Not moving at all';
+
+  @override
+  String get crushSituationDirectionHardToRead => 'Hard to read';
+
+  @override
+  String get crushSituationDirectionSlowlyMoving => 'Slowly moving';
+
+  @override
   String get scanSubmitLabel => 'Generate insight';
 
   @override
@@ -143,6 +207,16 @@ class AppLocalizationsEn extends AppLocalizations {
   String get resultsUnlockCta => 'Unlock full insight';
 
   @override
+  String get premiumReportTitle => 'Premium insight';
+
+  @override
+  String get premiumReportMissingTitle => 'No premium report is ready';
+
+  @override
+  String get premiumReportMissingBody =>
+      'Complete the unlock flow first so the premium report has content to show.';
+
+  @override
   String get paywallTitle => 'Unlock insight';
 
   @override
@@ -154,13 +228,41 @@ class AppLocalizationsEn extends AppLocalizations {
       'This shell keeps the paywall entry clean while billing stays out of scope for this block.';
 
   @override
+  String paywallRelevanceText(Object personA, Object personB) {
+    return 'This offer is prepared for $personA and $personB.';
+  }
+
+  @override
+  String get paywallSingleUnlockTitle => 'Single insight unlock';
+
+  @override
+  String get paywallSingleUnlockSubtitle =>
+      'Best if you only want this one relationship read right now.';
+
+  @override
   String get paywallSingleUnlockLabel => 'Unlock this insight';
+
+  @override
+  String get paywallSubscriptionTitle => 'Unlimited relationship insights';
+
+  @override
+  String get paywallSubscriptionSubtitle =>
+      'Better if you want ongoing clarity across multiple scans.';
+
+  @override
+  String get paywallSubscriptionPeriodLabel => 'per month';
 
   @override
   String get paywallUnlimitedLabel => 'Get unlimited insights';
 
   @override
+  String get paywallRecommendedBadge => 'Recommended';
+
+  @override
   String get paywallRestoreLabel => 'Restore purchases';
+
+  @override
+  String get paywallRestoreInProgressLabel => 'Restoring purchases...';
 
   @override
   String get relationshipTypeTalkingStage => 'Talking stage';

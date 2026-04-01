@@ -1,0 +1,165 @@
+import 'dart:async';
+import 'package:flutter/material.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:love_insight_scanner/app/l10n/generated/app_localizations.dart';
+import 'package:love_insight_scanner/features/paywall/domain/billing_adapter.dart';
+import 'package:love_insight_scanner/features/paywall/domain/entitlement_provider.dart';
+import 'package:love_insight_scanner/features/paywall/presentation/paywall_screen.dart';
+import 'package:love_insight_scanner/features/results/domain/current_scan_draft.dart';
+import 'package:love_insight_scanner/features/results/domain/insight_teaser.dart';
+import 'package:love_insight_scanner/features/results/domain/signal_profile.dart';
+import 'package:love_insight_scanner/features/results/presentation/current_scan_draft_provider.dart';
+import 'package:love_insight_scanner/features/scanner/domain/scan_input.dart';
+
+void main() {
+  testWidgets('paywall handles missing current draft without crashing', (
+    tester,
+  ) async {
+    await _pumpPaywallScreen(tester);
+
+    expect(find.text('No teaser is ready yet'), findsOneWidget);
+    expect(
+      find.text(
+        'Start a scan first so the current teaser flow has something to show.',
+      ),
+      findsOneWidget,
+    );
+  });
+
+  testWidgets('paywall renders offer cards and restore entry', (tester) async {
+    await _pumpPaywallScreen(tester, draft: _sampleDraft());
+
+    expect(find.text('Single insight unlock'), findsOneWidget);
+    expect(find.text('Unlimited relationship insights'), findsOneWidget);
+    expect(find.text('Recommended'), findsOneWidget);
+    expect(find.text('Restore purchases'), findsOneWidget);
+    expect(find.text('EUR 3.99'), findsOneWidget);
+    expect(find.text('EUR 9.99'), findsOneWidget);
+  });
+
+  testWidgets('restore entry can be tapped without crashing', (tester) async {
+    final completer = Completer<void>();
+
+    await _pumpPaywallScreen(
+      tester,
+      draft: _sampleDraft(),
+      billingAdapter: TestBillingAdapter(onRestore: () => completer.future),
+    );
+
+    await tester.ensureVisible(find.text('Restore purchases'));
+    await tester.tap(find.text('Restore purchases'));
+    await tester.pump();
+
+    expect(find.text('Restoring purchases...'), findsOneWidget);
+
+    completer.complete();
+    await tester.pumpAndSettle();
+
+    expect(find.text('Restore purchases'), findsOneWidget);
+  });
+
+  testWidgets('german paywall basics render correctly', (tester) async {
+    await _pumpPaywallScreen(
+      tester,
+      locale: const Locale('de'),
+      draft: _sampleDraft(),
+    );
+
+    expect(find.text('Einzelnen Insight freischalten'), findsOneWidget);
+    expect(find.text('Unbegrenzte Beziehungs-Insights'), findsOneWidget);
+    expect(find.text('Empfohlen'), findsOneWidget);
+    expect(find.text('Kaeufe wiederherstellen'), findsOneWidget);
+  });
+}
+
+Future<void> _pumpPaywallScreen(
+  WidgetTester tester, {
+  Locale locale = const Locale('en'),
+  CurrentScanDraft? draft,
+  BillingAdapter? billingAdapter,
+}) async {
+  await tester.pumpWidget(
+    ProviderScope(
+      overrides: [
+        if (draft != null)
+          currentScanDraftProvider.overrideWith(
+            () => TestCurrentScanDraftController(draft),
+          ),
+        if (billingAdapter != null)
+          billingAdapterProvider.overrideWithValue(billingAdapter),
+      ],
+      child: MaterialApp(
+        locale: locale,
+        supportedLocales: AppLocalizations.supportedLocales,
+        localizationsDelegates: const [
+          AppLocalizations.delegate,
+          GlobalMaterialLocalizations.delegate,
+          GlobalCupertinoLocalizations.delegate,
+          GlobalWidgetsLocalizations.delegate,
+        ],
+        home: const PaywallScreen(),
+      ),
+    ),
+  );
+
+  await tester.pumpAndSettle();
+}
+
+CurrentScanDraft _sampleDraft() {
+  return const CurrentScanDraft(
+    input: _SampleInput.input,
+    signalProfile: _SampleInput.profile,
+    insightTeaser: _SampleInput.teaser,
+    generatorVersion: 'mvp_v1',
+  );
+}
+
+class _SampleInput {
+  static const input = ScanInput(personAName: 'Anna', personBName: 'Ben');
+
+  static const profile = SignalProfile(
+    seed: 1,
+    generatorVersion: 'mvp_v1',
+    attraction: 80,
+    emotionalAlignment: 64,
+    tension: 70,
+    trustFriction: 52,
+    futurePull: 77,
+    imbalance: 43,
+  );
+
+  static const teaser = InsightTeaser(
+    generatorVersion: 'mvp_v1',
+    headline: 'Something here keeps pulling both of you back in.',
+    tensionLine: 'The tension sits in what still has not been said.',
+    potentialLine:
+        'There is still enough pull here to make the story feel open.',
+    lockedHook:
+        'What stays locked is the deeper pattern behind the hesitation.',
+  );
+}
+
+class TestCurrentScanDraftController extends CurrentScanDraftController {
+  TestCurrentScanDraftController(this._draft);
+
+  final CurrentScanDraft _draft;
+
+  @override
+  CurrentScanDraft? build() => _draft;
+}
+
+class TestBillingAdapter implements BillingAdapter {
+  TestBillingAdapter({required this.onRestore});
+
+  final Future<void> Function() onRestore;
+
+  @override
+  Future<void> purchase(String offerId) async {}
+
+  @override
+  Future<void> restorePurchases() {
+    return onRestore();
+  }
+}

@@ -36,14 +36,17 @@ class InsightTeaserAssembler {
       tensionLine: _lineGenerators.tensionLine(
         profile: profile,
         languageCode: languageCode,
+        relationshipType: input.relationshipType,
       ),
       potentialLine: _lineGenerators.potentialLine(
         profile: profile,
         languageCode: languageCode,
+        relationshipType: input.relationshipType,
       ),
       lockedHook: _lineGenerators.lockedHook(
         profile: profile,
         languageCode: languageCode,
+        relationshipType: input.relationshipType,
       ),
     );
   }

@@ -94,6 +94,40 @@ void main() {
     expect(find.text('Mixed signals'), findsOneWidget);
   });
 
+  testWidgets('crush questions show only for crush relationship type', (
+    tester,
+  ) async {
+    await pumpScannerApp(tester);
+
+    expect(find.text('How much contact is there?'), findsNothing);
+
+    await tester.ensureVisible(find.text('Relationship status'));
+    await tester.tap(find.byIcon(Icons.arrow_drop_down).at(0));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Crush').last);
+    await tester.pumpAndSettle();
+
+    expect(find.text('How much contact is there?'), findsOneWidget);
+    expect(
+      find.text('How does the person react when you meet?'),
+      findsOneWidget,
+    );
+    expect(find.text('Has the person given any signal?'), findsOneWidget);
+    expect(find.text('What is blocking you right now?'), findsOneWidget);
+    expect(
+      find.text('How is the situation developing right now?'),
+      findsOneWidget,
+    );
+
+    await tester.ensureVisible(find.text('Relationship status'));
+    await tester.tap(find.byIcon(Icons.arrow_drop_down).at(0));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Dating').last);
+    await tester.pumpAndSettle();
+
+    expect(find.text('How much contact is there?'), findsNothing);
+  });
+
   testWidgets('optional birthday controls render without blocking the form', (
     tester,
   ) async {
@@ -146,12 +180,11 @@ void main() {
 
     expect(analytics.events, contains(AnalyticsEvent.teaserUnlockTapped));
     expect(find.text('Unlock insight'), findsOneWidget);
-    expect(
-      find.text(
-        'This shell keeps the paywall entry clean while billing stays out of scope for this block.',
-      ),
-      findsOneWidget,
-    );
+    expect(find.text('Single insight unlock'), findsOneWidget);
+    expect(find.text('Unlimited relationship insights'), findsOneWidget);
+    expect(find.text('Recommended'), findsOneWidget);
+    expect(find.text('Restore purchases'), findsOneWidget);
+    expect(find.text('Get unlimited insights'), findsWidgets);
   });
 
   testWidgets('german teaser result basics render cleanly', (tester) async {
@@ -166,6 +199,57 @@ void main() {
     expect(find.text('Dein Teaser'), findsOneWidget);
     expect(find.text('Was angespannt wirkt'), findsOneWidget);
     expect(find.text('Vollstaendigen Insight freischalten'), findsOneWidget);
+  });
+
+  testWidgets('german paywall basics render cleanly', (tester) async {
+    await pumpScannerApp(tester, localeCode: 'de');
+
+    await tester.enterText(find.byType(TextField).at(0), 'Anna');
+    await tester.enterText(find.byType(TextField).at(1), 'Ben');
+    await tester.ensureVisible(find.text('Insight erstellen'));
+    await tester.tap(find.text('Insight erstellen'));
+    await tester.pumpAndSettle();
+
+    await tester.ensureVisible(
+      find.text('Vollstaendigen Insight freischalten'),
+    );
+    await tester.tap(find.text('Vollstaendigen Insight freischalten'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Insight freischalten'), findsOneWidget);
+    expect(find.text('Einzelnen Insight freischalten'), findsOneWidget);
+    expect(find.text('Unbegrenzte Beziehungs-Insights'), findsOneWidget);
+    expect(find.text('Empfohlen'), findsOneWidget);
+  });
+
+  testWidgets('full first paid flow reaches premium report', (tester) async {
+    await pumpScannerApp(tester);
+
+    await tester.enterText(find.byType(TextField).at(0), 'Anna');
+    await tester.enterText(find.byType(TextField).at(1), 'Ben');
+    await tester.ensureVisible(find.text('Generate insight'));
+    await tester.tap(find.text('Generate insight'));
+    await tester.pumpAndSettle();
+
+    await tester.ensureVisible(find.text('Unlock full insight'));
+    await tester.tap(find.text('Unlock full insight'));
+    await tester.pumpAndSettle();
+
+    await tester.ensureVisible(find.text('Get unlimited insights').last);
+    await tester.tap(find.text('Get unlimited insights').last);
+    await tester.pumpAndSettle();
+
+    expect(find.text('Premium insight'), findsOneWidget);
+    expect(find.text('Core dynamic'), findsOneWidget);
+    expect(find.text('What pulls you together'), findsOneWidget);
+    expect(find.text('What creates friction'), findsOneWidget);
+    expect(find.text('Hidden imbalance'), findsOneWidget);
+    expect(find.text('Timing and outlook'), findsOneWidget);
+    expect(find.text('Guidance'), findsWidgets);
+    expect(find.text('Red / Green summary'), findsOneWidget);
+
+    final sharedPreferences = await SharedPreferences.getInstance();
+    expect(sharedPreferences.getString('history.saved_scans'), isNotNull);
   });
 }
 

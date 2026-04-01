@@ -4,6 +4,13 @@ import '../../../core/seed/seed_builder.dart';
 import '../../scanner/domain/scan_seed_deriver.dart';
 import 'current_scan_draft_factory.dart';
 import 'insight_teaser_assembler.dart';
+import 'premium_insight_report_assembler.dart';
+import 'premium_sections/attraction_glue_generator.dart';
+import 'premium_sections/core_dynamic_generator.dart';
+import 'premium_sections/friction_generator.dart';
+import 'premium_sections/guidance_summary_generator.dart';
+import 'premium_sections/hidden_imbalance_generator.dart';
+import 'premium_sections/timing_outlook_generator.dart';
 import 'signal_profile_generator.dart';
 import 'signal_profile_guardrails.dart';
 import 'teaser_line_generators.dart';
@@ -45,3 +52,45 @@ final currentScanDraftFactoryProvider = Provider<CurrentScanDraftFactory>((
     insightTeaserAssembler: ref.read(insightTeaserAssemblerProvider),
   );
 });
+
+final coreDynamicGeneratorProvider = Provider<CoreDynamicGenerator>((ref) {
+  return const CoreDynamicGenerator();
+});
+
+final attractionGlueGeneratorProvider = Provider<AttractionGlueGenerator>((
+  ref,
+) {
+  return const AttractionGlueGenerator();
+});
+
+final frictionGeneratorProvider = Provider<FrictionGenerator>((ref) {
+  return const FrictionGenerator();
+});
+
+final hiddenImbalanceGeneratorProvider = Provider<HiddenImbalanceGenerator>((
+  ref,
+) {
+  return const HiddenImbalanceGenerator();
+});
+
+final timingOutlookGeneratorProvider = Provider<TimingOutlookGenerator>((ref) {
+  return const TimingOutlookGenerator();
+});
+
+final guidanceSummaryGeneratorProvider = Provider<GuidanceSummaryGenerator>((
+  ref,
+) {
+  return const GuidanceSummaryGenerator();
+});
+
+final premiumInsightReportAssemblerProvider =
+    Provider<PremiumInsightReportAssembler>((ref) {
+      return PremiumInsightReportAssembler(
+        coreDynamicGenerator: ref.read(coreDynamicGeneratorProvider),
+        attractionGlueGenerator: ref.read(attractionGlueGeneratorProvider),
+        frictionGenerator: ref.read(frictionGeneratorProvider),
+        hiddenImbalanceGenerator: ref.read(hiddenImbalanceGeneratorProvider),
+        timingOutlookGenerator: ref.read(timingOutlookGeneratorProvider),
+        guidanceSummaryGenerator: ref.read(guidanceSummaryGeneratorProvider),
+      );
+    });

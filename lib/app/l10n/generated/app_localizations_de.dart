@@ -99,6 +99,70 @@ class AppLocalizationsDe extends AppLocalizations {
   String get scanOptionalSelectionLabel => 'Falls relevant auswaehlen';
 
   @override
+  String get crushContactFrequencyQuestion => 'Wie viel Kontakt gibt es?';
+
+  @override
+  String get crushContactFrequencyNone => 'keiner';
+
+  @override
+  String get crushContactFrequencyOccasional => 'gelegentlich';
+
+  @override
+  String get crushContactFrequencyRegular => 'regelmaessig';
+
+  @override
+  String get crushPersonReactionQuestion =>
+      'Wie reagiert die Person wenn ihr euch begegnet?';
+
+  @override
+  String get crushPersonReactionNoReaction => 'kaum Reaktion';
+
+  @override
+  String get crushPersonReactionFriendlyNeutral => 'freundlich aber neutral';
+
+  @override
+  String get crushPersonReactionNoticeablyDifferent =>
+      'spuerbar anders als mit anderen';
+
+  @override
+  String get crushSignalClarityQuestion => 'Hat die Person ein Signal gegeben?';
+
+  @override
+  String get crushSignalClarityNothing => 'nichts erkennbar';
+
+  @override
+  String get crushSignalClarityAmbiguous => 'mehrdeutig';
+
+  @override
+  String get crushSignalClarityClearlyPositive => 'eindeutig positiv';
+
+  @override
+  String get crushBlockadeTypeQuestion => 'Was blockiert dich gerade?';
+
+  @override
+  String get crushBlockadeTypeBarelyKnow => 'ich kenne die Person kaum';
+
+  @override
+  String get crushBlockadeTypeUnclearStanding =>
+      'ich weiss nicht wie sie auf mich steht';
+
+  @override
+  String get crushBlockadeTypeSelfHesitation => 'ich traue mich nicht';
+
+  @override
+  String get crushSituationDirectionQuestion =>
+      'Wie entwickelt sich die Situation gerade?';
+
+  @override
+  String get crushSituationDirectionNotMoving => 'gar nicht';
+
+  @override
+  String get crushSituationDirectionHardToRead => 'schwer einzuschaetzen';
+
+  @override
+  String get crushSituationDirectionSlowlyMoving => 'langsam in Bewegung';
+
+  @override
   String get scanSubmitLabel => 'Insight erstellen';
 
   @override
@@ -145,6 +209,16 @@ class AppLocalizationsDe extends AppLocalizations {
   String get resultsUnlockCta => 'Vollstaendigen Insight freischalten';
 
   @override
+  String get premiumReportTitle => 'Premium-Insight';
+
+  @override
+  String get premiumReportMissingTitle => 'Noch kein Premium-Report verfuegbar';
+
+  @override
+  String get premiumReportMissingBody =>
+      'Schliesse zuerst den Unlock-Flow ab, damit der Premium-Report Inhalte anzeigen kann.';
+
+  @override
   String get paywallTitle => 'Insight freischalten';
 
   @override
@@ -156,13 +230,42 @@ class AppLocalizationsDe extends AppLocalizations {
       'Diese Huelle haelt den Paywall-Einstieg sauber, waehrend Billing in diesem Block bewusst ausserhalb des Scopes bleibt.';
 
   @override
+  String paywallRelevanceText(Object personA, Object personB) {
+    return 'Dieses Angebot ist fuer $personA und $personB vorbereitet.';
+  }
+
+  @override
+  String get paywallSingleUnlockTitle => 'Einzelnen Insight freischalten';
+
+  @override
+  String get paywallSingleUnlockSubtitle =>
+      'Passt, wenn du gerade nur diese eine Verbindung vertiefen willst.';
+
+  @override
   String get paywallSingleUnlockLabel => 'Diesen Insight freischalten';
+
+  @override
+  String get paywallSubscriptionTitle => 'Unbegrenzte Beziehungs-Insights';
+
+  @override
+  String get paywallSubscriptionSubtitle =>
+      'Besser, wenn du mehrere Verbindungen oder wiederkehrende Fragen scannen willst.';
+
+  @override
+  String get paywallSubscriptionPeriodLabel => 'pro Monat';
 
   @override
   String get paywallUnlimitedLabel => 'Unbegrenzte Insights erhalten';
 
   @override
+  String get paywallRecommendedBadge => 'Empfohlen';
+
+  @override
   String get paywallRestoreLabel => 'Kaeufe wiederherstellen';
+
+  @override
+  String get paywallRestoreInProgressLabel =>
+      'Kaeufe werden wiederhergestellt...';
 
   @override
   String get relationshipTypeTalkingStage => 'Kennenlernphase';

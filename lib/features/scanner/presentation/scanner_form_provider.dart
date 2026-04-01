@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../results/domain/insight_generation_providers.dart';
 import '../../results/presentation/current_scan_draft_provider.dart';
+import '../domain/crush_signal_enums.dart';
 import '../domain/current_concern.dart';
 import '../domain/relationship_type.dart';
 import '../domain/scan_input.dart';
@@ -62,6 +63,11 @@ class ScannerFormController extends AutoDisposeNotifier<ScannerFormState> {
       state.input.copyWith(
         relationshipType: value,
         clearRelationshipType: value == null,
+        clearContactFrequency: value != RelationshipType.crush,
+        clearPersonReaction: value != RelationshipType.crush,
+        clearSignalClarity: value != RelationshipType.crush,
+        clearBlockadeType: value != RelationshipType.crush,
+        clearSituationDirection: value != RelationshipType.crush,
       ),
     );
   }
@@ -71,6 +77,51 @@ class ScannerFormController extends AutoDisposeNotifier<ScannerFormState> {
       state.input.copyWith(
         currentConcern: value,
         clearCurrentConcern: value == null,
+      ),
+    );
+  }
+
+  void updateContactFrequency(ContactFrequency? value) {
+    _updateInput(
+      state.input.copyWith(
+        contactFrequency: value,
+        clearContactFrequency: value == null,
+      ),
+    );
+  }
+
+  void updatePersonReaction(PersonReaction? value) {
+    _updateInput(
+      state.input.copyWith(
+        personReaction: value,
+        clearPersonReaction: value == null,
+      ),
+    );
+  }
+
+  void updateSignalClarity(SignalClarity? value) {
+    _updateInput(
+      state.input.copyWith(
+        signalClarity: value,
+        clearSignalClarity: value == null,
+      ),
+    );
+  }
+
+  void updateBlockadeType(BlockadeType? value) {
+    _updateInput(
+      state.input.copyWith(
+        blockadeType: value,
+        clearBlockadeType: value == null,
+      ),
+    );
+  }
+
+  void updateSituationDirection(SituationDirection? value) {
+    _updateInput(
+      state.input.copyWith(
+        situationDirection: value,
+        clearSituationDirection: value == null,
       ),
     );
   }
