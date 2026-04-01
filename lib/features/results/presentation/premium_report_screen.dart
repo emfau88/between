@@ -20,7 +20,7 @@ class PremiumReportScreen extends ConsumerWidget {
       return AppScaffold(
         title: l10n.premiumReportTitle,
         body: AppBackground(
-          overlayOpacity: 0.20,
+          overlayOpacity: 0.60,
           child: EmptyState(
             title: l10n.premiumReportMissingTitle,
             body: l10n.premiumReportMissingBody,
@@ -34,7 +34,7 @@ class PremiumReportScreen extends ConsumerWidget {
     return AppScaffold(
       title: l10n.premiumReportTitle,
       body: AppBackground(
-        overlayOpacity: 0.20,
+        overlayOpacity: 0.60,
         child: SingleChildScrollView(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,

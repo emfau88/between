@@ -20,6 +20,7 @@ class RelationshipTypeSelector extends StatelessWidget {
 
     return DropdownButtonFormField<RelationshipType>(
       initialValue: value,
+      isExpanded: true,
       decoration: InputDecoration(labelText: l10n.scanRelationshipTypeLabel),
       items: [
         DropdownMenuItem<RelationshipType>(

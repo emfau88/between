@@ -21,7 +21,7 @@ class DisclaimerScreen extends ConsumerWidget {
     return AppScaffold(
       title: l10n.disclaimerTitle,
       body: AppBackground(
-        overlayOpacity: 0.18,
+        overlayOpacity: 0.62,
         child: OnboardingStageLayout(
           stepLabel: l10n.onboardingStepTwo,
           title: l10n.disclaimerTitle,

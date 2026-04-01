@@ -30,8 +30,18 @@ class PaywallScreen extends ConsumerWidget {
 
     return AppScaffold(
       title: l10n.paywallTitle,
+      leading: IconButton(
+        icon: const Icon(Icons.arrow_back_ios_new),
+        onPressed: () {
+          if (context.canPop()) {
+            context.pop();
+          } else {
+            context.goNamed(AppRoute.home.name);
+          }
+        },
+      ),
       body: AppBackground(
-        overlayOpacity: 0.25,
+        overlayOpacity: 0.65,
         child: draft == null
             ? EmptyState(
                 title: l10n.resultsDraftMissingTitle,

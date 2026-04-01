@@ -38,6 +38,7 @@ class RelationshipQuestionsSection extends StatelessWidget {
       children: [
         DropdownButtonFormField<RelationshipChange>(
           initialValue: relationshipChange,
+          isExpanded: true,
           decoration: InputDecoration(
             labelText: l10n.relationshipChangeQuestion,
           ),
@@ -58,6 +59,7 @@ class RelationshipQuestionsSection extends StatelessWidget {
         const SizedBox(height: 16),
         DropdownButtonFormField<ConflictStyle>(
           initialValue: conflictStyle,
+          isExpanded: true,
           decoration: InputDecoration(
             labelText: l10n.relationshipConflictStyleQuestion,
           ),
@@ -78,6 +80,7 @@ class RelationshipQuestionsSection extends StatelessWidget {
         const SizedBox(height: 16),
         DropdownButtonFormField<EmotionalCloseness>(
           initialValue: emotionalCloseness,
+          isExpanded: true,
           decoration: InputDecoration(
             labelText: l10n.relationshipEmotionalClosenessQuestion,
           ),
@@ -98,6 +101,7 @@ class RelationshipQuestionsSection extends StatelessWidget {
         const SizedBox(height: 16),
         DropdownButtonFormField<RelationshipDoubt>(
           initialValue: relationshipDoubt,
+          isExpanded: true,
           decoration: InputDecoration(
             labelText: l10n.relationshipDoubtQuestion,
           ),
@@ -118,6 +122,7 @@ class RelationshipQuestionsSection extends StatelessWidget {
         const SizedBox(height: 16),
         DropdownButtonFormField<RelationshipDirection>(
           initialValue: relationshipDirection,
+          isExpanded: true,
           decoration: InputDecoration(
             labelText: l10n.relationshipDirectionQuestion,
           ),

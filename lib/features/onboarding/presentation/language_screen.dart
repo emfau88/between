@@ -22,7 +22,7 @@ class LanguageScreen extends ConsumerWidget {
     return AppScaffold(
       title: l10n.languageTitle,
       body: AppBackground(
-        overlayOpacity: 0.18,
+        overlayOpacity: 0.62,
         child: OnboardingStageLayout(
           stepLabel: l10n.onboardingStepThree,
           title: l10n.languageTitle,

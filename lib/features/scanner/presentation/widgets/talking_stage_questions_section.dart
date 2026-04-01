@@ -38,6 +38,7 @@ class TalkingStageQuestionsSection extends StatelessWidget {
       children: [
         DropdownButtonFormField<ContactInitiative>(
           initialValue: contactInitiative,
+          isExpanded: true,
           decoration: InputDecoration(
             labelText: l10n.talkingStageContactInitiativeQuestion,
           ),
@@ -58,6 +59,7 @@ class TalkingStageQuestionsSection extends StatelessWidget {
         const SizedBox(height: 16),
         DropdownButtonFormField<InterestQuality>(
           initialValue: interestQuality,
+          isExpanded: true,
           decoration: InputDecoration(
             labelText: l10n.talkingStageInterestQualityQuestion,
           ),
@@ -78,6 +80,7 @@ class TalkingStageQuestionsSection extends StatelessWidget {
         const SizedBox(height: 16),
         DropdownButtonFormField<ContactConsistency>(
           initialValue: contactConsistency,
+          isExpanded: true,
           decoration: InputDecoration(
             labelText: l10n.talkingStageContactConsistencyQuestion,
           ),
@@ -98,6 +101,7 @@ class TalkingStageQuestionsSection extends StatelessWidget {
         const SizedBox(height: 16),
         DropdownButtonFormField<TalkingStageBlockade>(
           initialValue: talkingStageBlockade,
+          isExpanded: true,
           decoration: InputDecoration(
             labelText: l10n.talkingStageBlockadeQuestion,
           ),
@@ -118,6 +122,7 @@ class TalkingStageQuestionsSection extends StatelessWidget {
         const SizedBox(height: 16),
         DropdownButtonFormField<TalkingStageDirection>(
           initialValue: talkingStageDirection,
+          isExpanded: true,
           decoration: InputDecoration(
             labelText: l10n.talkingStageDirectionQuestion,
           ),

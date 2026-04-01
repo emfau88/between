@@ -20,6 +20,7 @@ class CurrentConcernSelector extends StatelessWidget {
 
     return DropdownButtonFormField<CurrentConcern>(
       initialValue: value,
+      isExpanded: true,
       decoration: InputDecoration(labelText: l10n.scanConcernLabel),
       items: [
         DropdownMenuItem<CurrentConcern>(

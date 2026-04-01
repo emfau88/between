@@ -57,8 +57,18 @@ class _ScanInputScreenState extends ConsumerState<ScanInputScreen> {
 
     return AppScaffold(
       title: l10n.scanScreenTitle,
+      leading: IconButton(
+        icon: const Icon(Icons.arrow_back_ios_new),
+        onPressed: () {
+          if (context.canPop()) {
+            context.pop();
+          } else {
+            context.goNamed(AppRoute.home.name);
+          }
+        },
+      ),
       body: AppBackground(
-        overlayOpacity: 0.20,
+        overlayOpacity: 0.65,
         child: SingleChildScrollView(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,

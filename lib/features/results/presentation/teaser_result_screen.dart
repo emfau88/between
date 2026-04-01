@@ -52,8 +52,18 @@ class _TeaserResultScreenState extends ConsumerState<TeaserResultScreen> {
 
     return AppScaffold(
       title: l10n.resultsScreenTitle,
+      leading: IconButton(
+        icon: const Icon(Icons.arrow_back_ios_new),
+        onPressed: () {
+          if (context.canPop()) {
+            context.pop();
+          } else {
+            context.goNamed(AppRoute.home.name);
+          }
+        },
+      ),
       body: AppBackground(
-        overlayOpacity: 0.15,
+        overlayOpacity: 0.60,
         child: draft == null
             ? EmptyState(
                 title: l10n.resultsDraftMissingTitle,

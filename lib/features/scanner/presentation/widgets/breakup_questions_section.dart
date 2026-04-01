@@ -38,6 +38,7 @@ class BreakupQuestionsSection extends StatelessWidget {
       children: [
         DropdownButtonFormField<BreakupInitiative>(
           initialValue: breakupInitiative,
+          isExpanded: true,
           decoration: InputDecoration(
             labelText: l10n.breakupInitiativeQuestion,
           ),
@@ -58,6 +59,7 @@ class BreakupQuestionsSection extends StatelessWidget {
         const SizedBox(height: 16),
         DropdownButtonFormField<BreakupContact>(
           initialValue: breakupContact,
+          isExpanded: true,
           decoration: InputDecoration(labelText: l10n.breakupContactQuestion),
           items: [
             DropdownMenuItem<BreakupContact>(
@@ -76,6 +78,7 @@ class BreakupQuestionsSection extends StatelessWidget {
         const SizedBox(height: 16),
         DropdownButtonFormField<BreakupUnresolved>(
           initialValue: breakupUnresolved,
+          isExpanded: true,
           decoration: InputDecoration(
             labelText: l10n.breakupUnresolvedQuestion,
           ),
@@ -96,6 +99,7 @@ class BreakupQuestionsSection extends StatelessWidget {
         const SizedBox(height: 16),
         DropdownButtonFormField<BreakupEmotionalStand>(
           initialValue: breakupEmotionalStand,
+          isExpanded: true,
           decoration: InputDecoration(
             labelText: l10n.breakupEmotionalStandQuestion,
           ),
@@ -116,6 +120,7 @@ class BreakupQuestionsSection extends StatelessWidget {
         const SizedBox(height: 16),
         DropdownButtonFormField<BreakupDirection>(
           initialValue: breakupDirection,
+          isExpanded: true,
           decoration: InputDecoration(labelText: l10n.breakupDirectionQuestion),
           items: [
             DropdownMenuItem<BreakupDirection>(

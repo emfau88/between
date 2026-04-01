@@ -19,7 +19,7 @@ class SettingsScreen extends ConsumerWidget {
     return AppScaffold(
       title: l10n.settingsTitle,
       body: AppBackground(
-        overlayOpacity: 0.18,
+        overlayOpacity: 0.62,
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [

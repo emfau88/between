@@ -38,6 +38,7 @@ class CrushQuestionsSection extends StatelessWidget {
       children: [
         DropdownButtonFormField<ContactFrequency>(
           initialValue: contactFrequency,
+          isExpanded: true,
           decoration: InputDecoration(
             labelText: l10n.crushContactFrequencyQuestion,
           ),
@@ -58,6 +59,7 @@ class CrushQuestionsSection extends StatelessWidget {
         const SizedBox(height: 16),
         DropdownButtonFormField<PersonReaction>(
           initialValue: personReaction,
+          isExpanded: true,
           decoration: InputDecoration(
             labelText: l10n.crushPersonReactionQuestion,
           ),
@@ -78,6 +80,7 @@ class CrushQuestionsSection extends StatelessWidget {
         const SizedBox(height: 16),
         DropdownButtonFormField<SignalClarity>(
           initialValue: signalClarity,
+          isExpanded: true,
           decoration: InputDecoration(
             labelText: l10n.crushSignalClarityQuestion,
           ),
@@ -98,6 +101,7 @@ class CrushQuestionsSection extends StatelessWidget {
         const SizedBox(height: 16),
         DropdownButtonFormField<BlockadeType>(
           initialValue: blockadeType,
+          isExpanded: true,
           decoration: InputDecoration(
             labelText: l10n.crushBlockadeTypeQuestion,
           ),
@@ -118,6 +122,7 @@ class CrushQuestionsSection extends StatelessWidget {
         const SizedBox(height: 16),
         DropdownButtonFormField<SituationDirection>(
           initialValue: situationDirection,
+          isExpanded: true,
           decoration: InputDecoration(
             labelText: l10n.crushSituationDirectionQuestion,
           ),

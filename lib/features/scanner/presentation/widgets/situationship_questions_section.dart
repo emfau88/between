@@ -38,6 +38,7 @@ class SituationshipQuestionsSection extends StatelessWidget {
       children: [
         DropdownButtonFormField<SituationshipClarity>(
           initialValue: situationshipClarity,
+          isExpanded: true,
           decoration: InputDecoration(
             labelText: l10n.situationshipClarityQuestion,
           ),
@@ -58,6 +59,7 @@ class SituationshipQuestionsSection extends StatelessWidget {
         const SizedBox(height: 16),
         DropdownButtonFormField<CommitmentAvoidance>(
           initialValue: commitmentAvoidance,
+          isExpanded: true,
           decoration: InputDecoration(
             labelText: l10n.situationshipCommitmentAvoidanceQuestion,
           ),
@@ -78,6 +80,7 @@ class SituationshipQuestionsSection extends StatelessWidget {
         const SizedBox(height: 16),
         DropdownButtonFormField<EmotionalBalance>(
           initialValue: emotionalBalance,
+          isExpanded: true,
           decoration: InputDecoration(
             labelText: l10n.situationshipEmotionalBalanceQuestion,
           ),
@@ -98,6 +101,7 @@ class SituationshipQuestionsSection extends StatelessWidget {
         const SizedBox(height: 16),
         DropdownButtonFormField<StayReason>(
           initialValue: stayReason,
+          isExpanded: true,
           decoration: InputDecoration(
             labelText: l10n.situationshipStayReasonQuestion,
           ),
@@ -118,6 +122,7 @@ class SituationshipQuestionsSection extends StatelessWidget {
         const SizedBox(height: 16),
         DropdownButtonFormField<SituationshipDirection>(
           initialValue: situationshipDirection,
+          isExpanded: true,
           decoration: InputDecoration(
             labelText: l10n.situationshipDirectionQuestion,
           ),

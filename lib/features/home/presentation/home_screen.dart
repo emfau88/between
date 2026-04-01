@@ -32,7 +32,7 @@ class HomeScreen extends ConsumerWidget {
         ),
       ],
       body: AppBackground(
-        overlayOpacity: 0.10,
+        overlayOpacity: 0.60,
         child: SingleChildScrollView(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,

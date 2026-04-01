@@ -21,7 +21,7 @@ class OnboardingIntroScreen extends ConsumerWidget {
     return AppScaffold(
       title: l10n.appTitle,
       body: AppBackground(
-        overlayOpacity: 0.18,
+        overlayOpacity: 0.62,
         child: OnboardingStageLayout(
           stepLabel: l10n.onboardingStepOne,
           title: l10n.onboardingIntroTitle,

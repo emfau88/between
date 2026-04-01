@@ -14,7 +14,7 @@ class LegalScreen extends StatelessWidget {
     return AppScaffold(
       title: l10n.legalTitle,
       body: AppBackground(
-        overlayOpacity: 0.18,
+        overlayOpacity: 0.62,
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
