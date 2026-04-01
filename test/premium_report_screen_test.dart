@@ -5,6 +5,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:love_insight_scanner/app/l10n/generated/app_localizations.dart';
 import 'package:love_insight_scanner/features/history/domain/saved_scan.dart';
 import 'package:love_insight_scanner/features/results/domain/insight_teaser.dart';
+import 'package:love_insight_scanner/features/results/domain/locked_teaser_item.dart';
 import 'package:love_insight_scanner/features/results/domain/premium_insight_report.dart';
 import 'package:love_insight_scanner/features/results/domain/premium_insight_section.dart';
 import 'package:love_insight_scanner/features/results/domain/signal_profile.dart';
@@ -38,7 +39,7 @@ void main() {
 
     await tester.pumpAndSettle();
 
-    expect(find.text('Premium insight'), findsOneWidget);
+    expect(find.text('What’s really behind this'), findsOneWidget);
     expect(find.text('Anna x Ben'), findsOneWidget);
     expect(find.text('Core dynamic'), findsOneWidget);
     expect(find.text('Guidance'), findsWidgets);
@@ -67,6 +68,14 @@ const _savedScan = SavedScan(
     tensionLine: 'Tension',
     potentialLine: 'Potential',
     lockedHook: 'Hook',
+    lockedItems: [
+      LockedTeaserItem(
+        id: 'core_dynamic',
+        title: 'What is really driving this',
+        previewText: 'Preview',
+        premiumTargetKey: 'core_dynamic',
+      ),
+    ],
   ),
   premiumUnlocked: true,
   premiumReport: PremiumInsightReport(

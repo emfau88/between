@@ -4,6 +4,8 @@ import 'package:flutter/material.dart';
 
 import '../../../../app/theme/app_colors.dart';
 import '../../../../shared/widgets/primary_button.dart';
+import '../../domain/locked_teaser_item.dart';
+import 'locked_insight_preview_sheet.dart';
 
 class LockedPremiumPreviewSection extends StatelessWidget {
   const LockedPremiumPreviewSection({
@@ -11,14 +13,14 @@ class LockedPremiumPreviewSection extends StatelessWidget {
     required this.title,
     required this.body,
     required this.previewItems,
-    required this.buttonLabel,
+    required this.previewButtonLabel,
     required this.onUnlockPressed,
   });
 
   final String title;
   final String body;
-  final List<String> previewItems;
-  final String buttonLabel;
+  final List<LockedTeaserItem> previewItems;
+  final String previewButtonLabel;
   final VoidCallback onUnlockPressed;
 
   @override
@@ -49,20 +51,58 @@ class LockedPremiumPreviewSection extends StatelessWidget {
                 context,
               ).textTheme.bodyLarge?.copyWith(color: AppColors.textSecondary),
             ),
-            const SizedBox(height: 16),
-            Row(
-              children: [
-                for (var index = 0; index < previewItems.length; index++) ...[
-                  Expanded(
-                    child: _LockedPreviewCard(label: previewItems[index]),
-                  ),
-                  if (index < previewItems.length - 1)
-                    const SizedBox(width: 10),
-                ],
-              ],
+            if (previewItems.isNotEmpty) ...[
+              const SizedBox(height: 16),
+              LayoutBuilder(
+                builder: (context, constraints) {
+                  final useTwoColumns = constraints.maxWidth >= 520;
+                  final cardWidth = useTwoColumns
+                      ? (constraints.maxWidth - 10) / 2
+                      : constraints.maxWidth;
+
+                  return Wrap(
+                    spacing: 10,
+                    runSpacing: 10,
+                    children: [
+                      for (final item in previewItems)
+                        SizedBox(
+                          width: cardWidth,
+                          child: _LockedPreviewCard(
+                            item: item,
+                            onTap: () {
+                              showModalBottomSheet<void>(
+                                context: context,
+                                backgroundColor: AppColors.background,
+                                shape: const RoundedRectangleBorder(
+                                  borderRadius: BorderRadius.vertical(
+                                    top: Radius.circular(24),
+                                  ),
+                                ),
+                                builder: (sheetContext) {
+                                  return LockedInsightPreviewSheet(
+                                    title: item.title,
+                                    previewText: item.previewText,
+                                    buttonLabel: previewButtonLabel,
+                                    onUnlockPressed: () {
+                                      Navigator.of(sheetContext).pop();
+                                      onUnlockPressed();
+                                    },
+                                  );
+                                },
+                              );
+                            },
+                          ),
+                        ),
+                    ],
+                  );
+                },
+              ),
+            ],
+            const SizedBox(height: 12),
+            PrimaryButton(
+              label: previewButtonLabel,
+              onPressed: onUnlockPressed,
             ),
-            const SizedBox(height: 10),
-            PrimaryButton(label: buttonLabel, onPressed: onUnlockPressed),
           ],
         ),
       ),
@@ -71,52 +111,67 @@ class LockedPremiumPreviewSection extends StatelessWidget {
 }
 
 class _LockedPreviewCard extends StatelessWidget {
-  const _LockedPreviewCard({required this.label});
+  const _LockedPreviewCard({required this.item, required this.onTap});
 
-  final String label;
+  final LockedTeaserItem item;
+  final VoidCallback onTap;
 
   @override
   Widget build(BuildContext context) {
     return SizedBox(
-      height: 80,
-      child: ClipRRect(
-        borderRadius: BorderRadius.circular(14),
-        child: Stack(
-          fit: StackFit.expand,
-          children: [
-            Container(
-              decoration: BoxDecoration(
-                color: AppColors.cardBackground,
-                border: Border.all(color: AppColors.cardBorder, width: 0.5),
-                borderRadius: BorderRadius.circular(14),
-              ),
-            ),
-            BackdropFilter(
-              filter: ImageFilter.blur(sigmaX: 2, sigmaY: 2),
-              child: Container(color: Colors.transparent),
-            ),
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 10),
-              child: Column(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  const Icon(Icons.lock, size: 18, color: AppColors.textMuted),
-                  const SizedBox(height: 8),
-                  Text(
-                    label,
-                    textAlign: TextAlign.center,
-                    maxLines: 2,
-                    overflow: TextOverflow.ellipsis,
-                    style: Theme.of(context).textTheme.labelSmall?.copyWith(
-                      fontSize: 8,
-                      color: AppColors.textMuted,
-                      height: 1.25,
-                    ),
+      height: 86,
+      child: Material(
+        color: Colors.transparent,
+        child: InkWell(
+          borderRadius: BorderRadius.circular(14),
+          onTap: onTap,
+          child: ClipRRect(
+            borderRadius: BorderRadius.circular(14),
+            child: Stack(
+              fit: StackFit.expand,
+              children: [
+                Container(
+                  decoration: BoxDecoration(
+                    color: AppColors.cardBackground,
+                    border: Border.all(color: AppColors.cardBorder, width: 0.5),
+                    borderRadius: BorderRadius.circular(14),
                   ),
-                ],
-              ),
+                ),
+                BackdropFilter(
+                  filter: ImageFilter.blur(sigmaX: 2, sigmaY: 2),
+                  child: Container(color: Colors.transparent),
+                ),
+                Padding(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 12,
+                    vertical: 12,
+                  ),
+                  child: Column(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      const Icon(
+                        Icons.lock,
+                        size: 18,
+                        color: AppColors.textMuted,
+                      ),
+                      const SizedBox(height: 8),
+                      Text(
+                        item.title,
+                        textAlign: TextAlign.center,
+                        maxLines: 2,
+                        overflow: TextOverflow.ellipsis,
+                        style: Theme.of(context).textTheme.labelSmall?.copyWith(
+                          fontSize: 11,
+                          color: AppColors.textMuted,
+                          height: 1.25,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ],
             ),
-          ],
+          ),
         ),
       ),
     );

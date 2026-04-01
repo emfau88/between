@@ -92,12 +92,8 @@ class _TeaserResultScreenState extends ConsumerState<TeaserResultScreen> {
                   LockedPremiumPreviewSection(
                     title: l10n.resultsLockedPreviewTitle,
                     body: draft.insightTeaser.lockedHook,
-                    previewItems: [
-                      l10n.resultsPreviewItemCoreDynamic,
-                      l10n.resultsPreviewItemHiddenImbalance,
-                      l10n.resultsPreviewItemTiming,
-                    ],
-                    buttonLabel: l10n.resultsUnlockCta,
+                    previewItems: draft.insightTeaser.lockedItems,
+                    previewButtonLabel: l10n.resultsUnlockCta,
                     onUnlockPressed: () async {
                       await ref
                           .read(analyticsServiceProvider)

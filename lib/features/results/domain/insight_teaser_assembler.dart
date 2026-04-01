@@ -1,17 +1,20 @@
 import 'dart:ui';
 
+import '../../scanner/domain/relationship_type.dart';
 import '../../scanner/domain/scan_input.dart';
 import 'generator_version.dart';
 import 'insight_teaser.dart';
+import 'locked_teaser_items_generator.dart';
 import 'signal_profile.dart';
 import 'teaser_line_generators.dart';
 import 'teaser_templates/insight_teaser_templates_de.dart';
 import 'teaser_templates/insight_teaser_templates_en.dart';
 
 class InsightTeaserAssembler {
-  const InsightTeaserAssembler(this._lineGenerators);
+  const InsightTeaserAssembler(this._lineGenerators, this._lockedItemsGenerator);
 
   final TeaserLineGenerators _lineGenerators;
+  final LockedTeaserItemsGenerator _lockedItemsGenerator;
 
   InsightTeaser assemble({
     required Locale locale,
@@ -47,6 +50,11 @@ class InsightTeaserAssembler {
         profile: profile,
         languageCode: languageCode,
         relationshipType: input.relationshipType,
+      ),
+      lockedItems: _lockedItemsGenerator.generate(
+        profile: profile,
+        languageCode: languageCode,
+        relationshipType: input.relationshipType ?? RelationshipType.undefined,
       ),
     );
   }

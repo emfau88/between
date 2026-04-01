@@ -3,12 +3,16 @@ import 'dart:ui';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:love_insight_scanner/features/results/domain/generator_version.dart';
 import 'package:love_insight_scanner/features/results/domain/insight_teaser_assembler.dart';
+import 'package:love_insight_scanner/features/results/domain/locked_teaser_items_generator.dart';
 import 'package:love_insight_scanner/features/results/domain/signal_profile.dart';
 import 'package:love_insight_scanner/features/results/domain/teaser_line_generators.dart';
 import 'package:love_insight_scanner/features/scanner/domain/scan_input.dart';
 
 void main() {
-  const assembler = InsightTeaserAssembler(TeaserLineGenerators());
+  const assembler = InsightTeaserAssembler(
+    TeaserLineGenerators(),
+    LockedTeaserItemsGenerator(),
+  );
   const profile = SignalProfile(
     seed: 12345,
     generatorVersion: insightGeneratorVersion,
@@ -39,6 +43,7 @@ void main() {
     expect(first.tensionLine, isNotEmpty);
     expect(first.potentialLine, isNotEmpty);
     expect(first.lockedHook, isNotEmpty);
+    expect(first.lockedItems, isNotEmpty);
   });
 
   test('teaser generation stays locale-correct for english', () {
@@ -51,6 +56,7 @@ void main() {
     expect(RegExp(r"^[A-Za-z ,.'-]+$").hasMatch(teaser.headline), isTrue);
     expect(teaser.lockedHook, contains('locked'));
     expect(teaser.lockedHook, isNot(contains('Gesperrt')));
+    expect(teaser.lockedItems.first.previewText, contains('This'));
   });
 
   test('teaser generation stays locale-correct for german', () {
@@ -63,5 +69,6 @@ void main() {
     expect(teaser.headline, contains(RegExp(r'[A-Za-z]')));
     expect(teaser.lockedHook, contains('Gesperrt'));
     expect(teaser.lockedHook, isNot(contains('locked')));
+    expect(teaser.lockedItems.first.previewText, contains('Hier'));
   });
 }

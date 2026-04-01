@@ -1,3 +1,5 @@
+import 'locked_teaser_item.dart';
+
 class InsightTeaser {
   const InsightTeaser({
     required this.generatorVersion,
@@ -5,6 +7,7 @@ class InsightTeaser {
     required this.tensionLine,
     required this.potentialLine,
     required this.lockedHook,
+    required this.lockedItems,
   });
 
   factory InsightTeaser.fromJson(Map<String, dynamic> json) {
@@ -14,6 +17,9 @@ class InsightTeaser {
       tensionLine: json['tensionLine'] as String,
       potentialLine: json['potentialLine'] as String,
       lockedHook: json['lockedHook'] as String,
+      lockedItems: (json['lockedItems'] as List<dynamic>? ?? const [])
+          .map((item) => LockedTeaserItem.fromJson(item as Map<String, dynamic>))
+          .toList(),
     );
   }
 
@@ -22,6 +28,7 @@ class InsightTeaser {
   final String tensionLine;
   final String potentialLine;
   final String lockedHook;
+  final List<LockedTeaserItem> lockedItems;
 
   @override
   bool operator ==(Object other) {
@@ -34,7 +41,8 @@ class InsightTeaser {
         other.headline == headline &&
         other.tensionLine == tensionLine &&
         other.potentialLine == potentialLine &&
-        other.lockedHook == lockedHook;
+        other.lockedHook == lockedHook &&
+        _listEquals(other.lockedItems, lockedItems);
   }
 
   @override
@@ -44,6 +52,7 @@ class InsightTeaser {
     tensionLine,
     potentialLine,
     lockedHook,
+    Object.hashAll(lockedItems),
   );
 
   Map<String, dynamic> toJson() {
@@ -53,6 +62,24 @@ class InsightTeaser {
       'tensionLine': tensionLine,
       'potentialLine': potentialLine,
       'lockedHook': lockedHook,
+      'lockedItems': lockedItems.map((item) => item.toJson()).toList(),
     };
+  }
+
+  static bool _listEquals(
+    List<LockedTeaserItem> first,
+    List<LockedTeaserItem> second,
+  ) {
+    if (first.length != second.length) {
+      return false;
+    }
+
+    for (var index = 0; index < first.length; index++) {
+      if (first[index] != second[index]) {
+        return false;
+      }
+    }
+
+    return true;
   }
 }

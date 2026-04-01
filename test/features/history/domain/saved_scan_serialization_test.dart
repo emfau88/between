@@ -2,6 +2,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:love_insight_scanner/features/history/domain/saved_scan.dart';
 import 'package:love_insight_scanner/features/results/domain/crush_profile_bands.dart';
 import 'package:love_insight_scanner/features/results/domain/insight_teaser.dart';
+import 'package:love_insight_scanner/features/results/domain/locked_teaser_item.dart';
 import 'package:love_insight_scanner/features/results/domain/premium_insight_report.dart';
 import 'package:love_insight_scanner/features/results/domain/premium_insight_section.dart';
 import 'package:love_insight_scanner/features/results/domain/signal_profile.dart';
@@ -73,6 +74,20 @@ void main() {
         tensionLine: 'Tension',
         potentialLine: 'Potential',
         lockedHook: 'Locked',
+        lockedItems: const [
+          LockedTeaserItem(
+            id: 'core_dynamic',
+            title: 'What is really driving this',
+            previewText: 'Preview one',
+            premiumTargetKey: 'core_dynamic',
+          ),
+          LockedTeaserItem(
+            id: 'timing',
+            title: 'What the next step depends on',
+            previewText: 'Preview two',
+            premiumTargetKey: 'timing_outlook',
+          ),
+        ],
       ),
       premiumUnlocked: true,
       premiumReport: PremiumInsightReport(
@@ -146,6 +161,7 @@ void main() {
           tensionLine: 'Tension',
           potentialLine: 'Potential',
           lockedHook: 'Locked',
+          lockedItems: [],
         ),
         premiumUnlocked: false,
         generatorVersion: 'mvp_v1',

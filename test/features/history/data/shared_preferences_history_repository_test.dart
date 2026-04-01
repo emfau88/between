@@ -3,6 +3,7 @@ import 'package:love_insight_scanner/features/history/data/history_local_storage
 import 'package:love_insight_scanner/features/history/data/shared_preferences_history_repository.dart';
 import 'package:love_insight_scanner/features/history/domain/saved_scan.dart';
 import 'package:love_insight_scanner/features/results/domain/insight_teaser.dart';
+import 'package:love_insight_scanner/features/results/domain/locked_teaser_item.dart';
 import 'package:love_insight_scanner/features/results/domain/premium_insight_report.dart';
 import 'package:love_insight_scanner/features/results/domain/premium_insight_section.dart';
 import 'package:love_insight_scanner/features/results/domain/signal_profile.dart';
@@ -54,6 +55,14 @@ SavedScan _savedScan({required String id, required String timestamp}) {
       tensionLine: 'Tension',
       potentialLine: 'Potential',
       lockedHook: 'Hook',
+      lockedItems: [
+        LockedTeaserItem(
+          id: 'core_dynamic',
+          title: 'What is really driving this',
+          previewText: 'Preview',
+          premiumTargetKey: 'core_dynamic',
+        ),
+      ],
     ),
     premiumUnlocked: true,
     premiumReport: const PremiumInsightReport(

@@ -9,6 +9,7 @@ import 'package:love_insight_scanner/features/paywall/domain/entitlement_provide
 import 'package:love_insight_scanner/features/paywall/presentation/paywall_screen.dart';
 import 'package:love_insight_scanner/features/results/domain/current_scan_draft.dart';
 import 'package:love_insight_scanner/features/results/domain/insight_teaser.dart';
+import 'package:love_insight_scanner/features/results/domain/locked_teaser_item.dart';
 import 'package:love_insight_scanner/features/results/domain/signal_profile.dart';
 import 'package:love_insight_scanner/features/results/presentation/current_scan_draft_provider.dart';
 import 'package:love_insight_scanner/features/scanner/domain/scan_input.dart';
@@ -31,8 +32,8 @@ void main() {
   testWidgets('paywall renders offer cards and restore entry', (tester) async {
     await _pumpPaywallScreen(tester, draft: _sampleDraft());
 
-    expect(find.text('Single insight unlock'), findsOneWidget);
-    expect(find.text('Unlimited relationship insights'), findsOneWidget);
+    expect(find.text('Unlock this reading'), findsOneWidget);
+    expect(find.text('Unlimited readings'), findsOneWidget);
     expect(find.text('Recommended'), findsOneWidget);
     expect(find.text('Restore purchases'), findsOneWidget);
     expect(find.text('EUR 3.99'), findsOneWidget);
@@ -67,8 +68,8 @@ void main() {
       draft: _sampleDraft(),
     );
 
-    expect(find.text('Einzelnen Insight freischalten'), findsOneWidget);
-    expect(find.text('Unbegrenzte Beziehungs-Insights'), findsOneWidget);
+    expect(find.text('Einzelne Auswertung freischalten'), findsOneWidget);
+    expect(find.text('Unbegrenzte Auswertungen'), findsOneWidget);
     expect(find.text('Empfohlen'), findsOneWidget);
     expect(find.text('Kaeufe wiederherstellen'), findsOneWidget);
   });
@@ -138,6 +139,14 @@ class _SampleInput {
         'There is still enough pull here to make the story feel open.',
     lockedHook:
         'What stays locked is the deeper pattern behind the hesitation.',
+    lockedItems: [
+      LockedTeaserItem(
+        id: 'core_dynamic',
+        title: 'What is really driving this',
+        previewText: 'Preview',
+        premiumTargetKey: 'core_dynamic',
+      ),
+    ],
   );
 }
 

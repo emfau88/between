@@ -6,6 +6,7 @@ import 'package:love_insight_scanner/features/results/domain/breakup_profile_ban
 import 'package:love_insight_scanner/features/results/domain/crush_profile_bands.dart';
 import 'package:love_insight_scanner/features/results/domain/current_scan_draft_factory.dart';
 import 'package:love_insight_scanner/features/results/domain/insight_teaser_assembler.dart';
+import 'package:love_insight_scanner/features/results/domain/locked_teaser_items_generator.dart';
 import 'package:love_insight_scanner/features/results/domain/relationship_profile_bands.dart';
 import 'package:love_insight_scanner/features/results/domain/signal_profile.dart';
 import 'package:love_insight_scanner/features/results/domain/signal_profile_generator.dart';
@@ -28,7 +29,10 @@ void main() {
       seedDeriver: ScanSeedDeriver(SeedBuilder()),
       guardrails: SignalProfileGuardrails(),
     ),
-    insightTeaserAssembler: InsightTeaserAssembler(TeaserLineGenerators()),
+    insightTeaserAssembler: InsightTeaserAssembler(
+      TeaserLineGenerators(),
+      LockedTeaserItemsGenerator(),
+    ),
   );
 
   test('crush create sets only crush-specific bands', () {

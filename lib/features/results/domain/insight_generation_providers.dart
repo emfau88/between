@@ -4,6 +4,7 @@ import '../../../core/seed/seed_builder.dart';
 import '../../scanner/domain/scan_seed_deriver.dart';
 import 'current_scan_draft_factory.dart';
 import 'insight_teaser_assembler.dart';
+import 'locked_teaser_items_generator.dart';
 import 'premium_insight_report_assembler.dart';
 import 'premium_sections/attraction_glue_generator.dart';
 import 'premium_sections/core_dynamic_generator.dart';
@@ -40,8 +41,17 @@ final teaserLineGeneratorsProvider = Provider<TeaserLineGenerators>((ref) {
   return const TeaserLineGenerators();
 });
 
+final lockedTeaserItemsGeneratorProvider = Provider<LockedTeaserItemsGenerator>((
+  ref,
+) {
+  return const LockedTeaserItemsGenerator();
+});
+
 final insightTeaserAssemblerProvider = Provider<InsightTeaserAssembler>((ref) {
-  return InsightTeaserAssembler(ref.read(teaserLineGeneratorsProvider));
+  return InsightTeaserAssembler(
+    ref.read(teaserLineGeneratorsProvider),
+    ref.read(lockedTeaserItemsGeneratorProvider),
+  );
 });
 
 final currentScanDraftFactoryProvider = Provider<CurrentScanDraftFactory>((
