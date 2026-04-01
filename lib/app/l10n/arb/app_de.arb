@@ -26,6 +26,7 @@
   "scanOtherBirthdayLabel": "Geburtstag der anderen Person (optional)",
   "scanRelationshipTypeLabel": "Beziehungsstatus",
   "scanConcernLabel": "Was beschaeftigt dich gerade?",
+  "scanSettingQuestionsLabel": "Verfeinere deine Verbindung",
   "scanOptionalSelectionLabel": "Falls relevant auswaehlen",
   "crushContactFrequencyQuestion": "Wie viel Kontakt gibt es?",
   "crushContactFrequencyNone": "keiner",

@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../../../../app/l10n/app_localizations.dart';
 import '../../domain/breakup_enums.dart';
 import '../scan_option_localizations.dart';
+import 'scan_chip_question.dart';
 
 class BreakupQuestionsSection extends StatelessWidget {
   const BreakupQuestionsSection({
@@ -35,105 +36,45 @@ class BreakupQuestionsSection extends StatelessWidget {
     final l10n = AppLocalizations.of(context)!;
 
     return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        DropdownButtonFormField<BreakupInitiative>(
-          initialValue: breakupInitiative,
-          isExpanded: true,
-          decoration: InputDecoration(
-            labelText: l10n.breakupInitiativeQuestion,
-          ),
-          items: [
-            DropdownMenuItem<BreakupInitiative>(
-              value: null,
-              child: Text(l10n.scanOptionalSelectionLabel),
-            ),
-            ...BreakupInitiative.values.map(
-              (value) => DropdownMenuItem<BreakupInitiative>(
-                value: value,
-                child: Text(value.localizedLabel(l10n)),
-              ),
-            ),
-          ],
+        ScanChipQuestion<BreakupInitiative>(
+          label: l10n.breakupInitiativeQuestion,
+          options: BreakupInitiative.values,
+          selectedValue: breakupInitiative,
+          labelBuilder: (value) => value.localizedLabel(l10n),
           onChanged: onBreakupInitiativeChanged,
         ),
-        const SizedBox(height: 16),
-        DropdownButtonFormField<BreakupContact>(
-          initialValue: breakupContact,
-          isExpanded: true,
-          decoration: InputDecoration(labelText: l10n.breakupContactQuestion),
-          items: [
-            DropdownMenuItem<BreakupContact>(
-              value: null,
-              child: Text(l10n.scanOptionalSelectionLabel),
-            ),
-            ...BreakupContact.values.map(
-              (value) => DropdownMenuItem<BreakupContact>(
-                value: value,
-                child: Text(value.localizedLabel(l10n)),
-              ),
-            ),
-          ],
+        const SizedBox(height: 20),
+        ScanChipQuestion<BreakupContact>(
+          label: l10n.breakupContactQuestion,
+          options: BreakupContact.values,
+          selectedValue: breakupContact,
+          labelBuilder: (value) => value.localizedLabel(l10n),
           onChanged: onBreakupContactChanged,
         ),
-        const SizedBox(height: 16),
-        DropdownButtonFormField<BreakupUnresolved>(
-          initialValue: breakupUnresolved,
-          isExpanded: true,
-          decoration: InputDecoration(
-            labelText: l10n.breakupUnresolvedQuestion,
-          ),
-          items: [
-            DropdownMenuItem<BreakupUnresolved>(
-              value: null,
-              child: Text(l10n.scanOptionalSelectionLabel),
-            ),
-            ...BreakupUnresolved.values.map(
-              (value) => DropdownMenuItem<BreakupUnresolved>(
-                value: value,
-                child: Text(value.localizedLabel(l10n)),
-              ),
-            ),
-          ],
+        const SizedBox(height: 20),
+        ScanChipQuestion<BreakupUnresolved>(
+          label: l10n.breakupUnresolvedQuestion,
+          options: BreakupUnresolved.values,
+          selectedValue: breakupUnresolved,
+          labelBuilder: (value) => value.localizedLabel(l10n),
           onChanged: onBreakupUnresolvedChanged,
         ),
-        const SizedBox(height: 16),
-        DropdownButtonFormField<BreakupEmotionalStand>(
-          initialValue: breakupEmotionalStand,
-          isExpanded: true,
-          decoration: InputDecoration(
-            labelText: l10n.breakupEmotionalStandQuestion,
-          ),
-          items: [
-            DropdownMenuItem<BreakupEmotionalStand>(
-              value: null,
-              child: Text(l10n.scanOptionalSelectionLabel),
-            ),
-            ...BreakupEmotionalStand.values.map(
-              (value) => DropdownMenuItem<BreakupEmotionalStand>(
-                value: value,
-                child: Text(value.localizedLabel(l10n)),
-              ),
-            ),
-          ],
+        const SizedBox(height: 20),
+        ScanChipQuestion<BreakupEmotionalStand>(
+          label: l10n.breakupEmotionalStandQuestion,
+          options: BreakupEmotionalStand.values,
+          selectedValue: breakupEmotionalStand,
+          labelBuilder: (value) => value.localizedLabel(l10n),
           onChanged: onBreakupEmotionalStandChanged,
         ),
-        const SizedBox(height: 16),
-        DropdownButtonFormField<BreakupDirection>(
-          initialValue: breakupDirection,
-          isExpanded: true,
-          decoration: InputDecoration(labelText: l10n.breakupDirectionQuestion),
-          items: [
-            DropdownMenuItem<BreakupDirection>(
-              value: null,
-              child: Text(l10n.scanOptionalSelectionLabel),
-            ),
-            ...BreakupDirection.values.map(
-              (value) => DropdownMenuItem<BreakupDirection>(
-                value: value,
-                child: Text(value.localizedLabel(l10n)),
-              ),
-            ),
-          ],
+        const SizedBox(height: 20),
+        ScanChipQuestion<BreakupDirection>(
+          label: l10n.breakupDirectionQuestion,
+          options: BreakupDirection.values,
+          selectedValue: breakupDirection,
+          labelBuilder: (value) => value.localizedLabel(l10n),
           onChanged: onBreakupDirectionChanged,
         ),
       ],

@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../../../../app/l10n/app_localizations.dart';
 import '../../domain/situationship_enums.dart';
 import '../scan_option_localizations.dart';
+import 'scan_chip_question.dart';
 
 class SituationshipQuestionsSection extends StatelessWidget {
   const SituationshipQuestionsSection({
@@ -35,109 +36,45 @@ class SituationshipQuestionsSection extends StatelessWidget {
     final l10n = AppLocalizations.of(context)!;
 
     return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        DropdownButtonFormField<SituationshipClarity>(
-          initialValue: situationshipClarity,
-          isExpanded: true,
-          decoration: InputDecoration(
-            labelText: l10n.situationshipClarityQuestion,
-          ),
-          items: [
-            DropdownMenuItem<SituationshipClarity>(
-              value: null,
-              child: Text(l10n.scanOptionalSelectionLabel),
-            ),
-            ...SituationshipClarity.values.map(
-              (value) => DropdownMenuItem<SituationshipClarity>(
-                value: value,
-                child: Text(value.localizedLabel(l10n)),
-              ),
-            ),
-          ],
+        ScanChipQuestion<SituationshipClarity>(
+          label: l10n.situationshipClarityQuestion,
+          options: SituationshipClarity.values,
+          selectedValue: situationshipClarity,
+          labelBuilder: (value) => value.localizedLabel(l10n),
           onChanged: onSituationshipClarityChanged,
         ),
-        const SizedBox(height: 16),
-        DropdownButtonFormField<CommitmentAvoidance>(
-          initialValue: commitmentAvoidance,
-          isExpanded: true,
-          decoration: InputDecoration(
-            labelText: l10n.situationshipCommitmentAvoidanceQuestion,
-          ),
-          items: [
-            DropdownMenuItem<CommitmentAvoidance>(
-              value: null,
-              child: Text(l10n.scanOptionalSelectionLabel),
-            ),
-            ...CommitmentAvoidance.values.map(
-              (value) => DropdownMenuItem<CommitmentAvoidance>(
-                value: value,
-                child: Text(value.localizedLabel(l10n)),
-              ),
-            ),
-          ],
+        const SizedBox(height: 20),
+        ScanChipQuestion<CommitmentAvoidance>(
+          label: l10n.situationshipCommitmentAvoidanceQuestion,
+          options: CommitmentAvoidance.values,
+          selectedValue: commitmentAvoidance,
+          labelBuilder: (value) => value.localizedLabel(l10n),
           onChanged: onCommitmentAvoidanceChanged,
         ),
-        const SizedBox(height: 16),
-        DropdownButtonFormField<EmotionalBalance>(
-          initialValue: emotionalBalance,
-          isExpanded: true,
-          decoration: InputDecoration(
-            labelText: l10n.situationshipEmotionalBalanceQuestion,
-          ),
-          items: [
-            DropdownMenuItem<EmotionalBalance>(
-              value: null,
-              child: Text(l10n.scanOptionalSelectionLabel),
-            ),
-            ...EmotionalBalance.values.map(
-              (value) => DropdownMenuItem<EmotionalBalance>(
-                value: value,
-                child: Text(value.localizedLabel(l10n)),
-              ),
-            ),
-          ],
+        const SizedBox(height: 20),
+        ScanChipQuestion<EmotionalBalance>(
+          label: l10n.situationshipEmotionalBalanceQuestion,
+          options: EmotionalBalance.values,
+          selectedValue: emotionalBalance,
+          labelBuilder: (value) => value.localizedLabel(l10n),
           onChanged: onEmotionalBalanceChanged,
         ),
-        const SizedBox(height: 16),
-        DropdownButtonFormField<StayReason>(
-          initialValue: stayReason,
-          isExpanded: true,
-          decoration: InputDecoration(
-            labelText: l10n.situationshipStayReasonQuestion,
-          ),
-          items: [
-            DropdownMenuItem<StayReason>(
-              value: null,
-              child: Text(l10n.scanOptionalSelectionLabel),
-            ),
-            ...StayReason.values.map(
-              (value) => DropdownMenuItem<StayReason>(
-                value: value,
-                child: Text(value.localizedLabel(l10n)),
-              ),
-            ),
-          ],
+        const SizedBox(height: 20),
+        ScanChipQuestion<StayReason>(
+          label: l10n.situationshipStayReasonQuestion,
+          options: StayReason.values,
+          selectedValue: stayReason,
+          labelBuilder: (value) => value.localizedLabel(l10n),
           onChanged: onStayReasonChanged,
         ),
-        const SizedBox(height: 16),
-        DropdownButtonFormField<SituationshipDirection>(
-          initialValue: situationshipDirection,
-          isExpanded: true,
-          decoration: InputDecoration(
-            labelText: l10n.situationshipDirectionQuestion,
-          ),
-          items: [
-            DropdownMenuItem<SituationshipDirection>(
-              value: null,
-              child: Text(l10n.scanOptionalSelectionLabel),
-            ),
-            ...SituationshipDirection.values.map(
-              (value) => DropdownMenuItem<SituationshipDirection>(
-                value: value,
-                child: Text(value.localizedLabel(l10n)),
-              ),
-            ),
-          ],
+        const SizedBox(height: 20),
+        ScanChipQuestion<SituationshipDirection>(
+          label: l10n.situationshipDirectionQuestion,
+          options: SituationshipDirection.values,
+          selectedValue: situationshipDirection,
+          labelBuilder: (value) => value.localizedLabel(l10n),
           onChanged: onSituationshipDirectionChanged,
         ),
       ],

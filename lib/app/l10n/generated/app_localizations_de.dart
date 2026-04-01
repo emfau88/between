@@ -96,6 +96,9 @@ class AppLocalizationsDe extends AppLocalizations {
   String get scanConcernLabel => 'Was beschaeftigt dich gerade?';
 
   @override
+  String get scanSettingQuestionsLabel => 'Verfeinere deine Verbindung';
+
+  @override
   String get scanOptionalSelectionLabel => 'Falls relevant auswaehlen';
 
   @override

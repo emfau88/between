@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../../../../app/l10n/app_localizations.dart';
 import '../../domain/talking_stage_enums.dart';
 import '../scan_option_localizations.dart';
+import 'scan_chip_question.dart';
 
 class TalkingStageQuestionsSection extends StatelessWidget {
   const TalkingStageQuestionsSection({
@@ -35,109 +36,45 @@ class TalkingStageQuestionsSection extends StatelessWidget {
     final l10n = AppLocalizations.of(context)!;
 
     return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        DropdownButtonFormField<ContactInitiative>(
-          initialValue: contactInitiative,
-          isExpanded: true,
-          decoration: InputDecoration(
-            labelText: l10n.talkingStageContactInitiativeQuestion,
-          ),
-          items: [
-            DropdownMenuItem<ContactInitiative>(
-              value: null,
-              child: Text(l10n.scanOptionalSelectionLabel),
-            ),
-            ...ContactInitiative.values.map(
-              (value) => DropdownMenuItem<ContactInitiative>(
-                value: value,
-                child: Text(value.localizedLabel(l10n)),
-              ),
-            ),
-          ],
+        ScanChipQuestion<ContactInitiative>(
+          label: l10n.talkingStageContactInitiativeQuestion,
+          options: ContactInitiative.values,
+          selectedValue: contactInitiative,
+          labelBuilder: (value) => value.localizedLabel(l10n),
           onChanged: onContactInitiativeChanged,
         ),
-        const SizedBox(height: 16),
-        DropdownButtonFormField<InterestQuality>(
-          initialValue: interestQuality,
-          isExpanded: true,
-          decoration: InputDecoration(
-            labelText: l10n.talkingStageInterestQualityQuestion,
-          ),
-          items: [
-            DropdownMenuItem<InterestQuality>(
-              value: null,
-              child: Text(l10n.scanOptionalSelectionLabel),
-            ),
-            ...InterestQuality.values.map(
-              (value) => DropdownMenuItem<InterestQuality>(
-                value: value,
-                child: Text(value.localizedLabel(l10n)),
-              ),
-            ),
-          ],
+        const SizedBox(height: 20),
+        ScanChipQuestion<InterestQuality>(
+          label: l10n.talkingStageInterestQualityQuestion,
+          options: InterestQuality.values,
+          selectedValue: interestQuality,
+          labelBuilder: (value) => value.localizedLabel(l10n),
           onChanged: onInterestQualityChanged,
         ),
-        const SizedBox(height: 16),
-        DropdownButtonFormField<ContactConsistency>(
-          initialValue: contactConsistency,
-          isExpanded: true,
-          decoration: InputDecoration(
-            labelText: l10n.talkingStageContactConsistencyQuestion,
-          ),
-          items: [
-            DropdownMenuItem<ContactConsistency>(
-              value: null,
-              child: Text(l10n.scanOptionalSelectionLabel),
-            ),
-            ...ContactConsistency.values.map(
-              (value) => DropdownMenuItem<ContactConsistency>(
-                value: value,
-                child: Text(value.localizedLabel(l10n)),
-              ),
-            ),
-          ],
+        const SizedBox(height: 20),
+        ScanChipQuestion<ContactConsistency>(
+          label: l10n.talkingStageContactConsistencyQuestion,
+          options: ContactConsistency.values,
+          selectedValue: contactConsistency,
+          labelBuilder: (value) => value.localizedLabel(l10n),
           onChanged: onContactConsistencyChanged,
         ),
-        const SizedBox(height: 16),
-        DropdownButtonFormField<TalkingStageBlockade>(
-          initialValue: talkingStageBlockade,
-          isExpanded: true,
-          decoration: InputDecoration(
-            labelText: l10n.talkingStageBlockadeQuestion,
-          ),
-          items: [
-            DropdownMenuItem<TalkingStageBlockade>(
-              value: null,
-              child: Text(l10n.scanOptionalSelectionLabel),
-            ),
-            ...TalkingStageBlockade.values.map(
-              (value) => DropdownMenuItem<TalkingStageBlockade>(
-                value: value,
-                child: Text(value.localizedLabel(l10n)),
-              ),
-            ),
-          ],
+        const SizedBox(height: 20),
+        ScanChipQuestion<TalkingStageBlockade>(
+          label: l10n.talkingStageBlockadeQuestion,
+          options: TalkingStageBlockade.values,
+          selectedValue: talkingStageBlockade,
+          labelBuilder: (value) => value.localizedLabel(l10n),
           onChanged: onTalkingStageBlockadeChanged,
         ),
-        const SizedBox(height: 16),
-        DropdownButtonFormField<TalkingStageDirection>(
-          initialValue: talkingStageDirection,
-          isExpanded: true,
-          decoration: InputDecoration(
-            labelText: l10n.talkingStageDirectionQuestion,
-          ),
-          items: [
-            DropdownMenuItem<TalkingStageDirection>(
-              value: null,
-              child: Text(l10n.scanOptionalSelectionLabel),
-            ),
-            ...TalkingStageDirection.values.map(
-              (value) => DropdownMenuItem<TalkingStageDirection>(
-                value: value,
-                child: Text(value.localizedLabel(l10n)),
-              ),
-            ),
-          ],
+        const SizedBox(height: 20),
+        ScanChipQuestion<TalkingStageDirection>(
+          label: l10n.talkingStageDirectionQuestion,
+          options: TalkingStageDirection.values,
+          selectedValue: talkingStageDirection,
+          labelBuilder: (value) => value.localizedLabel(l10n),
           onChanged: onTalkingStageDirectionChanged,
         ),
       ],

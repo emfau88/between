@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../../../../app/l10n/app_localizations.dart';
 import '../../domain/crush_signal_enums.dart';
 import '../scan_option_localizations.dart';
+import 'scan_chip_question.dart';
 
 class CrushQuestionsSection extends StatelessWidget {
   const CrushQuestionsSection({
@@ -35,109 +36,45 @@ class CrushQuestionsSection extends StatelessWidget {
     final l10n = AppLocalizations.of(context)!;
 
     return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        DropdownButtonFormField<ContactFrequency>(
-          initialValue: contactFrequency,
-          isExpanded: true,
-          decoration: InputDecoration(
-            labelText: l10n.crushContactFrequencyQuestion,
-          ),
-          items: [
-            DropdownMenuItem<ContactFrequency>(
-              value: null,
-              child: Text(l10n.scanOptionalSelectionLabel),
-            ),
-            ...ContactFrequency.values.map(
-              (value) => DropdownMenuItem<ContactFrequency>(
-                value: value,
-                child: Text(value.localizedLabel(l10n)),
-              ),
-            ),
-          ],
+        ScanChipQuestion<ContactFrequency>(
+          label: l10n.crushContactFrequencyQuestion,
+          options: ContactFrequency.values,
+          selectedValue: contactFrequency,
+          labelBuilder: (value) => value.localizedLabel(l10n),
           onChanged: onContactFrequencyChanged,
         ),
-        const SizedBox(height: 16),
-        DropdownButtonFormField<PersonReaction>(
-          initialValue: personReaction,
-          isExpanded: true,
-          decoration: InputDecoration(
-            labelText: l10n.crushPersonReactionQuestion,
-          ),
-          items: [
-            DropdownMenuItem<PersonReaction>(
-              value: null,
-              child: Text(l10n.scanOptionalSelectionLabel),
-            ),
-            ...PersonReaction.values.map(
-              (value) => DropdownMenuItem<PersonReaction>(
-                value: value,
-                child: Text(value.localizedLabel(l10n)),
-              ),
-            ),
-          ],
+        const SizedBox(height: 20),
+        ScanChipQuestion<PersonReaction>(
+          label: l10n.crushPersonReactionQuestion,
+          options: PersonReaction.values,
+          selectedValue: personReaction,
+          labelBuilder: (value) => value.localizedLabel(l10n),
           onChanged: onPersonReactionChanged,
         ),
-        const SizedBox(height: 16),
-        DropdownButtonFormField<SignalClarity>(
-          initialValue: signalClarity,
-          isExpanded: true,
-          decoration: InputDecoration(
-            labelText: l10n.crushSignalClarityQuestion,
-          ),
-          items: [
-            DropdownMenuItem<SignalClarity>(
-              value: null,
-              child: Text(l10n.scanOptionalSelectionLabel),
-            ),
-            ...SignalClarity.values.map(
-              (value) => DropdownMenuItem<SignalClarity>(
-                value: value,
-                child: Text(value.localizedLabel(l10n)),
-              ),
-            ),
-          ],
+        const SizedBox(height: 20),
+        ScanChipQuestion<SignalClarity>(
+          label: l10n.crushSignalClarityQuestion,
+          options: SignalClarity.values,
+          selectedValue: signalClarity,
+          labelBuilder: (value) => value.localizedLabel(l10n),
           onChanged: onSignalClarityChanged,
         ),
-        const SizedBox(height: 16),
-        DropdownButtonFormField<BlockadeType>(
-          initialValue: blockadeType,
-          isExpanded: true,
-          decoration: InputDecoration(
-            labelText: l10n.crushBlockadeTypeQuestion,
-          ),
-          items: [
-            DropdownMenuItem<BlockadeType>(
-              value: null,
-              child: Text(l10n.scanOptionalSelectionLabel),
-            ),
-            ...BlockadeType.values.map(
-              (value) => DropdownMenuItem<BlockadeType>(
-                value: value,
-                child: Text(value.localizedLabel(l10n)),
-              ),
-            ),
-          ],
+        const SizedBox(height: 20),
+        ScanChipQuestion<BlockadeType>(
+          label: l10n.crushBlockadeTypeQuestion,
+          options: BlockadeType.values,
+          selectedValue: blockadeType,
+          labelBuilder: (value) => value.localizedLabel(l10n),
           onChanged: onBlockadeTypeChanged,
         ),
-        const SizedBox(height: 16),
-        DropdownButtonFormField<SituationDirection>(
-          initialValue: situationDirection,
-          isExpanded: true,
-          decoration: InputDecoration(
-            labelText: l10n.crushSituationDirectionQuestion,
-          ),
-          items: [
-            DropdownMenuItem<SituationDirection>(
-              value: null,
-              child: Text(l10n.scanOptionalSelectionLabel),
-            ),
-            ...SituationDirection.values.map(
-              (value) => DropdownMenuItem<SituationDirection>(
-                value: value,
-                child: Text(value.localizedLabel(l10n)),
-              ),
-            ),
-          ],
+        const SizedBox(height: 20),
+        ScanChipQuestion<SituationDirection>(
+          label: l10n.crushSituationDirectionQuestion,
+          options: SituationDirection.values,
+          selectedValue: situationDirection,
+          labelBuilder: (value) => value.localizedLabel(l10n),
           onChanged: onSituationDirectionChanged,
         ),
       ],

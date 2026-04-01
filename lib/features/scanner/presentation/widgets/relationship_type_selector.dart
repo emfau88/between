@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../../../../app/l10n/app_localizations.dart';
 import '../../domain/relationship_type.dart';
 import '../scan_option_localizations.dart';
+import 'scan_chip_question.dart';
 
 class RelationshipTypeSelector extends StatelessWidget {
   const RelationshipTypeSelector({
@@ -18,22 +19,13 @@ class RelationshipTypeSelector extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
 
-    return DropdownButtonFormField<RelationshipType>(
-      initialValue: value,
-      isExpanded: true,
-      decoration: InputDecoration(labelText: l10n.scanRelationshipTypeLabel),
-      items: [
-        DropdownMenuItem<RelationshipType>(
-          value: null,
-          child: Text(l10n.scanOptionalSelectionLabel),
-        ),
-        ...RelationshipType.values.map(
-          (type) => DropdownMenuItem<RelationshipType>(
-            value: type,
-            child: Text(type.localizedLabel(l10n)),
-          ),
-        ),
-      ],
+    return ScanChipQuestion<RelationshipType>(
+      label: l10n.scanRelationshipTypeLabel,
+      options: RelationshipType.values
+          .where((type) => type != RelationshipType.undefined)
+          .toList(),
+      selectedValue: value,
+      labelBuilder: (type) => type.localizedLabel(l10n),
       onChanged: onChanged,
     );
   }

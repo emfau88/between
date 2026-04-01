@@ -254,6 +254,12 @@ abstract class AppLocalizations {
   /// **'What is on your mind right now?'**
   String get scanConcernLabel;
 
+  /// No description provided for @scanSettingQuestionsLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Refine your connection'**
+  String get scanSettingQuestionsLabel;
+
   /// No description provided for @scanOptionalSelectionLabel.
   ///
   /// In en, this message translates to:

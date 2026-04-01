@@ -118,17 +118,28 @@ class _ScanInputScreenState extends ConsumerState<ScanInputScreen> {
               onClear: () => controller.updatePersonBBirthday(null),
             ),
             const SizedBox(height: 16),
-            RelationshipTypeSelector(
-              value: input.relationshipType,
-              onChanged: controller.updateRelationshipType,
-            ),
-            const SizedBox(height: 16),
             CurrentConcernSelector(
               value: input.currentConcern,
               onChanged: controller.updateCurrentConcern,
             ),
+            const SizedBox(height: 16),
+            RelationshipTypeSelector(
+              value: input.relationshipType,
+              onChanged: controller.updateRelationshipType,
+            ),
             if (input.relationshipType == RelationshipType.crush) ...[
               const SizedBox(height: 16),
+              Padding(
+                padding: const EdgeInsets.only(top: 8, bottom: 4),
+                child: Text(
+                  l10n.scanSettingQuestionsLabel,
+                  style: const TextStyle(
+                    fontSize: 11,
+                    color: Color(0xFF6B5A8A),
+                    fontStyle: FontStyle.italic,
+                  ),
+                ),
+              ),
               CrushQuestionsSection(
                 contactFrequency: input.contactFrequency,
                 personReaction: input.personReaction,
@@ -145,6 +156,17 @@ class _ScanInputScreenState extends ConsumerState<ScanInputScreen> {
             ],
             if (input.relationshipType == RelationshipType.talkingStage) ...[
               const SizedBox(height: 16),
+              Padding(
+                padding: const EdgeInsets.only(top: 8, bottom: 4),
+                child: Text(
+                  l10n.scanSettingQuestionsLabel,
+                  style: const TextStyle(
+                    fontSize: 11,
+                    color: Color(0xFF6B5A8A),
+                    fontStyle: FontStyle.italic,
+                  ),
+                ),
+              ),
               TalkingStageQuestionsSection(
                 contactInitiative: input.contactInitiative,
                 interestQuality: input.interestQuality,
@@ -163,6 +185,17 @@ class _ScanInputScreenState extends ConsumerState<ScanInputScreen> {
             ],
             if (input.relationshipType == RelationshipType.situationship) ...[
               const SizedBox(height: 16),
+              Padding(
+                padding: const EdgeInsets.only(top: 8, bottom: 4),
+                child: Text(
+                  l10n.scanSettingQuestionsLabel,
+                  style: const TextStyle(
+                    fontSize: 11,
+                    color: Color(0xFF6B5A8A),
+                    fontStyle: FontStyle.italic,
+                  ),
+                ),
+              ),
               SituationshipQuestionsSection(
                 situationshipClarity: input.situationshipClarity,
                 commitmentAvoidance: input.commitmentAvoidance,
@@ -181,6 +214,17 @@ class _ScanInputScreenState extends ConsumerState<ScanInputScreen> {
             ],
             if (input.relationshipType == RelationshipType.breakupEx) ...[
               const SizedBox(height: 16),
+              Padding(
+                padding: const EdgeInsets.only(top: 8, bottom: 4),
+                child: Text(
+                  l10n.scanSettingQuestionsLabel,
+                  style: const TextStyle(
+                    fontSize: 11,
+                    color: Color(0xFF6B5A8A),
+                    fontStyle: FontStyle.italic,
+                  ),
+                ),
+              ),
               BreakupQuestionsSection(
                 breakupInitiative: input.breakupInitiative,
                 breakupContact: input.breakupContact,
@@ -197,6 +241,17 @@ class _ScanInputScreenState extends ConsumerState<ScanInputScreen> {
             ],
             if (input.relationshipType == RelationshipType.relationship) ...[
               const SizedBox(height: 16),
+              Padding(
+                padding: const EdgeInsets.only(top: 8, bottom: 4),
+                child: Text(
+                  l10n.scanSettingQuestionsLabel,
+                  style: const TextStyle(
+                    fontSize: 11,
+                    color: Color(0xFF6B5A8A),
+                    fontStyle: FontStyle.italic,
+                  ),
+                ),
+              ),
               RelationshipQuestionsSection(
                 relationshipChange: input.relationshipChange,
                 conflictStyle: input.conflictStyle,

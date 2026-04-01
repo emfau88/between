@@ -26,6 +26,7 @@
   "scanOtherBirthdayLabel": "Other person's birthday (optional)",
   "scanRelationshipTypeLabel": "Relationship status",
   "scanConcernLabel": "What is on your mind right now?",
+  "scanSettingQuestionsLabel": "Refine your connection",
   "scanOptionalSelectionLabel": "Select if relevant",
   "crushContactFrequencyQuestion": "How much contact is there?",
   "crushContactFrequencyNone": "None",

@@ -94,6 +94,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get scanConcernLabel => 'What is on your mind right now?';
 
   @override
+  String get scanSettingQuestionsLabel => 'Refine your connection';
+
+  @override
   String get scanOptionalSelectionLabel => 'Select if relevant';
 
   @override
