@@ -108,6 +108,63 @@ class AppLocalizationsDe extends AppLocalizations {
   String get scanClearDateLabel => 'Entfernen';
 
   @override
+  String get resultsScreenTitle => 'Dein Teaser';
+
+  @override
+  String get resultsDraftMissingTitle => 'Noch kein Teaser verfuegbar';
+
+  @override
+  String get resultsDraftMissingBody =>
+      'Starte zuerst einen Scan, damit der aktuelle Teaser-Flow etwas anzeigen kann.';
+
+  @override
+  String get resultsHeadlineCardLabel => 'Aktuelle Verbindungslesart';
+
+  @override
+  String get resultsTensionCardTitle => 'Was angespannt wirkt';
+
+  @override
+  String get resultsPotentialCardTitle => 'Was weiter Zugkraft hat';
+
+  @override
+  String get resultsLockedPreviewTitle => 'Was sich als Naechstes freischaltet';
+
+  @override
+  String get resultsPreviewItemCoreDynamic =>
+      'Kerndynamik und emotionales Muster';
+
+  @override
+  String get resultsPreviewItemHiddenImbalance =>
+      'Verdeckte Schieflage und Vertrauensreibung';
+
+  @override
+  String get resultsPreviewItemTiming =>
+      'Timing, Ausblick und konkrete Guidance';
+
+  @override
+  String get resultsUnlockCta => 'Vollstaendigen Insight freischalten';
+
+  @override
+  String get paywallTitle => 'Insight freischalten';
+
+  @override
+  String get paywallHeadline =>
+      'Sieh, wo echte Anziehung endet und emotionale Schieflage beginnt.';
+
+  @override
+  String get paywallBody =>
+      'Diese Huelle haelt den Paywall-Einstieg sauber, waehrend Billing in diesem Block bewusst ausserhalb des Scopes bleibt.';
+
+  @override
+  String get paywallSingleUnlockLabel => 'Diesen Insight freischalten';
+
+  @override
+  String get paywallUnlimitedLabel => 'Unbegrenzte Insights erhalten';
+
+  @override
+  String get paywallRestoreLabel => 'Kaeufe wiederherstellen';
+
+  @override
   String get relationshipTypeTalkingStage => 'Kennenlernphase';
 
   @override

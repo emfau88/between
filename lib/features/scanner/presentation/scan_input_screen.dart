@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../../app/l10n/app_localizations.dart';
+import '../../../app/router/app_router.dart';
 import '../../../shared/widgets/app_scaffold.dart';
 import '../../../shared/widgets/primary_button.dart';
 import '../domain/scan_input_validator.dart';
@@ -112,7 +114,15 @@ class _ScanInputScreenState extends ConsumerState<ScanInputScreen> {
             const SizedBox(height: 24),
             PrimaryButton(
               label: l10n.scanSubmitLabel,
-              onPressed: controller.submit,
+              onPressed: () {
+                final success = controller.submit(
+                  Localizations.localeOf(context),
+                );
+
+                if (success) {
+                  context.goNamed(AppRoute.results.name);
+                }
+              },
             ),
           ],
         ),

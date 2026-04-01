@@ -1,5 +1,8 @@
+import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../results/domain/insight_generation_providers.dart';
+import '../../results/presentation/current_scan_draft_provider.dart';
 import '../domain/current_concern.dart';
 import '../domain/relationship_type.dart';
 import '../domain/scan_input.dart';
@@ -72,17 +75,31 @@ class ScannerFormController extends AutoDisposeNotifier<ScannerFormState> {
     );
   }
 
-  bool submit() {
+  bool submit(Locale locale) {
     final validationResult = ref
         .read(scanInputValidatorProvider)
         .validate(state.input);
+
+    if (!validationResult.isValid) {
+      state = state.copyWith(
+        validationResult: validationResult,
+        hasSubmitted: true,
+      );
+
+      return false;
+    }
+
+    final draft = ref
+        .read(currentScanDraftFactoryProvider)
+        .create(input: state.input, locale: locale);
+    ref.read(currentScanDraftProvider.notifier).save(draft);
 
     state = state.copyWith(
       validationResult: validationResult,
       hasSubmitted: true,
     );
 
-    return validationResult.isValid;
+    return true;
   }
 
   void _updateInput(ScanInput input) {

@@ -5,6 +5,8 @@ import '../../features/home/presentation/home_screen.dart';
 import '../../features/onboarding/presentation/disclaimer_screen.dart';
 import '../../features/onboarding/presentation/language_screen.dart';
 import '../../features/onboarding/presentation/onboarding_intro_screen.dart';
+import '../../features/paywall/presentation/paywall_screen.dart';
+import '../../features/results/presentation/teaser_result_screen.dart';
 import '../../features/scanner/presentation/scan_input_screen.dart';
 import '../../features/settings/presentation/legal_screen.dart';
 import '../../features/settings/presentation/settings_screen.dart';
@@ -31,6 +33,8 @@ final appRouterProvider = Provider<GoRouter>((ref) {
 
         if (location == AppRoute.home.path ||
             location == AppRoute.scan.path ||
+            location == AppRoute.results.path ||
+            location == AppRoute.paywall.path ||
             location == AppRoute.settings.path ||
             location == AppRoute.language.path) {
           return AppRoute.onboardingIntro.path;
@@ -43,6 +47,8 @@ final appRouterProvider = Provider<GoRouter>((ref) {
             location == AppRoute.disclaimer.path ||
             location == AppRoute.home.path ||
             location == AppRoute.scan.path ||
+            location == AppRoute.results.path ||
+            location == AppRoute.paywall.path ||
             location == AppRoute.settings.path) {
           return AppRoute.language.path;
         }
@@ -87,6 +93,16 @@ final appRouterProvider = Provider<GoRouter>((ref) {
         builder: (context, state) => const ScanInputScreen(),
       ),
       GoRoute(
+        path: AppRoute.results.path,
+        name: AppRoute.results.name,
+        builder: (context, state) => const TeaserResultScreen(),
+      ),
+      GoRoute(
+        path: AppRoute.paywall.path,
+        name: AppRoute.paywall.name,
+        builder: (context, state) => const PaywallScreen(),
+      ),
+      GoRoute(
         path: AppRoute.settings.path,
         name: AppRoute.settings.name,
         builder: (context, state) => const SettingsScreen(),
@@ -107,6 +123,8 @@ enum AppRoute {
   language('/onboarding/language'),
   home('/'),
   scan('/scan'),
+  results('/results'),
+  paywall('/paywall'),
   settings('/settings'),
   legal('/settings/legal');
 

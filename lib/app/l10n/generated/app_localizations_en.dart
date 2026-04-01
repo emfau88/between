@@ -106,6 +106,63 @@ class AppLocalizationsEn extends AppLocalizations {
   String get scanClearDateLabel => 'Clear';
 
   @override
+  String get resultsScreenTitle => 'Your teaser';
+
+  @override
+  String get resultsDraftMissingTitle => 'No teaser is ready yet';
+
+  @override
+  String get resultsDraftMissingBody =>
+      'Start a scan first so the current teaser flow has something to show.';
+
+  @override
+  String get resultsHeadlineCardLabel => 'Current connection read';
+
+  @override
+  String get resultsTensionCardTitle => 'What feels tense';
+
+  @override
+  String get resultsPotentialCardTitle => 'What still has pull';
+
+  @override
+  String get resultsLockedPreviewTitle => 'What unlocks next';
+
+  @override
+  String get resultsPreviewItemCoreDynamic =>
+      'Core dynamic and emotional pattern';
+
+  @override
+  String get resultsPreviewItemHiddenImbalance =>
+      'Hidden imbalance and trust friction';
+
+  @override
+  String get resultsPreviewItemTiming =>
+      'Timing, outlook, and practical guidance';
+
+  @override
+  String get resultsUnlockCta => 'Unlock full insight';
+
+  @override
+  String get paywallTitle => 'Unlock insight';
+
+  @override
+  String get paywallHeadline =>
+      'See where real attraction ends and emotional imbalance begins.';
+
+  @override
+  String get paywallBody =>
+      'This shell keeps the paywall entry clean while billing stays out of scope for this block.';
+
+  @override
+  String get paywallSingleUnlockLabel => 'Unlock this insight';
+
+  @override
+  String get paywallUnlimitedLabel => 'Get unlimited insights';
+
+  @override
+  String get paywallRestoreLabel => 'Restore purchases';
+
+  @override
   String get relationshipTypeTalkingStage => 'Talking stage';
 
   @override

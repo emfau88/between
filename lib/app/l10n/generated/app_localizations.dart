@@ -278,6 +278,108 @@ abstract class AppLocalizations {
   /// **'Clear'**
   String get scanClearDateLabel;
 
+  /// No description provided for @resultsScreenTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your teaser'**
+  String get resultsScreenTitle;
+
+  /// No description provided for @resultsDraftMissingTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No teaser is ready yet'**
+  String get resultsDraftMissingTitle;
+
+  /// No description provided for @resultsDraftMissingBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Start a scan first so the current teaser flow has something to show.'**
+  String get resultsDraftMissingBody;
+
+  /// No description provided for @resultsHeadlineCardLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Current connection read'**
+  String get resultsHeadlineCardLabel;
+
+  /// No description provided for @resultsTensionCardTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'What feels tense'**
+  String get resultsTensionCardTitle;
+
+  /// No description provided for @resultsPotentialCardTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'What still has pull'**
+  String get resultsPotentialCardTitle;
+
+  /// No description provided for @resultsLockedPreviewTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'What unlocks next'**
+  String get resultsLockedPreviewTitle;
+
+  /// No description provided for @resultsPreviewItemCoreDynamic.
+  ///
+  /// In en, this message translates to:
+  /// **'Core dynamic and emotional pattern'**
+  String get resultsPreviewItemCoreDynamic;
+
+  /// No description provided for @resultsPreviewItemHiddenImbalance.
+  ///
+  /// In en, this message translates to:
+  /// **'Hidden imbalance and trust friction'**
+  String get resultsPreviewItemHiddenImbalance;
+
+  /// No description provided for @resultsPreviewItemTiming.
+  ///
+  /// In en, this message translates to:
+  /// **'Timing, outlook, and practical guidance'**
+  String get resultsPreviewItemTiming;
+
+  /// No description provided for @resultsUnlockCta.
+  ///
+  /// In en, this message translates to:
+  /// **'Unlock full insight'**
+  String get resultsUnlockCta;
+
+  /// No description provided for @paywallTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Unlock insight'**
+  String get paywallTitle;
+
+  /// No description provided for @paywallHeadline.
+  ///
+  /// In en, this message translates to:
+  /// **'See where real attraction ends and emotional imbalance begins.'**
+  String get paywallHeadline;
+
+  /// No description provided for @paywallBody.
+  ///
+  /// In en, this message translates to:
+  /// **'This shell keeps the paywall entry clean while billing stays out of scope for this block.'**
+  String get paywallBody;
+
+  /// No description provided for @paywallSingleUnlockLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Unlock this insight'**
+  String get paywallSingleUnlockLabel;
+
+  /// No description provided for @paywallUnlimitedLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Get unlimited insights'**
+  String get paywallUnlimitedLabel;
+
+  /// No description provided for @paywallRestoreLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Restore purchases'**
+  String get paywallRestoreLabel;
+
   /// No description provided for @relationshipTypeTalkingStage.
   ///
   /// In en, this message translates to:

@@ -10,4 +10,6 @@ enum AnalyticsEvent {
   onboardingCompleted,
   settingsOpened,
   legalOpened,
+  teaserViewed,
+  teaserUnlockTapped,
 }
