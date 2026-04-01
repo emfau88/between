@@ -380,6 +380,246 @@ abstract class AppLocalizations {
   /// **'Slowly moving'**
   String get crushSituationDirectionSlowlyMoving;
 
+  /// No description provided for @talkingStageContactInitiativeQuestion.
+  ///
+  /// In en, this message translates to:
+  /// **'Who usually keeps the contact going?'**
+  String get talkingStageContactInitiativeQuestion;
+
+  /// No description provided for @talkingStageContactInitiativeMostlyMe.
+  ///
+  /// In en, this message translates to:
+  /// **'Mostly me'**
+  String get talkingStageContactInitiativeMostlyMe;
+
+  /// No description provided for @talkingStageContactInitiativeRoughlyEqual.
+  ///
+  /// In en, this message translates to:
+  /// **'Roughly equal'**
+  String get talkingStageContactInitiativeRoughlyEqual;
+
+  /// No description provided for @talkingStageContactInitiativeMostlyThem.
+  ///
+  /// In en, this message translates to:
+  /// **'Mostly them'**
+  String get talkingStageContactInitiativeMostlyThem;
+
+  /// No description provided for @talkingStageInterestQualityQuestion.
+  ///
+  /// In en, this message translates to:
+  /// **'How does the interest feel right now?'**
+  String get talkingStageInterestQualityQuestion;
+
+  /// No description provided for @talkingStageInterestQualityReserved.
+  ///
+  /// In en, this message translates to:
+  /// **'Reserved'**
+  String get talkingStageInterestQualityReserved;
+
+  /// No description provided for @talkingStageInterestQualityHardToRead.
+  ///
+  /// In en, this message translates to:
+  /// **'Hard to read'**
+  String get talkingStageInterestQualityHardToRead;
+
+  /// No description provided for @talkingStageInterestQualityFeelsGenuine.
+  ///
+  /// In en, this message translates to:
+  /// **'Feels genuine'**
+  String get talkingStageInterestQualityFeelsGenuine;
+
+  /// No description provided for @talkingStageContactConsistencyQuestion.
+  ///
+  /// In en, this message translates to:
+  /// **'How consistent is the contact?'**
+  String get talkingStageContactConsistencyQuestion;
+
+  /// No description provided for @talkingStageContactConsistencyKeepsBreaking.
+  ///
+  /// In en, this message translates to:
+  /// **'It keeps breaking off'**
+  String get talkingStageContactConsistencyKeepsBreaking;
+
+  /// No description provided for @talkingStageContactConsistencyComesInWaves.
+  ///
+  /// In en, this message translates to:
+  /// **'It comes in waves'**
+  String get talkingStageContactConsistencyComesInWaves;
+
+  /// No description provided for @talkingStageContactConsistencyStable.
+  ///
+  /// In en, this message translates to:
+  /// **'It feels stable'**
+  String get talkingStageContactConsistencyStable;
+
+  /// No description provided for @talkingStageBlockadeQuestion.
+  ///
+  /// In en, this message translates to:
+  /// **'What is blocking this from feeling clearer?'**
+  String get talkingStageBlockadeQuestion;
+
+  /// No description provided for @talkingStageBlockadeTooLittleKnowledge.
+  ///
+  /// In en, this message translates to:
+  /// **'We still know too little about each other'**
+  String get talkingStageBlockadeTooLittleKnowledge;
+
+  /// No description provided for @talkingStageBlockadeOneKeepsDistance.
+  ///
+  /// In en, this message translates to:
+  /// **'One of us keeps a distance'**
+  String get talkingStageBlockadeOneKeepsDistance;
+
+  /// No description provided for @talkingStageBlockadeUnclearIfMutual.
+  ///
+  /// In en, this message translates to:
+  /// **'I cannot tell if it is mutual'**
+  String get talkingStageBlockadeUnclearIfMutual;
+
+  /// No description provided for @talkingStageDirectionQuestion.
+  ///
+  /// In en, this message translates to:
+  /// **'Where is this heading right now?'**
+  String get talkingStageDirectionQuestion;
+
+  /// No description provided for @talkingStageDirectionStagnating.
+  ///
+  /// In en, this message translates to:
+  /// **'It is stagnating'**
+  String get talkingStageDirectionStagnating;
+
+  /// No description provided for @talkingStageDirectionHardToRead.
+  ///
+  /// In en, this message translates to:
+  /// **'Hard to read'**
+  String get talkingStageDirectionHardToRead;
+
+  /// No description provided for @talkingStageDirectionMovingForward.
+  ///
+  /// In en, this message translates to:
+  /// **'It is moving forward'**
+  String get talkingStageDirectionMovingForward;
+
+  /// No description provided for @situationshipClarityQuestion.
+  ///
+  /// In en, this message translates to:
+  /// **'How clearly have you defined this connection?'**
+  String get situationshipClarityQuestion;
+
+  /// No description provided for @situationshipClarityNeverSpoken.
+  ///
+  /// In en, this message translates to:
+  /// **'We never spoke about it'**
+  String get situationshipClarityNeverSpoken;
+
+  /// No description provided for @situationshipClarityHintedNotNamed.
+  ///
+  /// In en, this message translates to:
+  /// **'It has been hinted but never named'**
+  String get situationshipClarityHintedNotNamed;
+
+  /// No description provided for @situationshipClarityBothKnow.
+  ///
+  /// In en, this message translates to:
+  /// **'We both know what it is'**
+  String get situationshipClarityBothKnow;
+
+  /// No description provided for @situationshipCommitmentAvoidanceQuestion.
+  ///
+  /// In en, this message translates to:
+  /// **'Who is avoiding commitment more?'**
+  String get situationshipCommitmentAvoidanceQuestion;
+
+  /// No description provided for @situationshipCommitmentAvoidanceThemMore.
+  ///
+  /// In en, this message translates to:
+  /// **'Mostly them'**
+  String get situationshipCommitmentAvoidanceThemMore;
+
+  /// No description provided for @situationshipCommitmentAvoidanceBothAvoiding.
+  ///
+  /// In en, this message translates to:
+  /// **'Both of us'**
+  String get situationshipCommitmentAvoidanceBothAvoiding;
+
+  /// No description provided for @situationshipCommitmentAvoidanceMeMore.
+  ///
+  /// In en, this message translates to:
+  /// **'Mostly me'**
+  String get situationshipCommitmentAvoidanceMeMore;
+
+  /// No description provided for @situationshipEmotionalBalanceQuestion.
+  ///
+  /// In en, this message translates to:
+  /// **'Who is investing more emotionally?'**
+  String get situationshipEmotionalBalanceQuestion;
+
+  /// No description provided for @situationshipEmotionalBalanceIInvestMore.
+  ///
+  /// In en, this message translates to:
+  /// **'I invest more'**
+  String get situationshipEmotionalBalanceIInvestMore;
+
+  /// No description provided for @situationshipEmotionalBalanceRoughlyEqual.
+  ///
+  /// In en, this message translates to:
+  /// **'Roughly equal'**
+  String get situationshipEmotionalBalanceRoughlyEqual;
+
+  /// No description provided for @situationshipEmotionalBalanceTheyInvestMore.
+  ///
+  /// In en, this message translates to:
+  /// **'They invest more'**
+  String get situationshipEmotionalBalanceTheyInvestMore;
+
+  /// No description provided for @situationshipStayReasonQuestion.
+  ///
+  /// In en, this message translates to:
+  /// **'Why are you still staying in this?'**
+  String get situationshipStayReasonQuestion;
+
+  /// No description provided for @situationshipStayReasonConnectionFeelsReal.
+  ///
+  /// In en, this message translates to:
+  /// **'Because the connection feels real'**
+  String get situationshipStayReasonConnectionFeelsReal;
+
+  /// No description provided for @situationshipStayReasonFearOfLosingIt.
+  ///
+  /// In en, this message translates to:
+  /// **'Because I am afraid of losing it'**
+  String get situationshipStayReasonFearOfLosingIt;
+
+  /// No description provided for @situationshipStayReasonHopingItSelfResolves.
+  ///
+  /// In en, this message translates to:
+  /// **'Because I hope it will resolve itself'**
+  String get situationshipStayReasonHopingItSelfResolves;
+
+  /// No description provided for @situationshipDirectionQuestion.
+  ///
+  /// In en, this message translates to:
+  /// **'How is the situationship moving right now?'**
+  String get situationshipDirectionQuestion;
+
+  /// No description provided for @situationshipDirectionGoingInCircles.
+  ///
+  /// In en, this message translates to:
+  /// **'It keeps going in circles'**
+  String get situationshipDirectionGoingInCircles;
+
+  /// No description provided for @situationshipDirectionHardToGrasp.
+  ///
+  /// In en, this message translates to:
+  /// **'It is hard to grasp'**
+  String get situationshipDirectionHardToGrasp;
+
+  /// No description provided for @situationshipDirectionSlowlyMoving.
+  ///
+  /// In en, this message translates to:
+  /// **'It is slowly moving'**
+  String get situationshipDirectionSlowlyMoving;
+
   /// No description provided for @scanSubmitLabel.
   ///
   /// In en, this message translates to:

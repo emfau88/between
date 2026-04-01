@@ -161,6 +161,145 @@ class AppLocalizationsEn extends AppLocalizations {
   String get crushSituationDirectionSlowlyMoving => 'Slowly moving';
 
   @override
+  String get talkingStageContactInitiativeQuestion =>
+      'Who usually keeps the contact going?';
+
+  @override
+  String get talkingStageContactInitiativeMostlyMe => 'Mostly me';
+
+  @override
+  String get talkingStageContactInitiativeRoughlyEqual => 'Roughly equal';
+
+  @override
+  String get talkingStageContactInitiativeMostlyThem => 'Mostly them';
+
+  @override
+  String get talkingStageInterestQualityQuestion =>
+      'How does the interest feel right now?';
+
+  @override
+  String get talkingStageInterestQualityReserved => 'Reserved';
+
+  @override
+  String get talkingStageInterestQualityHardToRead => 'Hard to read';
+
+  @override
+  String get talkingStageInterestQualityFeelsGenuine => 'Feels genuine';
+
+  @override
+  String get talkingStageContactConsistencyQuestion =>
+      'How consistent is the contact?';
+
+  @override
+  String get talkingStageContactConsistencyKeepsBreaking =>
+      'It keeps breaking off';
+
+  @override
+  String get talkingStageContactConsistencyComesInWaves => 'It comes in waves';
+
+  @override
+  String get talkingStageContactConsistencyStable => 'It feels stable';
+
+  @override
+  String get talkingStageBlockadeQuestion =>
+      'What is blocking this from feeling clearer?';
+
+  @override
+  String get talkingStageBlockadeTooLittleKnowledge =>
+      'We still know too little about each other';
+
+  @override
+  String get talkingStageBlockadeOneKeepsDistance =>
+      'One of us keeps a distance';
+
+  @override
+  String get talkingStageBlockadeUnclearIfMutual =>
+      'I cannot tell if it is mutual';
+
+  @override
+  String get talkingStageDirectionQuestion =>
+      'Where is this heading right now?';
+
+  @override
+  String get talkingStageDirectionStagnating => 'It is stagnating';
+
+  @override
+  String get talkingStageDirectionHardToRead => 'Hard to read';
+
+  @override
+  String get talkingStageDirectionMovingForward => 'It is moving forward';
+
+  @override
+  String get situationshipClarityQuestion =>
+      'How clearly have you defined this connection?';
+
+  @override
+  String get situationshipClarityNeverSpoken => 'We never spoke about it';
+
+  @override
+  String get situationshipClarityHintedNotNamed =>
+      'It has been hinted but never named';
+
+  @override
+  String get situationshipClarityBothKnow => 'We both know what it is';
+
+  @override
+  String get situationshipCommitmentAvoidanceQuestion =>
+      'Who is avoiding commitment more?';
+
+  @override
+  String get situationshipCommitmentAvoidanceThemMore => 'Mostly them';
+
+  @override
+  String get situationshipCommitmentAvoidanceBothAvoiding => 'Both of us';
+
+  @override
+  String get situationshipCommitmentAvoidanceMeMore => 'Mostly me';
+
+  @override
+  String get situationshipEmotionalBalanceQuestion =>
+      'Who is investing more emotionally?';
+
+  @override
+  String get situationshipEmotionalBalanceIInvestMore => 'I invest more';
+
+  @override
+  String get situationshipEmotionalBalanceRoughlyEqual => 'Roughly equal';
+
+  @override
+  String get situationshipEmotionalBalanceTheyInvestMore => 'They invest more';
+
+  @override
+  String get situationshipStayReasonQuestion =>
+      'Why are you still staying in this?';
+
+  @override
+  String get situationshipStayReasonConnectionFeelsReal =>
+      'Because the connection feels real';
+
+  @override
+  String get situationshipStayReasonFearOfLosingIt =>
+      'Because I am afraid of losing it';
+
+  @override
+  String get situationshipStayReasonHopingItSelfResolves =>
+      'Because I hope it will resolve itself';
+
+  @override
+  String get situationshipDirectionQuestion =>
+      'How is the situationship moving right now?';
+
+  @override
+  String get situationshipDirectionGoingInCircles =>
+      'It keeps going in circles';
+
+  @override
+  String get situationshipDirectionHardToGrasp => 'It is hard to grasp';
+
+  @override
+  String get situationshipDirectionSlowlyMoving => 'It is slowly moving';
+
+  @override
   String get scanSubmitLabel => 'Generate insight';
 
   @override

@@ -2,6 +2,8 @@ import '../../../app/l10n/app_localizations.dart';
 import '../domain/crush_signal_enums.dart';
 import '../domain/current_concern.dart';
 import '../domain/relationship_type.dart';
+import '../domain/situationship_enums.dart';
+import '../domain/talking_stage_enums.dart';
 
 extension RelationshipTypeLocalization on RelationshipType {
   String localizedLabel(AppLocalizations l10n) {
@@ -85,6 +87,136 @@ extension SituationDirectionLocalization on SituationDirection {
         return l10n.crushSituationDirectionHardToRead;
       case SituationDirection.slowlyMoving:
         return l10n.crushSituationDirectionSlowlyMoving;
+    }
+  }
+}
+
+extension ContactInitiativeLocalization on ContactInitiative {
+  String localizedLabel(AppLocalizations l10n) {
+    switch (this) {
+      case ContactInitiative.mostlyMe:
+        return l10n.talkingStageContactInitiativeMostlyMe;
+      case ContactInitiative.roughlyEqual:
+        return l10n.talkingStageContactInitiativeRoughlyEqual;
+      case ContactInitiative.mostlyThem:
+        return l10n.talkingStageContactInitiativeMostlyThem;
+    }
+  }
+}
+
+extension InterestQualityLocalization on InterestQuality {
+  String localizedLabel(AppLocalizations l10n) {
+    switch (this) {
+      case InterestQuality.reserved:
+        return l10n.talkingStageInterestQualityReserved;
+      case InterestQuality.hardToRead:
+        return l10n.talkingStageInterestQualityHardToRead;
+      case InterestQuality.feelsGenuine:
+        return l10n.talkingStageInterestQualityFeelsGenuine;
+    }
+  }
+}
+
+extension ContactConsistencyLocalization on ContactConsistency {
+  String localizedLabel(AppLocalizations l10n) {
+    switch (this) {
+      case ContactConsistency.keepsBreaking:
+        return l10n.talkingStageContactConsistencyKeepsBreaking;
+      case ContactConsistency.comesInWaves:
+        return l10n.talkingStageContactConsistencyComesInWaves;
+      case ContactConsistency.stable:
+        return l10n.talkingStageContactConsistencyStable;
+    }
+  }
+}
+
+extension TalkingStageBlockadeLocalization on TalkingStageBlockade {
+  String localizedLabel(AppLocalizations l10n) {
+    switch (this) {
+      case TalkingStageBlockade.tooLittleKnowledge:
+        return l10n.talkingStageBlockadeTooLittleKnowledge;
+      case TalkingStageBlockade.oneKeepsDistance:
+        return l10n.talkingStageBlockadeOneKeepsDistance;
+      case TalkingStageBlockade.unclearIfMutual:
+        return l10n.talkingStageBlockadeUnclearIfMutual;
+    }
+  }
+}
+
+extension TalkingStageDirectionLocalization on TalkingStageDirection {
+  String localizedLabel(AppLocalizations l10n) {
+    switch (this) {
+      case TalkingStageDirection.stagnating:
+        return l10n.talkingStageDirectionStagnating;
+      case TalkingStageDirection.hardToRead:
+        return l10n.talkingStageDirectionHardToRead;
+      case TalkingStageDirection.movingForward:
+        return l10n.talkingStageDirectionMovingForward;
+    }
+  }
+}
+
+extension SituationshipClarityLocalization on SituationshipClarity {
+  String localizedLabel(AppLocalizations l10n) {
+    switch (this) {
+      case SituationshipClarity.neverSpoken:
+        return l10n.situationshipClarityNeverSpoken;
+      case SituationshipClarity.hintedNotNamed:
+        return l10n.situationshipClarityHintedNotNamed;
+      case SituationshipClarity.bothKnow:
+        return l10n.situationshipClarityBothKnow;
+    }
+  }
+}
+
+extension CommitmentAvoidanceLocalization on CommitmentAvoidance {
+  String localizedLabel(AppLocalizations l10n) {
+    switch (this) {
+      case CommitmentAvoidance.themMore:
+        return l10n.situationshipCommitmentAvoidanceThemMore;
+      case CommitmentAvoidance.bothAvoiding:
+        return l10n.situationshipCommitmentAvoidanceBothAvoiding;
+      case CommitmentAvoidance.meMore:
+        return l10n.situationshipCommitmentAvoidanceMeMore;
+    }
+  }
+}
+
+extension EmotionalBalanceLocalization on EmotionalBalance {
+  String localizedLabel(AppLocalizations l10n) {
+    switch (this) {
+      case EmotionalBalance.iInvestMore:
+        return l10n.situationshipEmotionalBalanceIInvestMore;
+      case EmotionalBalance.roughlyEqual:
+        return l10n.situationshipEmotionalBalanceRoughlyEqual;
+      case EmotionalBalance.theyInvestMore:
+        return l10n.situationshipEmotionalBalanceTheyInvestMore;
+    }
+  }
+}
+
+extension StayReasonLocalization on StayReason {
+  String localizedLabel(AppLocalizations l10n) {
+    switch (this) {
+      case StayReason.connectionFeelsReal:
+        return l10n.situationshipStayReasonConnectionFeelsReal;
+      case StayReason.fearOfLosingIt:
+        return l10n.situationshipStayReasonFearOfLosingIt;
+      case StayReason.hopingItSelfResolves:
+        return l10n.situationshipStayReasonHopingItSelfResolves;
+    }
+  }
+}
+
+extension SituationshipDirectionLocalization on SituationshipDirection {
+  String localizedLabel(AppLocalizations l10n) {
+    switch (this) {
+      case SituationshipDirection.goingInCircles:
+        return l10n.situationshipDirectionGoingInCircles;
+      case SituationshipDirection.hardToGrasp:
+        return l10n.situationshipDirectionHardToGrasp;
+      case SituationshipDirection.slowlyMoving:
+        return l10n.situationshipDirectionSlowlyMoving;
     }
   }
 }

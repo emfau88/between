@@ -9,6 +9,8 @@ import '../domain/relationship_type.dart';
 import '../domain/scan_input.dart';
 import '../domain/scan_input_sanitizer.dart';
 import '../domain/scan_input_validator.dart';
+import '../domain/situationship_enums.dart';
+import '../domain/talking_stage_enums.dart';
 import 'scanner_form_state.dart';
 
 final scanInputSanitizerProvider = Provider<ScanInputSanitizer>((ref) {
@@ -68,6 +70,16 @@ class ScannerFormController extends AutoDisposeNotifier<ScannerFormState> {
         clearSignalClarity: value != RelationshipType.crush,
         clearBlockadeType: value != RelationshipType.crush,
         clearSituationDirection: value != RelationshipType.crush,
+        clearContactInitiative: value != RelationshipType.talkingStage,
+        clearInterestQuality: value != RelationshipType.talkingStage,
+        clearContactConsistency: value != RelationshipType.talkingStage,
+        clearTalkingStageBlockade: value != RelationshipType.talkingStage,
+        clearTalkingStageDirection: value != RelationshipType.talkingStage,
+        clearSituationshipClarity: value != RelationshipType.situationship,
+        clearCommitmentAvoidance: value != RelationshipType.situationship,
+        clearEmotionalBalance: value != RelationshipType.situationship,
+        clearStayReason: value != RelationshipType.situationship,
+        clearSituationshipDirection: value != RelationshipType.situationship,
       ),
     );
   }
@@ -122,6 +134,93 @@ class ScannerFormController extends AutoDisposeNotifier<ScannerFormState> {
       state.input.copyWith(
         situationDirection: value,
         clearSituationDirection: value == null,
+      ),
+    );
+  }
+
+  void updateContactInitiative(ContactInitiative? value) {
+    _updateInput(
+      state.input.copyWith(
+        contactInitiative: value,
+        clearContactInitiative: value == null,
+      ),
+    );
+  }
+
+  void updateInterestQuality(InterestQuality? value) {
+    _updateInput(
+      state.input.copyWith(
+        interestQuality: value,
+        clearInterestQuality: value == null,
+      ),
+    );
+  }
+
+  void updateContactConsistency(ContactConsistency? value) {
+    _updateInput(
+      state.input.copyWith(
+        contactConsistency: value,
+        clearContactConsistency: value == null,
+      ),
+    );
+  }
+
+  void updateTalkingStageBlockade(TalkingStageBlockade? value) {
+    _updateInput(
+      state.input.copyWith(
+        talkingStageBlockade: value,
+        clearTalkingStageBlockade: value == null,
+      ),
+    );
+  }
+
+  void updateTalkingStageDirection(TalkingStageDirection? value) {
+    _updateInput(
+      state.input.copyWith(
+        talkingStageDirection: value,
+        clearTalkingStageDirection: value == null,
+      ),
+    );
+  }
+
+  void updateSituationshipClarity(SituationshipClarity? value) {
+    _updateInput(
+      state.input.copyWith(
+        situationshipClarity: value,
+        clearSituationshipClarity: value == null,
+      ),
+    );
+  }
+
+  void updateCommitmentAvoidance(CommitmentAvoidance? value) {
+    _updateInput(
+      state.input.copyWith(
+        commitmentAvoidance: value,
+        clearCommitmentAvoidance: value == null,
+      ),
+    );
+  }
+
+  void updateEmotionalBalance(EmotionalBalance? value) {
+    _updateInput(
+      state.input.copyWith(
+        emotionalBalance: value,
+        clearEmotionalBalance: value == null,
+      ),
+    );
+  }
+
+  void updateStayReason(StayReason? value) {
+    _updateInput(
+      state.input.copyWith(stayReason: value, clearStayReason: value == null),
+    );
+  }
+
+  void updateSituationshipDirection(SituationshipDirection? value) {
+    _updateInput(
+      state.input.copyWith(
+        situationshipDirection: value,
+        clearSituationshipDirection: value == null,
       ),
     );
   }

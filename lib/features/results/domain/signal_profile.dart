@@ -1,5 +1,7 @@
 import 'crush_profile_bands.dart';
 import 'signal_score_band.dart';
+import 'situationship_profile_bands.dart';
+import 'talking_stage_profile_bands.dart';
 
 class SignalProfile {
   const SignalProfile({
@@ -15,6 +17,16 @@ class SignalProfile {
     this.signalBand,
     this.blockadeBand,
     this.directionBand,
+    this.initiativeBand,
+    this.interestBand,
+    this.consistencyBand,
+    this.talkingStageBlockadeBand,
+    this.talkingStageDirectionBand,
+    this.clarityBand,
+    this.avoidanceBand,
+    this.balanceBand,
+    this.stayBand,
+    this.situationshipDirectionBand,
   });
 
   factory SignalProfile.fromJson(Map<String, dynamic> json) {
@@ -33,6 +45,26 @@ class SignalProfile {
       signalBand: _signalBandFromName(json['signalBand'] as String?),
       blockadeBand: _blockadeBandFromName(json['blockadeBand'] as String?),
       directionBand: _directionBandFromName(json['directionBand'] as String?),
+      initiativeBand: _initiativeBandFromName(
+        json['initiativeBand'] as String?,
+      ),
+      interestBand: _interestBandFromName(json['interestBand'] as String?),
+      consistencyBand: _consistencyBandFromName(
+        json['consistencyBand'] as String?,
+      ),
+      talkingStageBlockadeBand: _talkingStageBlockadeBandFromName(
+        json['talkingStageBlockadeBand'] as String?,
+      ),
+      talkingStageDirectionBand: _talkingStageDirectionBandFromName(
+        json['talkingStageDirectionBand'] as String?,
+      ),
+      clarityBand: _clarityBandFromName(json['clarityBand'] as String?),
+      avoidanceBand: _avoidanceBandFromName(json['avoidanceBand'] as String?),
+      balanceBand: _balanceBandFromName(json['balanceBand'] as String?),
+      stayBand: _stayBandFromName(json['stayBand'] as String?),
+      situationshipDirectionBand: _situationshipDirectionBandFromName(
+        json['situationshipDirectionBand'] as String?,
+      ),
     );
   }
 
@@ -48,6 +80,16 @@ class SignalProfile {
   final SignalStrengthBand? signalBand;
   final BlockadeBand? blockadeBand;
   final DirectionBand? directionBand;
+  final InitiativeBand? initiativeBand;
+  final InterestBand? interestBand;
+  final ConsistencyBand? consistencyBand;
+  final TalkingStageBlockadeBand? talkingStageBlockadeBand;
+  final TalkingStageDirectionBand? talkingStageDirectionBand;
+  final ClarityBand? clarityBand;
+  final AvoidanceBand? avoidanceBand;
+  final BalanceBand? balanceBand;
+  final StayBand? stayBand;
+  final SituationshipDirectionBand? situationshipDirectionBand;
 
   SignalScoreBand get attractionBand => signalScoreBandFor(attraction);
   SignalScoreBand get emotionalAlignmentBand =>
@@ -74,6 +116,26 @@ class SignalProfile {
     bool clearBlockadeBand = false,
     DirectionBand? directionBand,
     bool clearDirectionBand = false,
+    InitiativeBand? initiativeBand,
+    bool clearInitiativeBand = false,
+    InterestBand? interestBand,
+    bool clearInterestBand = false,
+    ConsistencyBand? consistencyBand,
+    bool clearConsistencyBand = false,
+    TalkingStageBlockadeBand? talkingStageBlockadeBand,
+    bool clearTalkingStageBlockadeBand = false,
+    TalkingStageDirectionBand? talkingStageDirectionBand,
+    bool clearTalkingStageDirectionBand = false,
+    ClarityBand? clarityBand,
+    bool clearClarityBand = false,
+    AvoidanceBand? avoidanceBand,
+    bool clearAvoidanceBand = false,
+    BalanceBand? balanceBand,
+    bool clearBalanceBand = false,
+    StayBand? stayBand,
+    bool clearStayBand = false,
+    SituationshipDirectionBand? situationshipDirectionBand,
+    bool clearSituationshipDirectionBand = false,
   }) {
     return SignalProfile(
       seed: seed ?? this.seed,
@@ -94,6 +156,30 @@ class SignalProfile {
       directionBand: clearDirectionBand
           ? null
           : directionBand ?? this.directionBand,
+      initiativeBand: clearInitiativeBand
+          ? null
+          : initiativeBand ?? this.initiativeBand,
+      interestBand: clearInterestBand
+          ? null
+          : interestBand ?? this.interestBand,
+      consistencyBand: clearConsistencyBand
+          ? null
+          : consistencyBand ?? this.consistencyBand,
+      talkingStageBlockadeBand: clearTalkingStageBlockadeBand
+          ? null
+          : talkingStageBlockadeBand ?? this.talkingStageBlockadeBand,
+      talkingStageDirectionBand: clearTalkingStageDirectionBand
+          ? null
+          : talkingStageDirectionBand ?? this.talkingStageDirectionBand,
+      clarityBand: clearClarityBand ? null : clarityBand ?? this.clarityBand,
+      avoidanceBand: clearAvoidanceBand
+          ? null
+          : avoidanceBand ?? this.avoidanceBand,
+      balanceBand: clearBalanceBand ? null : balanceBand ?? this.balanceBand,
+      stayBand: clearStayBand ? null : stayBand ?? this.stayBand,
+      situationshipDirectionBand: clearSituationshipDirectionBand
+          ? null
+          : situationshipDirectionBand ?? this.situationshipDirectionBand,
     );
   }
 
@@ -115,11 +201,21 @@ class SignalProfile {
         other.visibilityBand == visibilityBand &&
         other.signalBand == signalBand &&
         other.blockadeBand == blockadeBand &&
-        other.directionBand == directionBand;
+        other.directionBand == directionBand &&
+        other.initiativeBand == initiativeBand &&
+        other.interestBand == interestBand &&
+        other.consistencyBand == consistencyBand &&
+        other.talkingStageBlockadeBand == talkingStageBlockadeBand &&
+        other.talkingStageDirectionBand == talkingStageDirectionBand &&
+        other.clarityBand == clarityBand &&
+        other.avoidanceBand == avoidanceBand &&
+        other.balanceBand == balanceBand &&
+        other.stayBand == stayBand &&
+        other.situationshipDirectionBand == situationshipDirectionBand;
   }
 
   @override
-  int get hashCode => Object.hash(
+  int get hashCode => Object.hashAll([
     seed,
     generatorVersion,
     attraction,
@@ -132,7 +228,17 @@ class SignalProfile {
     signalBand,
     blockadeBand,
     directionBand,
-  );
+    initiativeBand,
+    interestBand,
+    consistencyBand,
+    talkingStageBlockadeBand,
+    talkingStageDirectionBand,
+    clarityBand,
+    avoidanceBand,
+    balanceBand,
+    stayBand,
+    situationshipDirectionBand,
+  ]);
 
   Map<String, dynamic> toJson() {
     return {
@@ -148,6 +254,16 @@ class SignalProfile {
       'signalBand': signalBand?.name,
       'blockadeBand': blockadeBand?.name,
       'directionBand': directionBand?.name,
+      'initiativeBand': initiativeBand?.name,
+      'interestBand': interestBand?.name,
+      'consistencyBand': consistencyBand?.name,
+      'talkingStageBlockadeBand': talkingStageBlockadeBand?.name,
+      'talkingStageDirectionBand': talkingStageDirectionBand?.name,
+      'clarityBand': clarityBand?.name,
+      'avoidanceBand': avoidanceBand?.name,
+      'balanceBand': balanceBand?.name,
+      'stayBand': stayBand?.name,
+      'situationshipDirectionBand': situationshipDirectionBand?.name,
     };
   }
 
@@ -199,6 +315,152 @@ class SignalProfile {
     }
 
     for (final item in DirectionBand.values) {
+      if (item.name == value) {
+        return item;
+      }
+    }
+
+    return null;
+  }
+
+  static InitiativeBand? _initiativeBandFromName(String? value) {
+    if (value == null || value.isEmpty) {
+      return null;
+    }
+
+    for (final item in InitiativeBand.values) {
+      if (item.name == value) {
+        return item;
+      }
+    }
+
+    return null;
+  }
+
+  static InterestBand? _interestBandFromName(String? value) {
+    if (value == null || value.isEmpty) {
+      return null;
+    }
+
+    for (final item in InterestBand.values) {
+      if (item.name == value) {
+        return item;
+      }
+    }
+
+    return null;
+  }
+
+  static ConsistencyBand? _consistencyBandFromName(String? value) {
+    if (value == null || value.isEmpty) {
+      return null;
+    }
+
+    for (final item in ConsistencyBand.values) {
+      if (item.name == value) {
+        return item;
+      }
+    }
+
+    return null;
+  }
+
+  static TalkingStageBlockadeBand? _talkingStageBlockadeBandFromName(
+    String? value,
+  ) {
+    if (value == null || value.isEmpty) {
+      return null;
+    }
+
+    for (final item in TalkingStageBlockadeBand.values) {
+      if (item.name == value) {
+        return item;
+      }
+    }
+
+    return null;
+  }
+
+  static TalkingStageDirectionBand? _talkingStageDirectionBandFromName(
+    String? value,
+  ) {
+    if (value == null || value.isEmpty) {
+      return null;
+    }
+
+    for (final item in TalkingStageDirectionBand.values) {
+      if (item.name == value) {
+        return item;
+      }
+    }
+
+    return null;
+  }
+
+  static ClarityBand? _clarityBandFromName(String? value) {
+    if (value == null || value.isEmpty) {
+      return null;
+    }
+
+    for (final item in ClarityBand.values) {
+      if (item.name == value) {
+        return item;
+      }
+    }
+
+    return null;
+  }
+
+  static AvoidanceBand? _avoidanceBandFromName(String? value) {
+    if (value == null || value.isEmpty) {
+      return null;
+    }
+
+    for (final item in AvoidanceBand.values) {
+      if (item.name == value) {
+        return item;
+      }
+    }
+
+    return null;
+  }
+
+  static BalanceBand? _balanceBandFromName(String? value) {
+    if (value == null || value.isEmpty) {
+      return null;
+    }
+
+    for (final item in BalanceBand.values) {
+      if (item.name == value) {
+        return item;
+      }
+    }
+
+    return null;
+  }
+
+  static StayBand? _stayBandFromName(String? value) {
+    if (value == null || value.isEmpty) {
+      return null;
+    }
+
+    for (final item in StayBand.values) {
+      if (item.name == value) {
+        return item;
+      }
+    }
+
+    return null;
+  }
+
+  static SituationshipDirectionBand? _situationshipDirectionBandFromName(
+    String? value,
+  ) {
+    if (value == null || value.isEmpty) {
+      return null;
+    }
+
+    for (final item in SituationshipDirectionBand.values) {
       if (item.name == value) {
         return item;
       }

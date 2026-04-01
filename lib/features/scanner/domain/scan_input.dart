@@ -1,6 +1,8 @@
 import 'crush_signal_enums.dart';
 import 'current_concern.dart';
 import 'relationship_type.dart';
+import 'situationship_enums.dart';
+import 'talking_stage_enums.dart';
 
 class ScanInput {
   const ScanInput({
@@ -15,6 +17,16 @@ class ScanInput {
     this.signalClarity,
     this.blockadeType,
     this.situationDirection,
+    this.contactInitiative,
+    this.interestQuality,
+    this.contactConsistency,
+    this.talkingStageBlockade,
+    this.talkingStageDirection,
+    this.situationshipClarity,
+    this.commitmentAvoidance,
+    this.emotionalBalance,
+    this.stayReason,
+    this.situationshipDirection,
   });
 
   factory ScanInput.fromJson(Map<String, dynamic> json) {
@@ -40,6 +52,34 @@ class ScanInput {
       situationDirection: _situationDirectionFromName(
         json['situationDirection'] as String?,
       ),
+      contactInitiative: _contactInitiativeFromName(
+        json['contactInitiative'] as String?,
+      ),
+      interestQuality: _interestQualityFromName(
+        json['interestQuality'] as String?,
+      ),
+      contactConsistency: _contactConsistencyFromName(
+        json['contactConsistency'] as String?,
+      ),
+      talkingStageBlockade: _talkingStageBlockadeFromName(
+        json['talkingStageBlockade'] as String?,
+      ),
+      talkingStageDirection: _talkingStageDirectionFromName(
+        json['talkingStageDirection'] as String?,
+      ),
+      situationshipClarity: _situationshipClarityFromName(
+        json['situationshipClarity'] as String?,
+      ),
+      commitmentAvoidance: _commitmentAvoidanceFromName(
+        json['commitmentAvoidance'] as String?,
+      ),
+      emotionalBalance: _emotionalBalanceFromName(
+        json['emotionalBalance'] as String?,
+      ),
+      stayReason: _stayReasonFromName(json['stayReason'] as String?),
+      situationshipDirection: _situationshipDirectionFromName(
+        json['situationshipDirection'] as String?,
+      ),
     );
   }
 
@@ -54,6 +94,16 @@ class ScanInput {
   final SignalClarity? signalClarity;
   final BlockadeType? blockadeType;
   final SituationDirection? situationDirection;
+  final ContactInitiative? contactInitiative;
+  final InterestQuality? interestQuality;
+  final ContactConsistency? contactConsistency;
+  final TalkingStageBlockade? talkingStageBlockade;
+  final TalkingStageDirection? talkingStageDirection;
+  final SituationshipClarity? situationshipClarity;
+  final CommitmentAvoidance? commitmentAvoidance;
+  final EmotionalBalance? emotionalBalance;
+  final StayReason? stayReason;
+  final SituationshipDirection? situationshipDirection;
 
   ScanInput copyWith({
     String? personAName,
@@ -76,6 +126,26 @@ class ScanInput {
     bool clearBlockadeType = false,
     SituationDirection? situationDirection,
     bool clearSituationDirection = false,
+    ContactInitiative? contactInitiative,
+    bool clearContactInitiative = false,
+    InterestQuality? interestQuality,
+    bool clearInterestQuality = false,
+    ContactConsistency? contactConsistency,
+    bool clearContactConsistency = false,
+    TalkingStageBlockade? talkingStageBlockade,
+    bool clearTalkingStageBlockade = false,
+    TalkingStageDirection? talkingStageDirection,
+    bool clearTalkingStageDirection = false,
+    SituationshipClarity? situationshipClarity,
+    bool clearSituationshipClarity = false,
+    CommitmentAvoidance? commitmentAvoidance,
+    bool clearCommitmentAvoidance = false,
+    EmotionalBalance? emotionalBalance,
+    bool clearEmotionalBalance = false,
+    StayReason? stayReason,
+    bool clearStayReason = false,
+    SituationshipDirection? situationshipDirection,
+    bool clearSituationshipDirection = false,
   }) {
     return ScanInput(
       personAName: personAName ?? this.personAName,
@@ -107,6 +177,34 @@ class ScanInput {
       situationDirection: clearSituationDirection
           ? null
           : situationDirection ?? this.situationDirection,
+      contactInitiative: clearContactInitiative
+          ? null
+          : contactInitiative ?? this.contactInitiative,
+      interestQuality: clearInterestQuality
+          ? null
+          : interestQuality ?? this.interestQuality,
+      contactConsistency: clearContactConsistency
+          ? null
+          : contactConsistency ?? this.contactConsistency,
+      talkingStageBlockade: clearTalkingStageBlockade
+          ? null
+          : talkingStageBlockade ?? this.talkingStageBlockade,
+      talkingStageDirection: clearTalkingStageDirection
+          ? null
+          : talkingStageDirection ?? this.talkingStageDirection,
+      situationshipClarity: clearSituationshipClarity
+          ? null
+          : situationshipClarity ?? this.situationshipClarity,
+      commitmentAvoidance: clearCommitmentAvoidance
+          ? null
+          : commitmentAvoidance ?? this.commitmentAvoidance,
+      emotionalBalance: clearEmotionalBalance
+          ? null
+          : emotionalBalance ?? this.emotionalBalance,
+      stayReason: clearStayReason ? null : stayReason ?? this.stayReason,
+      situationshipDirection: clearSituationshipDirection
+          ? null
+          : situationshipDirection ?? this.situationshipDirection,
     );
   }
 
@@ -123,6 +221,16 @@ class ScanInput {
       'signalClarity': signalClarity?.name,
       'blockadeType': blockadeType?.name,
       'situationDirection': situationDirection?.name,
+      'contactInitiative': contactInitiative?.name,
+      'interestQuality': interestQuality?.name,
+      'contactConsistency': contactConsistency?.name,
+      'talkingStageBlockade': talkingStageBlockade?.name,
+      'talkingStageDirection': talkingStageDirection?.name,
+      'situationshipClarity': situationshipClarity?.name,
+      'commitmentAvoidance': commitmentAvoidance?.name,
+      'emotionalBalance': emotionalBalance?.name,
+      'stayReason': stayReason?.name,
+      'situationshipDirection': situationshipDirection?.name,
     };
   }
 
@@ -224,6 +332,148 @@ class ScanInput {
     }
 
     for (final item in SituationDirection.values) {
+      if (item.name == value) {
+        return item;
+      }
+    }
+
+    return null;
+  }
+
+  static ContactInitiative? _contactInitiativeFromName(String? value) {
+    if (value == null || value.isEmpty) {
+      return null;
+    }
+
+    for (final item in ContactInitiative.values) {
+      if (item.name == value) {
+        return item;
+      }
+    }
+
+    return null;
+  }
+
+  static InterestQuality? _interestQualityFromName(String? value) {
+    if (value == null || value.isEmpty) {
+      return null;
+    }
+
+    for (final item in InterestQuality.values) {
+      if (item.name == value) {
+        return item;
+      }
+    }
+
+    return null;
+  }
+
+  static ContactConsistency? _contactConsistencyFromName(String? value) {
+    if (value == null || value.isEmpty) {
+      return null;
+    }
+
+    for (final item in ContactConsistency.values) {
+      if (item.name == value) {
+        return item;
+      }
+    }
+
+    return null;
+  }
+
+  static TalkingStageBlockade? _talkingStageBlockadeFromName(String? value) {
+    if (value == null || value.isEmpty) {
+      return null;
+    }
+
+    for (final item in TalkingStageBlockade.values) {
+      if (item.name == value) {
+        return item;
+      }
+    }
+
+    return null;
+  }
+
+  static TalkingStageDirection? _talkingStageDirectionFromName(String? value) {
+    if (value == null || value.isEmpty) {
+      return null;
+    }
+
+    for (final item in TalkingStageDirection.values) {
+      if (item.name == value) {
+        return item;
+      }
+    }
+
+    return null;
+  }
+
+  static SituationshipClarity? _situationshipClarityFromName(String? value) {
+    if (value == null || value.isEmpty) {
+      return null;
+    }
+
+    for (final item in SituationshipClarity.values) {
+      if (item.name == value) {
+        return item;
+      }
+    }
+
+    return null;
+  }
+
+  static CommitmentAvoidance? _commitmentAvoidanceFromName(String? value) {
+    if (value == null || value.isEmpty) {
+      return null;
+    }
+
+    for (final item in CommitmentAvoidance.values) {
+      if (item.name == value) {
+        return item;
+      }
+    }
+
+    return null;
+  }
+
+  static EmotionalBalance? _emotionalBalanceFromName(String? value) {
+    if (value == null || value.isEmpty) {
+      return null;
+    }
+
+    for (final item in EmotionalBalance.values) {
+      if (item.name == value) {
+        return item;
+      }
+    }
+
+    return null;
+  }
+
+  static StayReason? _stayReasonFromName(String? value) {
+    if (value == null || value.isEmpty) {
+      return null;
+    }
+
+    for (final item in StayReason.values) {
+      if (item.name == value) {
+        return item;
+      }
+    }
+
+    return null;
+  }
+
+  static SituationshipDirection? _situationshipDirectionFromName(
+    String? value,
+  ) {
+    if (value == null || value.isEmpty) {
+      return null;
+    }
+
+    for (final item in SituationshipDirection.values) {
       if (item.name == value) {
         return item;
       }

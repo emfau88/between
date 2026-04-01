@@ -15,6 +15,8 @@ import 'widgets/current_concern_selector.dart';
 import 'widgets/relationship_type_selector.dart';
 import 'widgets/scanner_date_field.dart';
 import 'widgets/scanner_name_fields_section.dart';
+import 'widgets/situationship_questions_section.dart';
+import 'widgets/talking_stage_questions_section.dart';
 
 class ScanInputScreen extends ConsumerStatefulWidget {
   const ScanInputScreen({super.key});
@@ -127,6 +129,42 @@ class _ScanInputScreenState extends ConsumerState<ScanInputScreen> {
                 onBlockadeTypeChanged: controller.updateBlockadeType,
                 onSituationDirectionChanged:
                     controller.updateSituationDirection,
+              ),
+            ],
+            if (input.relationshipType == RelationshipType.talkingStage) ...[
+              const SizedBox(height: 16),
+              TalkingStageQuestionsSection(
+                contactInitiative: input.contactInitiative,
+                interestQuality: input.interestQuality,
+                contactConsistency: input.contactConsistency,
+                talkingStageBlockade: input.talkingStageBlockade,
+                talkingStageDirection: input.talkingStageDirection,
+                onContactInitiativeChanged: controller.updateContactInitiative,
+                onInterestQualityChanged: controller.updateInterestQuality,
+                onContactConsistencyChanged:
+                    controller.updateContactConsistency,
+                onTalkingStageBlockadeChanged:
+                    controller.updateTalkingStageBlockade,
+                onTalkingStageDirectionChanged:
+                    controller.updateTalkingStageDirection,
+              ),
+            ],
+            if (input.relationshipType == RelationshipType.situationship) ...[
+              const SizedBox(height: 16),
+              SituationshipQuestionsSection(
+                situationshipClarity: input.situationshipClarity,
+                commitmentAvoidance: input.commitmentAvoidance,
+                emotionalBalance: input.emotionalBalance,
+                stayReason: input.stayReason,
+                situationshipDirection: input.situationshipDirection,
+                onSituationshipClarityChanged:
+                    controller.updateSituationshipClarity,
+                onCommitmentAvoidanceChanged:
+                    controller.updateCommitmentAvoidance,
+                onEmotionalBalanceChanged: controller.updateEmotionalBalance,
+                onStayReasonChanged: controller.updateStayReason,
+                onSituationshipDirectionChanged:
+                    controller.updateSituationshipDirection,
               ),
             ],
             const SizedBox(height: 24),
