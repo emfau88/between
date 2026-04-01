@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import '../../../../app/theme/app_colors.dart';
+
 class PremiumReportSectionCard extends StatelessWidget {
   const PremiumReportSectionCard({
     super.key,
@@ -20,7 +22,12 @@ class PremiumReportSectionCard extends StatelessWidget {
           children: [
             Text(title, style: Theme.of(context).textTheme.titleLarge),
             const SizedBox(height: 10),
-            Text(body, style: Theme.of(context).textTheme.bodyLarge),
+            Text(
+              body,
+              style: Theme.of(
+                context,
+              ).textTheme.bodyLarge?.copyWith(color: AppColors.textSecondary),
+            ),
           ],
         ),
       ),

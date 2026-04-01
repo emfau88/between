@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../app/theme/app_colors.dart';
 import '../../app/theme/spacing.dart';
 
 class AppScaffold extends StatelessWidget {
@@ -17,13 +18,20 @@ class AppScaffold extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      extendBodyBehindAppBar: true,
       appBar: AppBar(title: Text(title), actions: actions),
       body: SafeArea(
         child: Padding(
-          padding: const EdgeInsets.all(AppSpacing.md),
+          padding: const EdgeInsets.fromLTRB(
+            AppSpacing.md,
+            AppSpacing.xl,
+            AppSpacing.md,
+            AppSpacing.md,
+          ),
           child: body,
         ),
       ),
+      backgroundColor: AppColors.background,
     );
   }
 }

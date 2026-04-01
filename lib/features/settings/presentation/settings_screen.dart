@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import '../../../app/l10n/app_localizations.dart';
 import '../../../app/locale/app_locale_controller.dart';
 import '../../../app/router/app_router.dart';
+import '../../../shared/widgets/app_background.dart';
 import '../../../shared/widgets/app_scaffold.dart';
 import '../../../shared/widgets/primary_button.dart';
 
@@ -17,30 +18,36 @@ class SettingsScreen extends ConsumerWidget {
 
     return AppScaffold(
       title: l10n.settingsTitle,
-      body: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text(l10n.settingsBody, style: Theme.of(context).textTheme.bodyLarge),
-          const SizedBox(height: 24),
-          PrimaryButton(
-            label: l10n.selectGerman,
-            onPressed: () => ref
-                .read(appLocaleProvider.notifier)
-                .setLocale(const Locale('de')),
-          ),
-          const SizedBox(height: 12),
-          PrimaryButton(
-            label: l10n.selectEnglish,
-            onPressed: () => ref
-                .read(appLocaleProvider.notifier)
-                .setLocale(const Locale('en')),
-          ),
-          const SizedBox(height: 12),
-          PrimaryButton(
-            label: l10n.legalTitle,
-            onPressed: () => context.goNamed(AppRoute.legal.name),
-          ),
-        ],
+      body: AppBackground(
+        overlayOpacity: 0.18,
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              l10n.settingsBody,
+              style: Theme.of(context).textTheme.bodyLarge,
+            ),
+            const SizedBox(height: 24),
+            PrimaryButton(
+              label: l10n.selectGerman,
+              onPressed: () => ref
+                  .read(appLocaleProvider.notifier)
+                  .setLocale(const Locale('de')),
+            ),
+            const SizedBox(height: 12),
+            PrimaryButton(
+              label: l10n.selectEnglish,
+              onPressed: () => ref
+                  .read(appLocaleProvider.notifier)
+                  .setLocale(const Locale('en')),
+            ),
+            const SizedBox(height: 12),
+            PrimaryButton(
+              label: l10n.legalTitle,
+              onPressed: () => context.goNamed(AppRoute.legal.name),
+            ),
+          ],
+        ),
       ),
     );
   }

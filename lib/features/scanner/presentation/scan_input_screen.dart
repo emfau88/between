@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../../app/l10n/app_localizations.dart';
 import '../../../app/router/app_router.dart';
+import '../../../shared/widgets/app_background.dart';
 import '../../../shared/widgets/app_scaffold.dart';
 import '../../../shared/widgets/primary_button.dart';
 import '../domain/relationship_type.dart';
@@ -56,167 +57,174 @@ class _ScanInputScreenState extends ConsumerState<ScanInputScreen> {
 
     return AppScaffold(
       title: l10n.scanScreenTitle,
-      body: SingleChildScrollView(
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(
-              l10n.scanScreenIntro,
-              style: Theme.of(context).textTheme.bodyLarge,
-            ),
-            const SizedBox(height: 24),
-            ScannerNameFieldsSection(
-              personAController: _personAController,
-              personBController: _personBController,
-              personAErrorText: _errorTextFor(
-                l10n,
-                formState,
-                ScanInputField.personAName,
+      body: AppBackground(
+        overlayOpacity: 0.20,
+        child: SingleChildScrollView(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                l10n.scanScreenIntro,
+                style: Theme.of(context).textTheme.bodyLarge,
               ),
-              personBErrorText: _errorTextFor(
-                l10n,
-                formState,
-                ScanInputField.personBName,
+              const SizedBox(height: 24),
+              ScannerNameFieldsSection(
+                personAController: _personAController,
+                personBController: _personBController,
+                personAErrorText: _errorTextFor(
+                  l10n,
+                  formState,
+                  ScanInputField.personAName,
+                ),
+                personBErrorText: _errorTextFor(
+                  l10n,
+                  formState,
+                  ScanInputField.personBName,
+                ),
+                personALabel: l10n.scanYourNameLabel,
+                personBLabel: l10n.scanOtherPersonLabel,
+                onPersonAChanged: controller.updatePersonAName,
+                onPersonBChanged: controller.updatePersonBName,
               ),
-              personALabel: l10n.scanYourNameLabel,
-              personBLabel: l10n.scanOtherPersonLabel,
-              onPersonAChanged: controller.updatePersonAName,
-              onPersonBChanged: controller.updatePersonBName,
-            ),
-            const SizedBox(height: 24),
-            ScannerDateField(
-              label: l10n.scanYourBirthdayLabel,
-              localeName: Localizations.localeOf(context).toLanguageTag(),
-              clearLabel: l10n.scanClearDateLabel,
-              value: input.personABirthday,
-              onSelectDate: () => _selectDate(
-                initialDate: input.personABirthday,
-                onSelected: controller.updatePersonABirthday,
+              const SizedBox(height: 24),
+              ScannerDateField(
+                label: l10n.scanYourBirthdayLabel,
+                localeName: Localizations.localeOf(context).toLanguageTag(),
+                clearLabel: l10n.scanClearDateLabel,
+                value: input.personABirthday,
+                onSelectDate: () => _selectDate(
+                  initialDate: input.personABirthday,
+                  onSelected: controller.updatePersonABirthday,
+                ),
+                onClear: () => controller.updatePersonABirthday(null),
               ),
-              onClear: () => controller.updatePersonABirthday(null),
-            ),
-            const SizedBox(height: 16),
-            ScannerDateField(
-              label: l10n.scanOtherBirthdayLabel,
-              localeName: Localizations.localeOf(context).toLanguageTag(),
-              clearLabel: l10n.scanClearDateLabel,
-              value: input.personBBirthday,
-              onSelectDate: () => _selectDate(
-                initialDate: input.personBBirthday,
-                onSelected: controller.updatePersonBBirthday,
-              ),
-              onClear: () => controller.updatePersonBBirthday(null),
-            ),
-            const SizedBox(height: 16),
-            RelationshipTypeSelector(
-              value: input.relationshipType,
-              onChanged: controller.updateRelationshipType,
-            ),
-            const SizedBox(height: 16),
-            CurrentConcernSelector(
-              value: input.currentConcern,
-              onChanged: controller.updateCurrentConcern,
-            ),
-            if (input.relationshipType == RelationshipType.crush) ...[
               const SizedBox(height: 16),
-              CrushQuestionsSection(
-                contactFrequency: input.contactFrequency,
-                personReaction: input.personReaction,
-                signalClarity: input.signalClarity,
-                blockadeType: input.blockadeType,
-                situationDirection: input.situationDirection,
-                onContactFrequencyChanged: controller.updateContactFrequency,
-                onPersonReactionChanged: controller.updatePersonReaction,
-                onSignalClarityChanged: controller.updateSignalClarity,
-                onBlockadeTypeChanged: controller.updateBlockadeType,
-                onSituationDirectionChanged:
-                    controller.updateSituationDirection,
+              ScannerDateField(
+                label: l10n.scanOtherBirthdayLabel,
+                localeName: Localizations.localeOf(context).toLanguageTag(),
+                clearLabel: l10n.scanClearDateLabel,
+                value: input.personBBirthday,
+                onSelectDate: () => _selectDate(
+                  initialDate: input.personBBirthday,
+                  onSelected: controller.updatePersonBBirthday,
+                ),
+                onClear: () => controller.updatePersonBBirthday(null),
               ),
-            ],
-            if (input.relationshipType == RelationshipType.talkingStage) ...[
               const SizedBox(height: 16),
-              TalkingStageQuestionsSection(
-                contactInitiative: input.contactInitiative,
-                interestQuality: input.interestQuality,
-                contactConsistency: input.contactConsistency,
-                talkingStageBlockade: input.talkingStageBlockade,
-                talkingStageDirection: input.talkingStageDirection,
-                onContactInitiativeChanged: controller.updateContactInitiative,
-                onInterestQualityChanged: controller.updateInterestQuality,
-                onContactConsistencyChanged:
-                    controller.updateContactConsistency,
-                onTalkingStageBlockadeChanged:
-                    controller.updateTalkingStageBlockade,
-                onTalkingStageDirectionChanged:
-                    controller.updateTalkingStageDirection,
+              RelationshipTypeSelector(
+                value: input.relationshipType,
+                onChanged: controller.updateRelationshipType,
               ),
-            ],
-            if (input.relationshipType == RelationshipType.situationship) ...[
               const SizedBox(height: 16),
-              SituationshipQuestionsSection(
-                situationshipClarity: input.situationshipClarity,
-                commitmentAvoidance: input.commitmentAvoidance,
-                emotionalBalance: input.emotionalBalance,
-                stayReason: input.stayReason,
-                situationshipDirection: input.situationshipDirection,
-                onSituationshipClarityChanged:
-                    controller.updateSituationshipClarity,
-                onCommitmentAvoidanceChanged:
-                    controller.updateCommitmentAvoidance,
-                onEmotionalBalanceChanged: controller.updateEmotionalBalance,
-                onStayReasonChanged: controller.updateStayReason,
-                onSituationshipDirectionChanged:
-                    controller.updateSituationshipDirection,
+              CurrentConcernSelector(
+                value: input.currentConcern,
+                onChanged: controller.updateCurrentConcern,
               ),
-            ],
-            if (input.relationshipType == RelationshipType.breakupEx) ...[
-              const SizedBox(height: 16),
-              BreakupQuestionsSection(
-                breakupInitiative: input.breakupInitiative,
-                breakupContact: input.breakupContact,
-                breakupUnresolved: input.breakupUnresolved,
-                breakupEmotionalStand: input.breakupEmotionalStand,
-                breakupDirection: input.breakupDirection,
-                onBreakupInitiativeChanged: controller.updateBreakupInitiative,
-                onBreakupContactChanged: controller.updateBreakupContact,
-                onBreakupUnresolvedChanged: controller.updateBreakupUnresolved,
-                onBreakupEmotionalStandChanged:
-                    controller.updateBreakupEmotionalStand,
-                onBreakupDirectionChanged: controller.updateBreakupDirection,
-              ),
-            ],
-            if (input.relationshipType == RelationshipType.relationship) ...[
-              const SizedBox(height: 16),
-              RelationshipQuestionsSection(
-                relationshipChange: input.relationshipChange,
-                conflictStyle: input.conflictStyle,
-                emotionalCloseness: input.emotionalCloseness,
-                relationshipDoubt: input.relationshipDoubt,
-                relationshipDirection: input.relationshipDirection,
-                onRelationshipChangeChanged:
-                    controller.updateRelationshipChange,
-                onConflictStyleChanged: controller.updateConflictStyle,
-                onEmotionalClosenessChanged:
-                    controller.updateEmotionalCloseness,
-                onRelationshipDoubtChanged: controller.updateRelationshipDoubt,
-                onRelationshipDirectionChanged:
-                    controller.updateRelationshipDirection,
-              ),
-            ],
-            const SizedBox(height: 24),
-            PrimaryButton(
-              label: l10n.scanSubmitLabel,
-              onPressed: () {
-                final success = controller.submit(
-                  Localizations.localeOf(context),
-                );
+              if (input.relationshipType == RelationshipType.crush) ...[
+                const SizedBox(height: 16),
+                CrushQuestionsSection(
+                  contactFrequency: input.contactFrequency,
+                  personReaction: input.personReaction,
+                  signalClarity: input.signalClarity,
+                  blockadeType: input.blockadeType,
+                  situationDirection: input.situationDirection,
+                  onContactFrequencyChanged: controller.updateContactFrequency,
+                  onPersonReactionChanged: controller.updatePersonReaction,
+                  onSignalClarityChanged: controller.updateSignalClarity,
+                  onBlockadeTypeChanged: controller.updateBlockadeType,
+                  onSituationDirectionChanged:
+                      controller.updateSituationDirection,
+                ),
+              ],
+              if (input.relationshipType == RelationshipType.talkingStage) ...[
+                const SizedBox(height: 16),
+                TalkingStageQuestionsSection(
+                  contactInitiative: input.contactInitiative,
+                  interestQuality: input.interestQuality,
+                  contactConsistency: input.contactConsistency,
+                  talkingStageBlockade: input.talkingStageBlockade,
+                  talkingStageDirection: input.talkingStageDirection,
+                  onContactInitiativeChanged:
+                      controller.updateContactInitiative,
+                  onInterestQualityChanged: controller.updateInterestQuality,
+                  onContactConsistencyChanged:
+                      controller.updateContactConsistency,
+                  onTalkingStageBlockadeChanged:
+                      controller.updateTalkingStageBlockade,
+                  onTalkingStageDirectionChanged:
+                      controller.updateTalkingStageDirection,
+                ),
+              ],
+              if (input.relationshipType == RelationshipType.situationship) ...[
+                const SizedBox(height: 16),
+                SituationshipQuestionsSection(
+                  situationshipClarity: input.situationshipClarity,
+                  commitmentAvoidance: input.commitmentAvoidance,
+                  emotionalBalance: input.emotionalBalance,
+                  stayReason: input.stayReason,
+                  situationshipDirection: input.situationshipDirection,
+                  onSituationshipClarityChanged:
+                      controller.updateSituationshipClarity,
+                  onCommitmentAvoidanceChanged:
+                      controller.updateCommitmentAvoidance,
+                  onEmotionalBalanceChanged: controller.updateEmotionalBalance,
+                  onStayReasonChanged: controller.updateStayReason,
+                  onSituationshipDirectionChanged:
+                      controller.updateSituationshipDirection,
+                ),
+              ],
+              if (input.relationshipType == RelationshipType.breakupEx) ...[
+                const SizedBox(height: 16),
+                BreakupQuestionsSection(
+                  breakupInitiative: input.breakupInitiative,
+                  breakupContact: input.breakupContact,
+                  breakupUnresolved: input.breakupUnresolved,
+                  breakupEmotionalStand: input.breakupEmotionalStand,
+                  breakupDirection: input.breakupDirection,
+                  onBreakupInitiativeChanged:
+                      controller.updateBreakupInitiative,
+                  onBreakupContactChanged: controller.updateBreakupContact,
+                  onBreakupUnresolvedChanged:
+                      controller.updateBreakupUnresolved,
+                  onBreakupEmotionalStandChanged:
+                      controller.updateBreakupEmotionalStand,
+                  onBreakupDirectionChanged: controller.updateBreakupDirection,
+                ),
+              ],
+              if (input.relationshipType == RelationshipType.relationship) ...[
+                const SizedBox(height: 16),
+                RelationshipQuestionsSection(
+                  relationshipChange: input.relationshipChange,
+                  conflictStyle: input.conflictStyle,
+                  emotionalCloseness: input.emotionalCloseness,
+                  relationshipDoubt: input.relationshipDoubt,
+                  relationshipDirection: input.relationshipDirection,
+                  onRelationshipChangeChanged:
+                      controller.updateRelationshipChange,
+                  onConflictStyleChanged: controller.updateConflictStyle,
+                  onEmotionalClosenessChanged:
+                      controller.updateEmotionalCloseness,
+                  onRelationshipDoubtChanged:
+                      controller.updateRelationshipDoubt,
+                  onRelationshipDirectionChanged:
+                      controller.updateRelationshipDirection,
+                ),
+              ],
+              const SizedBox(height: 24),
+              PrimaryButton(
+                label: l10n.scanSubmitLabel,
+                onPressed: () {
+                  final success = controller.submit(
+                    Localizations.localeOf(context),
+                  );
 
-                if (success) {
-                  context.goNamed(AppRoute.results.name);
-                }
-              },
-            ),
-          ],
+                  if (success) {
+                    context.goNamed(AppRoute.results.name);
+                  }
+                },
+              ),
+            ],
+          ),
         ),
       ),
     );

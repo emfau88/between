@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../../app/l10n/app_localizations.dart';
 import '../../../app/router/app_router.dart';
+import '../../../shared/widgets/app_background.dart';
 import '../../../shared/widgets/app_scaffold.dart';
 import '../../../shared/widgets/primary_button.dart';
 import 'onboarding_flow_controller.dart';
@@ -19,45 +20,48 @@ class DisclaimerScreen extends ConsumerWidget {
 
     return AppScaffold(
       title: l10n.disclaimerTitle,
-      body: OnboardingStageLayout(
-        stepLabel: l10n.onboardingStepTwo,
-        title: l10n.disclaimerTitle,
-        description: l10n.disclaimerBody,
-        children: [
-          Card(
-            child: CheckboxListTile(
-              value: flowState.hasAcceptedDisclaimerCheckbox,
-              onChanged: (value) {
-                ref
-                    .read(onboardingFlowProvider.notifier)
-                    .toggleDisclaimerAcceptance(value ?? false);
-              },
-              title: Text(l10n.disclaimerCheckboxLabel),
-              subtitle: Text(l10n.disclaimerCheckboxHint),
-              controlAffinity: ListTileControlAffinity.leading,
+      body: AppBackground(
+        overlayOpacity: 0.18,
+        child: OnboardingStageLayout(
+          stepLabel: l10n.onboardingStepTwo,
+          title: l10n.disclaimerTitle,
+          description: l10n.disclaimerBody,
+          children: [
+            Card(
+              child: CheckboxListTile(
+                value: flowState.hasAcceptedDisclaimerCheckbox,
+                onChanged: (value) {
+                  ref
+                      .read(onboardingFlowProvider.notifier)
+                      .toggleDisclaimerAcceptance(value ?? false);
+                },
+                title: Text(l10n.disclaimerCheckboxLabel),
+                subtitle: Text(l10n.disclaimerCheckboxHint),
+                controlAffinity: ListTileControlAffinity.leading,
+              ),
             ),
-          ),
-          const SizedBox(height: 16),
-          PrimaryButton(
-            label: l10n.acceptDisclaimerLabel,
-            onPressed: flowState.canSubmitDisclaimer
-                ? () async {
-                    final success = await ref
-                        .read(onboardingFlowProvider.notifier)
-                        .submitDisclaimer();
+            const SizedBox(height: 16),
+            PrimaryButton(
+              label: l10n.acceptDisclaimerLabel,
+              onPressed: flowState.canSubmitDisclaimer
+                  ? () async {
+                      final success = await ref
+                          .read(onboardingFlowProvider.notifier)
+                          .submitDisclaimer();
 
-                    if (success && context.mounted) {
-                      context.goNamed(AppRoute.language.name);
+                      if (success && context.mounted) {
+                        context.goNamed(AppRoute.language.name);
+                      }
                     }
-                  }
-                : null,
-          ),
-          const SizedBox(height: 12),
-          PrimaryButton(
-            label: l10n.legalTitle,
-            onPressed: () => context.goNamed(AppRoute.legal.name),
-          ),
-        ],
+                  : null,
+            ),
+            const SizedBox(height: 12),
+            PrimaryButton(
+              label: l10n.legalTitle,
+              onPressed: () => context.goNamed(AppRoute.legal.name),
+            ),
+          ],
+        ),
       ),
     );
   }

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../../../app/theme/app_colors.dart';
 import '../../../../shared/widgets/primary_button.dart';
 
 class NewScanCtaCard extends StatelessWidget {
@@ -26,7 +27,12 @@ class NewScanCtaCard extends StatelessWidget {
           children: [
             Text(title, style: Theme.of(context).textTheme.titleLarge),
             const SizedBox(height: 8),
-            Text(body, style: Theme.of(context).textTheme.bodyLarge),
+            Text(
+              body,
+              style: Theme.of(
+                context,
+              ).textTheme.bodyLarge?.copyWith(color: AppColors.textSecondary),
+            ),
             const SizedBox(height: 20),
             PrimaryButton(label: buttonLabel, onPressed: onPressed),
           ],

@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import '../../../../app/theme/app_colors.dart';
+
 class PaywallOfferCard extends StatelessWidget {
   const PaywallOfferCard({
     super.key,
@@ -27,15 +29,16 @@ class PaywallOfferCard extends StatelessWidget {
     final colorScheme = Theme.of(context).colorScheme;
 
     return Card(
+      color: AppColors.cardBackground,
       shape: RoundedRectangleBorder(
         side: BorderSide(
           color: selected ? colorScheme.primary : colorScheme.outlineVariant,
-          width: selected ? 2 : 1,
+          width: selected ? 1 : 0.5,
         ),
-        borderRadius: BorderRadius.circular(12),
+        borderRadius: BorderRadius.circular(20),
       ),
       child: InkWell(
-        borderRadius: BorderRadius.circular(12),
+        borderRadius: BorderRadius.circular(20),
         onTap: onTap,
         child: Padding(
           padding: const EdgeInsets.all(18),
@@ -60,6 +63,10 @@ class PaywallOfferCard extends StatelessWidget {
                       decoration: BoxDecoration(
                         color: colorScheme.primaryContainer,
                         borderRadius: BorderRadius.circular(999),
+                        border: Border.all(
+                          color: AppColors.cardBorder,
+                          width: 0.5,
+                        ),
                       ),
                       child: Text(
                         recommendedLabel!,
@@ -77,11 +84,18 @@ class PaywallOfferCard extends StatelessWidget {
                 const SizedBox(height: 4),
                 Text(
                   billingPeriodLabel!,
-                  style: Theme.of(context).textTheme.bodyMedium,
+                  style: Theme.of(
+                    context,
+                  ).textTheme.bodyMedium?.copyWith(color: AppColors.textMuted),
                 ),
               ],
               const SizedBox(height: 10),
-              Text(subtitle, style: Theme.of(context).textTheme.bodyMedium),
+              Text(
+                subtitle,
+                style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                  color: AppColors.textSecondary,
+                ),
+              ),
             ],
           ),
         ),

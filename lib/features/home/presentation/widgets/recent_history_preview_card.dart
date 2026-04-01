@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../../../app/theme/app_colors.dart';
 import '../../../../features/history/presentation/recent_history_provider.dart';
 
 class RecentHistoryPreviewCard extends StatelessWidget {
@@ -24,11 +25,18 @@ class RecentHistoryPreviewCard extends StatelessWidget {
           children: [
             Text(item.title, style: Theme.of(context).textTheme.titleLarge),
             const SizedBox(height: 8),
-            Text(item.subtitle),
+            Text(
+              item.subtitle,
+              style: Theme.of(
+                context,
+              ).textTheme.bodyMedium?.copyWith(color: AppColors.textSecondary),
+            ),
             const SizedBox(height: 12),
             Text(
               item.isUnlocked ? unlockedLabel : lockedLabel,
-              style: Theme.of(context).textTheme.labelLarge,
+              style: Theme.of(context).textTheme.labelLarge?.copyWith(
+                color: AppColors.secondaryAccent,
+              ),
             ),
           ],
         ),

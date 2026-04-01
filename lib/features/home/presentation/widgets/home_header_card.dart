@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import '../../../../app/theme/app_colors.dart';
+
 class HomeHeaderCard extends StatelessWidget {
   const HomeHeaderCard({super.key, required this.title, required this.body});
 
@@ -16,7 +18,12 @@ class HomeHeaderCard extends StatelessWidget {
           children: [
             Text(title, style: Theme.of(context).textTheme.headlineMedium),
             const SizedBox(height: 12),
-            Text(body, style: Theme.of(context).textTheme.bodyLarge),
+            Text(
+              body,
+              style: Theme.of(
+                context,
+              ).textTheme.bodyLarge?.copyWith(color: AppColors.textSecondary),
+            ),
           ],
         ),
       ),

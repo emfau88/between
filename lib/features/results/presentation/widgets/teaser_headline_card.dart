@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import '../../../../app/theme/app_colors.dart';
+
 class TeaserHeadlineCard extends StatelessWidget {
   const TeaserHeadlineCard({
     super.key,
@@ -15,6 +17,11 @@ class TeaserHeadlineCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Card(
+      color: AppColors.cardBackground,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(20),
+        side: const BorderSide(color: AppColors.cardBorder, width: 0.5),
+      ),
       child: Padding(
         padding: const EdgeInsets.all(20),
         child: Column(
@@ -23,13 +30,25 @@ class TeaserHeadlineCard extends StatelessWidget {
             Text(
               title,
               style: Theme.of(context).textTheme.labelLarge?.copyWith(
-                color: Theme.of(context).colorScheme.primary,
+                color: AppColors.secondaryAccent,
               ),
             ),
             const SizedBox(height: 8),
-            Text(headline, style: Theme.of(context).textTheme.headlineSmall),
+            Text(
+              headline,
+              style: Theme.of(context).textTheme.headlineSmall?.copyWith(
+                color: AppColors.textPrimary,
+                height: 1.2,
+                fontWeight: FontWeight.w700,
+              ),
+            ),
             const SizedBox(height: 12),
-            Text(namesLabel, style: Theme.of(context).textTheme.bodyMedium),
+            Text(
+              namesLabel,
+              style: Theme.of(
+                context,
+              ).textTheme.bodyMedium?.copyWith(color: AppColors.textSecondary),
+            ),
           ],
         ),
       ),

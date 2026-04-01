@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../../app/l10n/app_localizations.dart';
+import '../../../shared/widgets/app_background.dart';
 import '../../../shared/widgets/app_scaffold.dart';
 
 class LegalScreen extends StatelessWidget {
@@ -12,16 +13,19 @@ class LegalScreen extends StatelessWidget {
 
     return AppScaffold(
       title: l10n.legalTitle,
-      body: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text(
-            l10n.legalTitle,
-            style: Theme.of(context).textTheme.headlineMedium,
-          ),
-          const SizedBox(height: 16),
-          Text(l10n.legalBody),
-        ],
+      body: AppBackground(
+        overlayOpacity: 0.18,
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              l10n.legalTitle,
+              style: Theme.of(context).textTheme.headlineMedium,
+            ),
+            const SizedBox(height: 16),
+            Text(l10n.legalBody),
+          ],
+        ),
       ),
     );
   }
