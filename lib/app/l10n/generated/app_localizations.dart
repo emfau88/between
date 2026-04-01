@@ -620,6 +620,246 @@ abstract class AppLocalizations {
   /// **'It is slowly moving'**
   String get situationshipDirectionSlowlyMoving;
 
+  /// No description provided for @breakupInitiativeQuestion.
+  ///
+  /// In en, this message translates to:
+  /// **'Who ended the connection?'**
+  String get breakupInitiativeQuestion;
+
+  /// No description provided for @breakupInitiativeIEndedIt.
+  ///
+  /// In en, this message translates to:
+  /// **'I ended it'**
+  String get breakupInitiativeIEndedIt;
+
+  /// No description provided for @breakupInitiativeMutual.
+  ///
+  /// In en, this message translates to:
+  /// **'It was mutual'**
+  String get breakupInitiativeMutual;
+
+  /// No description provided for @breakupInitiativeTheyEndedIt.
+  ///
+  /// In en, this message translates to:
+  /// **'They ended it'**
+  String get breakupInitiativeTheyEndedIt;
+
+  /// No description provided for @breakupContactQuestion.
+  ///
+  /// In en, this message translates to:
+  /// **'How much contact is there now?'**
+  String get breakupContactQuestion;
+
+  /// No description provided for @breakupContactNone.
+  ///
+  /// In en, this message translates to:
+  /// **'None'**
+  String get breakupContactNone;
+
+  /// No description provided for @breakupContactSporadic.
+  ///
+  /// In en, this message translates to:
+  /// **'Sporadic'**
+  String get breakupContactSporadic;
+
+  /// No description provided for @breakupContactRegular.
+  ///
+  /// In en, this message translates to:
+  /// **'Regular'**
+  String get breakupContactRegular;
+
+  /// No description provided for @breakupUnresolvedQuestion.
+  ///
+  /// In en, this message translates to:
+  /// **'What still feels unresolved?'**
+  String get breakupUnresolvedQuestion;
+
+  /// No description provided for @breakupUnresolvedNothingReally.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing really'**
+  String get breakupUnresolvedNothingReally;
+
+  /// No description provided for @breakupUnresolvedFeelingsStillThere.
+  ///
+  /// In en, this message translates to:
+  /// **'The feelings are still there'**
+  String get breakupUnresolvedFeelingsStillThere;
+
+  /// No description provided for @breakupUnresolvedConcreteConflict.
+  ///
+  /// In en, this message translates to:
+  /// **'There is a concrete conflict'**
+  String get breakupUnresolvedConcreteConflict;
+
+  /// No description provided for @breakupEmotionalStandQuestion.
+  ///
+  /// In en, this message translates to:
+  /// **'Where do you stand emotionally right now?'**
+  String get breakupEmotionalStandQuestion;
+
+  /// No description provided for @breakupEmotionalStandMovingOn.
+  ///
+  /// In en, this message translates to:
+  /// **'I am moving on'**
+  String get breakupEmotionalStandMovingOn;
+
+  /// No description provided for @breakupEmotionalStandBackAndForth.
+  ///
+  /// In en, this message translates to:
+  /// **'Back and forth'**
+  String get breakupEmotionalStandBackAndForth;
+
+  /// No description provided for @breakupEmotionalStandWantItBack.
+  ///
+  /// In en, this message translates to:
+  /// **'I want it back'**
+  String get breakupEmotionalStandWantItBack;
+
+  /// No description provided for @breakupDirectionQuestion.
+  ///
+  /// In en, this message translates to:
+  /// **'What direction is this taking now?'**
+  String get breakupDirectionQuestion;
+
+  /// No description provided for @breakupDirectionBecomingClearer.
+  ///
+  /// In en, this message translates to:
+  /// **'It is becoming clearer'**
+  String get breakupDirectionBecomingClearer;
+
+  /// No description provided for @breakupDirectionStaysUnclear.
+  ///
+  /// In en, this message translates to:
+  /// **'It stays unclear'**
+  String get breakupDirectionStaysUnclear;
+
+  /// No description provided for @breakupDirectionPullingMeBack.
+  ///
+  /// In en, this message translates to:
+  /// **'It keeps pulling me back'**
+  String get breakupDirectionPullingMeBack;
+
+  /// No description provided for @relationshipChangeQuestion.
+  ///
+  /// In en, this message translates to:
+  /// **'How has the relationship changed lately?'**
+  String get relationshipChangeQuestion;
+
+  /// No description provided for @relationshipChangeStable.
+  ///
+  /// In en, this message translates to:
+  /// **'It feels stable'**
+  String get relationshipChangeStable;
+
+  /// No description provided for @relationshipChangeDriftedApart.
+  ///
+  /// In en, this message translates to:
+  /// **'We drifted apart'**
+  String get relationshipChangeDriftedApart;
+
+  /// No description provided for @relationshipChangeConcreteTensions.
+  ///
+  /// In en, this message translates to:
+  /// **'There are concrete tensions'**
+  String get relationshipChangeConcreteTensions;
+
+  /// No description provided for @relationshipConflictStyleQuestion.
+  ///
+  /// In en, this message translates to:
+  /// **'How do you handle conflict together?'**
+  String get relationshipConflictStyleQuestion;
+
+  /// No description provided for @relationshipConflictStyleWeAddressIt.
+  ///
+  /// In en, this message translates to:
+  /// **'We address it'**
+  String get relationshipConflictStyleWeAddressIt;
+
+  /// No description provided for @relationshipConflictStyleWeAvoidIt.
+  ///
+  /// In en, this message translates to:
+  /// **'We avoid it'**
+  String get relationshipConflictStyleWeAvoidIt;
+
+  /// No description provided for @relationshipConflictStyleEscalatesOrLingers.
+  ///
+  /// In en, this message translates to:
+  /// **'It escalates or lingers'**
+  String get relationshipConflictStyleEscalatesOrLingers;
+
+  /// No description provided for @relationshipEmotionalClosenessQuestion.
+  ///
+  /// In en, this message translates to:
+  /// **'How emotionally close do you feel?'**
+  String get relationshipEmotionalClosenessQuestion;
+
+  /// No description provided for @relationshipEmotionalClosenessCloseAndConnected.
+  ///
+  /// In en, this message translates to:
+  /// **'Close and connected'**
+  String get relationshipEmotionalClosenessCloseAndConnected;
+
+  /// No description provided for @relationshipEmotionalClosenessFluctuating.
+  ///
+  /// In en, this message translates to:
+  /// **'Fluctuating'**
+  String get relationshipEmotionalClosenessFluctuating;
+
+  /// No description provided for @relationshipEmotionalClosenessClearlyDistant.
+  ///
+  /// In en, this message translates to:
+  /// **'Clearly distant'**
+  String get relationshipEmotionalClosenessClearlyDistant;
+
+  /// No description provided for @relationshipDoubtQuestion.
+  ///
+  /// In en, this message translates to:
+  /// **'What best describes your current doubt?'**
+  String get relationshipDoubtQuestion;
+
+  /// No description provided for @relationshipDoubtSameDirection.
+  ///
+  /// In en, this message translates to:
+  /// **'We still want the same direction'**
+  String get relationshipDoubtSameDirection;
+
+  /// No description provided for @relationshipDoubtOneHasChanged.
+  ///
+  /// In en, this message translates to:
+  /// **'One of us has changed'**
+  String get relationshipDoubtOneHasChanged;
+
+  /// No description provided for @relationshipDoubtFoundationHolding.
+  ///
+  /// In en, this message translates to:
+  /// **'The foundation still holds'**
+  String get relationshipDoubtFoundationHolding;
+
+  /// No description provided for @relationshipDirectionQuestion.
+  ///
+  /// In en, this message translates to:
+  /// **'Where is the relationship heading?'**
+  String get relationshipDirectionQuestion;
+
+  /// No description provided for @relationshipDirectionWorkingOnIt.
+  ///
+  /// In en, this message translates to:
+  /// **'We are working on it'**
+  String get relationshipDirectionWorkingOnIt;
+
+  /// No description provided for @relationshipDirectionHardToRead.
+  ///
+  /// In en, this message translates to:
+  /// **'Hard to read'**
+  String get relationshipDirectionHardToRead;
+
+  /// No description provided for @relationshipDirectionSlowlyDrifting.
+  ///
+  /// In en, this message translates to:
+  /// **'It is slowly drifting'**
+  String get relationshipDirectionSlowlyDrifting;
+
   /// No description provided for @scanSubmitLabel.
   ///
   /// In en, this message translates to:

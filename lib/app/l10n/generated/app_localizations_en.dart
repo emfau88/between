@@ -300,6 +300,138 @@ class AppLocalizationsEn extends AppLocalizations {
   String get situationshipDirectionSlowlyMoving => 'It is slowly moving';
 
   @override
+  String get breakupInitiativeQuestion => 'Who ended the connection?';
+
+  @override
+  String get breakupInitiativeIEndedIt => 'I ended it';
+
+  @override
+  String get breakupInitiativeMutual => 'It was mutual';
+
+  @override
+  String get breakupInitiativeTheyEndedIt => 'They ended it';
+
+  @override
+  String get breakupContactQuestion => 'How much contact is there now?';
+
+  @override
+  String get breakupContactNone => 'None';
+
+  @override
+  String get breakupContactSporadic => 'Sporadic';
+
+  @override
+  String get breakupContactRegular => 'Regular';
+
+  @override
+  String get breakupUnresolvedQuestion => 'What still feels unresolved?';
+
+  @override
+  String get breakupUnresolvedNothingReally => 'Nothing really';
+
+  @override
+  String get breakupUnresolvedFeelingsStillThere =>
+      'The feelings are still there';
+
+  @override
+  String get breakupUnresolvedConcreteConflict =>
+      'There is a concrete conflict';
+
+  @override
+  String get breakupEmotionalStandQuestion =>
+      'Where do you stand emotionally right now?';
+
+  @override
+  String get breakupEmotionalStandMovingOn => 'I am moving on';
+
+  @override
+  String get breakupEmotionalStandBackAndForth => 'Back and forth';
+
+  @override
+  String get breakupEmotionalStandWantItBack => 'I want it back';
+
+  @override
+  String get breakupDirectionQuestion => 'What direction is this taking now?';
+
+  @override
+  String get breakupDirectionBecomingClearer => 'It is becoming clearer';
+
+  @override
+  String get breakupDirectionStaysUnclear => 'It stays unclear';
+
+  @override
+  String get breakupDirectionPullingMeBack => 'It keeps pulling me back';
+
+  @override
+  String get relationshipChangeQuestion =>
+      'How has the relationship changed lately?';
+
+  @override
+  String get relationshipChangeStable => 'It feels stable';
+
+  @override
+  String get relationshipChangeDriftedApart => 'We drifted apart';
+
+  @override
+  String get relationshipChangeConcreteTensions =>
+      'There are concrete tensions';
+
+  @override
+  String get relationshipConflictStyleQuestion =>
+      'How do you handle conflict together?';
+
+  @override
+  String get relationshipConflictStyleWeAddressIt => 'We address it';
+
+  @override
+  String get relationshipConflictStyleWeAvoidIt => 'We avoid it';
+
+  @override
+  String get relationshipConflictStyleEscalatesOrLingers =>
+      'It escalates or lingers';
+
+  @override
+  String get relationshipEmotionalClosenessQuestion =>
+      'How emotionally close do you feel?';
+
+  @override
+  String get relationshipEmotionalClosenessCloseAndConnected =>
+      'Close and connected';
+
+  @override
+  String get relationshipEmotionalClosenessFluctuating => 'Fluctuating';
+
+  @override
+  String get relationshipEmotionalClosenessClearlyDistant => 'Clearly distant';
+
+  @override
+  String get relationshipDoubtQuestion =>
+      'What best describes your current doubt?';
+
+  @override
+  String get relationshipDoubtSameDirection =>
+      'We still want the same direction';
+
+  @override
+  String get relationshipDoubtOneHasChanged => 'One of us has changed';
+
+  @override
+  String get relationshipDoubtFoundationHolding => 'The foundation still holds';
+
+  @override
+  String get relationshipDirectionQuestion =>
+      'Where is the relationship heading?';
+
+  @override
+  String get relationshipDirectionWorkingOnIt => 'We are working on it';
+
+  @override
+  String get relationshipDirectionHardToRead => 'Hard to read';
+
+  @override
+  String get relationshipDirectionSlowlyDrifting => 'It is slowly drifting';
+
+  @override
   String get scanSubmitLabel => 'Generate insight';
 
   @override

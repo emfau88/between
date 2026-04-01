@@ -1,4 +1,6 @@
+import 'breakup_profile_bands.dart';
 import 'crush_profile_bands.dart';
+import 'relationship_profile_bands.dart';
 import 'signal_score_band.dart';
 import 'situationship_profile_bands.dart';
 import 'talking_stage_profile_bands.dart';
@@ -27,6 +29,16 @@ class SignalProfile {
     this.balanceBand,
     this.stayBand,
     this.situationshipDirectionBand,
+    this.breakupInitiativeBand,
+    this.breakupContactBand,
+    this.breakupUnresolvedBand,
+    this.breakupEmotionalBand,
+    this.breakupDirectionBand,
+    this.stabilityBand,
+    this.conflictBand,
+    this.closenessBand,
+    this.doubtBand,
+    this.relationshipDirectionBand,
   });
 
   factory SignalProfile.fromJson(Map<String, dynamic> json) {
@@ -65,6 +77,28 @@ class SignalProfile {
       situationshipDirectionBand: _situationshipDirectionBandFromName(
         json['situationshipDirectionBand'] as String?,
       ),
+      breakupInitiativeBand: _breakupInitiativeBandFromName(
+        json['breakupInitiativeBand'] as String?,
+      ),
+      breakupContactBand: _breakupContactBandFromName(
+        json['breakupContactBand'] as String?,
+      ),
+      breakupUnresolvedBand: _breakupUnresolvedBandFromName(
+        json['breakupUnresolvedBand'] as String?,
+      ),
+      breakupEmotionalBand: _breakupEmotionalBandFromName(
+        json['breakupEmotionalBand'] as String?,
+      ),
+      breakupDirectionBand: _breakupDirectionBandFromName(
+        json['breakupDirectionBand'] as String?,
+      ),
+      stabilityBand: _stabilityBandFromName(json['stabilityBand'] as String?),
+      conflictBand: _conflictBandFromName(json['conflictBand'] as String?),
+      closenessBand: _closenessBandFromName(json['closenessBand'] as String?),
+      doubtBand: _doubtBandFromName(json['doubtBand'] as String?),
+      relationshipDirectionBand: _relationshipDirectionBandFromName(
+        json['relationshipDirectionBand'] as String?,
+      ),
     );
   }
 
@@ -90,6 +124,16 @@ class SignalProfile {
   final BalanceBand? balanceBand;
   final StayBand? stayBand;
   final SituationshipDirectionBand? situationshipDirectionBand;
+  final BreakupInitiativeBand? breakupInitiativeBand;
+  final BreakupContactBand? breakupContactBand;
+  final BreakupUnresolvedBand? breakupUnresolvedBand;
+  final BreakupEmotionalBand? breakupEmotionalBand;
+  final BreakupDirectionBand? breakupDirectionBand;
+  final StabilityBand? stabilityBand;
+  final ConflictBand? conflictBand;
+  final ClosenessBand? closenessBand;
+  final DoubtBand? doubtBand;
+  final RelationshipDirectionBand? relationshipDirectionBand;
 
   SignalScoreBand get attractionBand => signalScoreBandFor(attraction);
   SignalScoreBand get emotionalAlignmentBand =>
@@ -136,6 +180,26 @@ class SignalProfile {
     bool clearStayBand = false,
     SituationshipDirectionBand? situationshipDirectionBand,
     bool clearSituationshipDirectionBand = false,
+    BreakupInitiativeBand? breakupInitiativeBand,
+    bool clearBreakupInitiativeBand = false,
+    BreakupContactBand? breakupContactBand,
+    bool clearBreakupContactBand = false,
+    BreakupUnresolvedBand? breakupUnresolvedBand,
+    bool clearBreakupUnresolvedBand = false,
+    BreakupEmotionalBand? breakupEmotionalBand,
+    bool clearBreakupEmotionalBand = false,
+    BreakupDirectionBand? breakupDirectionBand,
+    bool clearBreakupDirectionBand = false,
+    StabilityBand? stabilityBand,
+    bool clearStabilityBand = false,
+    ConflictBand? conflictBand,
+    bool clearConflictBand = false,
+    ClosenessBand? closenessBand,
+    bool clearClosenessBand = false,
+    DoubtBand? doubtBand,
+    bool clearDoubtBand = false,
+    RelationshipDirectionBand? relationshipDirectionBand,
+    bool clearRelationshipDirectionBand = false,
   }) {
     return SignalProfile(
       seed: seed ?? this.seed,
@@ -180,6 +244,34 @@ class SignalProfile {
       situationshipDirectionBand: clearSituationshipDirectionBand
           ? null
           : situationshipDirectionBand ?? this.situationshipDirectionBand,
+      breakupInitiativeBand: clearBreakupInitiativeBand
+          ? null
+          : breakupInitiativeBand ?? this.breakupInitiativeBand,
+      breakupContactBand: clearBreakupContactBand
+          ? null
+          : breakupContactBand ?? this.breakupContactBand,
+      breakupUnresolvedBand: clearBreakupUnresolvedBand
+          ? null
+          : breakupUnresolvedBand ?? this.breakupUnresolvedBand,
+      breakupEmotionalBand: clearBreakupEmotionalBand
+          ? null
+          : breakupEmotionalBand ?? this.breakupEmotionalBand,
+      breakupDirectionBand: clearBreakupDirectionBand
+          ? null
+          : breakupDirectionBand ?? this.breakupDirectionBand,
+      stabilityBand: clearStabilityBand
+          ? null
+          : stabilityBand ?? this.stabilityBand,
+      conflictBand: clearConflictBand
+          ? null
+          : conflictBand ?? this.conflictBand,
+      closenessBand: clearClosenessBand
+          ? null
+          : closenessBand ?? this.closenessBand,
+      doubtBand: clearDoubtBand ? null : doubtBand ?? this.doubtBand,
+      relationshipDirectionBand: clearRelationshipDirectionBand
+          ? null
+          : relationshipDirectionBand ?? this.relationshipDirectionBand,
     );
   }
 
@@ -211,7 +303,17 @@ class SignalProfile {
         other.avoidanceBand == avoidanceBand &&
         other.balanceBand == balanceBand &&
         other.stayBand == stayBand &&
-        other.situationshipDirectionBand == situationshipDirectionBand;
+        other.situationshipDirectionBand == situationshipDirectionBand &&
+        other.breakupInitiativeBand == breakupInitiativeBand &&
+        other.breakupContactBand == breakupContactBand &&
+        other.breakupUnresolvedBand == breakupUnresolvedBand &&
+        other.breakupEmotionalBand == breakupEmotionalBand &&
+        other.breakupDirectionBand == breakupDirectionBand &&
+        other.stabilityBand == stabilityBand &&
+        other.conflictBand == conflictBand &&
+        other.closenessBand == closenessBand &&
+        other.doubtBand == doubtBand &&
+        other.relationshipDirectionBand == relationshipDirectionBand;
   }
 
   @override
@@ -238,6 +340,16 @@ class SignalProfile {
     balanceBand,
     stayBand,
     situationshipDirectionBand,
+    breakupInitiativeBand,
+    breakupContactBand,
+    breakupUnresolvedBand,
+    breakupEmotionalBand,
+    breakupDirectionBand,
+    stabilityBand,
+    conflictBand,
+    closenessBand,
+    doubtBand,
+    relationshipDirectionBand,
   ]);
 
   Map<String, dynamic> toJson() {
@@ -264,6 +376,16 @@ class SignalProfile {
       'balanceBand': balanceBand?.name,
       'stayBand': stayBand?.name,
       'situationshipDirectionBand': situationshipDirectionBand?.name,
+      'breakupInitiativeBand': breakupInitiativeBand?.name,
+      'breakupContactBand': breakupContactBand?.name,
+      'breakupUnresolvedBand': breakupUnresolvedBand?.name,
+      'breakupEmotionalBand': breakupEmotionalBand?.name,
+      'breakupDirectionBand': breakupDirectionBand?.name,
+      'stabilityBand': stabilityBand?.name,
+      'conflictBand': conflictBand?.name,
+      'closenessBand': closenessBand?.name,
+      'doubtBand': doubtBand?.name,
+      'relationshipDirectionBand': relationshipDirectionBand?.name,
     };
   }
 
@@ -461,6 +583,148 @@ class SignalProfile {
     }
 
     for (final item in SituationshipDirectionBand.values) {
+      if (item.name == value) {
+        return item;
+      }
+    }
+
+    return null;
+  }
+
+  static BreakupInitiativeBand? _breakupInitiativeBandFromName(String? value) {
+    if (value == null || value.isEmpty) {
+      return null;
+    }
+
+    for (final item in BreakupInitiativeBand.values) {
+      if (item.name == value) {
+        return item;
+      }
+    }
+
+    return null;
+  }
+
+  static BreakupContactBand? _breakupContactBandFromName(String? value) {
+    if (value == null || value.isEmpty) {
+      return null;
+    }
+
+    for (final item in BreakupContactBand.values) {
+      if (item.name == value) {
+        return item;
+      }
+    }
+
+    return null;
+  }
+
+  static BreakupUnresolvedBand? _breakupUnresolvedBandFromName(String? value) {
+    if (value == null || value.isEmpty) {
+      return null;
+    }
+
+    for (final item in BreakupUnresolvedBand.values) {
+      if (item.name == value) {
+        return item;
+      }
+    }
+
+    return null;
+  }
+
+  static BreakupEmotionalBand? _breakupEmotionalBandFromName(String? value) {
+    if (value == null || value.isEmpty) {
+      return null;
+    }
+
+    for (final item in BreakupEmotionalBand.values) {
+      if (item.name == value) {
+        return item;
+      }
+    }
+
+    return null;
+  }
+
+  static BreakupDirectionBand? _breakupDirectionBandFromName(String? value) {
+    if (value == null || value.isEmpty) {
+      return null;
+    }
+
+    for (final item in BreakupDirectionBand.values) {
+      if (item.name == value) {
+        return item;
+      }
+    }
+
+    return null;
+  }
+
+  static StabilityBand? _stabilityBandFromName(String? value) {
+    if (value == null || value.isEmpty) {
+      return null;
+    }
+
+    for (final item in StabilityBand.values) {
+      if (item.name == value) {
+        return item;
+      }
+    }
+
+    return null;
+  }
+
+  static ConflictBand? _conflictBandFromName(String? value) {
+    if (value == null || value.isEmpty) {
+      return null;
+    }
+
+    for (final item in ConflictBand.values) {
+      if (item.name == value) {
+        return item;
+      }
+    }
+
+    return null;
+  }
+
+  static ClosenessBand? _closenessBandFromName(String? value) {
+    if (value == null || value.isEmpty) {
+      return null;
+    }
+
+    for (final item in ClosenessBand.values) {
+      if (item.name == value) {
+        return item;
+      }
+    }
+
+    return null;
+  }
+
+  static DoubtBand? _doubtBandFromName(String? value) {
+    if (value == null || value.isEmpty) {
+      return null;
+    }
+
+    for (final item in DoubtBand.values) {
+      if (item.name == value) {
+        return item;
+      }
+    }
+
+    return null;
+  }
+
+  static RelationshipDirectionBand? _relationshipDirectionBandFromName(
+    String? value,
+  ) {
+    if (value == null || value.isEmpty) {
+      return null;
+    }
+
+    for (final item in RelationshipDirectionBand.values) {
       if (item.name == value) {
         return item;
       }

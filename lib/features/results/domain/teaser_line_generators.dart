@@ -1,5 +1,7 @@
 import '../../scanner/domain/relationship_type.dart';
+import 'breakup_profile_bands.dart';
 import 'crush_profile_bands.dart';
+import 'relationship_profile_bands.dart';
 import 'signal_profile.dart';
 import 'signal_score_band.dart';
 import 'situationship_profile_bands.dart';
@@ -38,6 +40,24 @@ class TeaserLineGenerators {
     );
     if (situationshipLine != null) {
       return situationshipLine;
+    }
+
+    final breakupLine = _breakupTensionLine(
+      profile: profile,
+      languageCode: languageCode,
+      relationshipType: relationshipType,
+    );
+    if (breakupLine != null) {
+      return breakupLine;
+    }
+
+    final relationshipLine = _relationshipTensionLine(
+      profile: profile,
+      languageCode: languageCode,
+      relationshipType: relationshipType,
+    );
+    if (relationshipLine != null) {
+      return relationshipLine;
     }
 
     final intense =
@@ -99,6 +119,24 @@ class TeaserLineGenerators {
       return situationshipLine;
     }
 
+    final breakupLine = _breakupPotentialLine(
+      profile: profile,
+      languageCode: languageCode,
+      relationshipType: relationshipType,
+    );
+    if (breakupLine != null) {
+      return breakupLine;
+    }
+
+    final relationshipLine = _relationshipPotentialLine(
+      profile: profile,
+      languageCode: languageCode,
+      relationshipType: relationshipType,
+    );
+    if (relationshipLine != null) {
+      return relationshipLine;
+    }
+
     final strongPotential =
         profile.attractionBand.index >= SignalScoreBand.active.index &&
         profile.futurePullBand.index >= SignalScoreBand.active.index;
@@ -157,6 +195,24 @@ class TeaserLineGenerators {
     );
     if (situationshipLine != null) {
       return situationshipLine;
+    }
+
+    final breakupLine = _breakupLockedHook(
+      profile: profile,
+      languageCode: languageCode,
+      relationshipType: relationshipType,
+    );
+    if (breakupLine != null) {
+      return breakupLine;
+    }
+
+    final relationshipLine = _relationshipLockedHook(
+      profile: profile,
+      languageCode: languageCode,
+      relationshipType: relationshipType,
+    );
+    if (relationshipLine != null) {
+      return relationshipLine;
     }
 
     final trustHeavy =
@@ -674,6 +730,290 @@ class TeaserLineGenerators {
 
     return null;
   }
+
+  String? _breakupTensionLine({
+    required SignalProfile profile,
+    required String languageCode,
+    RelationshipType? relationshipType,
+  }) {
+    final combo = _closestBreakupCombo(profile);
+    if (combo == null) {
+      if (relationshipType == RelationshipType.breakupEx) {
+        return languageCode == 'de'
+            ? 'Hier ist noch zu viel offen um die Dynamik klar einzuordnen. Was zwischen euch wirklich steht zeigt sich erst wenn mehr Klarheit ueber den eigenen Stand da ist.'
+            : 'There is still too much open here to read the dynamic clearly. What is really between you will only become readable once there is more clarity about where you actually stand.';
+      }
+
+      return null;
+    }
+
+    if (languageCode == 'de') {
+      switch (combo) {
+        case _BreakupCombo.a:
+          return 'Die Verbindung wurde nicht von dir beendet - und genau das spuerst du noch. Es gibt keinen Kontakt mehr, aber das bedeutet nicht, dass es abgeschlossen ist. Die Gefuehle sind noch da. Nicht als Erinnerung - sondern als etwas, das noch zieht. Du versuchst loszulassen, waehrend ein Teil von dir noch festhaelt. Und genau das haelt dich in dieser Verbindung - auch ohne sie.';
+        case _BreakupCombo.b:
+          return 'Ihr habt euch getrennt - aber nicht wirklich geloest. Der Kontakt bricht ab und kommt wieder zurueck. Genau genug, um nichts klar zu machen. Es gibt nichts Offensichtliches mehr zu klaeren - und trotzdem fuehlt es sich nicht abgeschlossen an. Das hier endet nicht von selbst - es wartet darauf, dass einer von euch eine echte Entscheidung trifft.';
+        case _BreakupCombo.c:
+          return 'Du hast die Entscheidung getroffen, die Verbindung zu beenden. Und trotzdem gibt es noch etwas, das nicht geklaert ist. Der Konflikt steht noch im Raum, aber emotional bewegst du dich bereits weg davon. Du bist weiter als die Situation. Und genau deshalb fuehlt sich der Rest noch schwer an - weil er nicht mehr zu dir passt.';
+      }
+    }
+
+    switch (combo) {
+      case _BreakupCombo.a:
+        return 'This connection was not ended by you - and you can still feel that. There may be no contact anymore, but that does not mean it is closed. The feelings are still there. Not as memory - but as something that still pulls. You are trying to let go while part of you is still holding on. And that is what keeps you in this connection - even without it.';
+      case _BreakupCombo.b:
+        return 'You separated - but never really resolved anything. Contact breaks off and comes back. Just enough to keep nothing clear. There is nothing obvious left to settle - and still it does not feel finished. This does not end on its own - it is waiting for one of you to make a real decision.';
+      case _BreakupCombo.c:
+        return 'You made the decision to end this. And still there is something unresolved. The conflict is still in the room, but emotionally you are already moving away from it. You are further along than the situation. And that is exactly why what remains feels heavy - because it no longer fits where you are.';
+    }
+  }
+
+  String? _breakupPotentialLine({
+    required SignalProfile profile,
+    required String languageCode,
+    RelationshipType? relationshipType,
+  }) {
+    final combo = _closestBreakupCombo(profile);
+    if (combo == null) {
+      if (relationshipType == RelationshipType.breakupEx) {
+        return languageCode == 'de'
+            ? 'Hier ist noch zu viel offen um die Dynamik klar einzuordnen. Was zwischen euch wirklich steht zeigt sich erst wenn mehr Klarheit ueber den eigenen Stand da ist.'
+            : 'There is still too much open here to read the dynamic clearly. What is really between you will only become readable once there is more clarity about where you actually stand.';
+      }
+
+      return null;
+    }
+
+    if (languageCode == 'de') {
+      switch (combo) {
+        case _BreakupCombo.a:
+          return 'Das Potenzial liegt hier nicht in einer Rueckkehr, sondern darin ob du den Unterschied erkennst zwischen dem was war und dem was du dir gerade vorstellst.';
+        case _BreakupCombo.b:
+          return 'Das Potenzial liegt weniger in der Frage ob ihr zurueckkommt, als darin ob ihr beide ehrlich seid was ihr eigentlich wollt.';
+        case _BreakupCombo.c:
+          return 'Das Potenzial liegt hier nicht in einer Rueckkehr. Es liegt darin, den offenen Teil abzuschliessen - ohne dich daran festzuhalten.';
+      }
+    }
+
+    switch (combo) {
+      case _BreakupCombo.a:
+        return 'The potential here is not about returning. It is about whether you can see the difference between what was and what you are imagining right now.';
+      case _BreakupCombo.b:
+        return 'The potential is less about whether you come back together and more about whether both of you are honest about what you actually want.';
+      case _BreakupCombo.c:
+        return 'The potential here is not in returning. It is in closing the open part - without holding onto it.';
+    }
+  }
+
+  String? _breakupLockedHook({
+    required SignalProfile profile,
+    required String languageCode,
+    RelationshipType? relationshipType,
+  }) {
+    final combo = _closestBreakupCombo(profile);
+    if (combo == null) {
+      if (relationshipType == RelationshipType.breakupEx) {
+        return languageCode == 'de'
+            ? 'Hier ist noch zu viel offen um die Dynamik klar einzuordnen. Was zwischen euch wirklich steht zeigt sich erst wenn mehr Klarheit ueber den eigenen Stand da ist.'
+            : 'There is still too much open here to read the dynamic clearly. What is really between you will only become readable once there is more clarity about where you actually stand.';
+      }
+
+      return null;
+    }
+
+    if (languageCode == 'de') {
+      switch (combo) {
+        case _BreakupCombo.a:
+          return 'Gesperrt bleibt die tiefere Lesart, ob das was dich haelt echte Verbindung ist - oder vor allem der Schmerz ueber das Ende.';
+        case _BreakupCombo.b:
+          return 'Gesperrt bleibt die Lesart, wer von euch den naechsten Schritt wirklich machen will - und wer gerade nur wartet.';
+        case _BreakupCombo.c:
+          return 'Gesperrt bleibt die genaue Lesart, was dich der ungeloeste Konflikt noch kostet - und ob ein klareres Ende moeglich waere.';
+      }
+    }
+
+    switch (combo) {
+      case _BreakupCombo.a:
+        return 'What stays locked is the deeper read on whether what is holding you here is real connection - or mostly the pain of how it ended.';
+      case _BreakupCombo.b:
+        return 'What stays locked is the read on who between you actually wants to take the next step - and who is just waiting.';
+      case _BreakupCombo.c:
+        return 'What stays locked is the precise read on what the unresolved conflict is still costing you - and whether a cleaner ending is possible.';
+    }
+  }
+
+  _BreakupCombo? _closestBreakupCombo(SignalProfile profile) {
+    final initiativeBand = profile.breakupInitiativeBand;
+    final emotionalBand = profile.breakupEmotionalBand;
+    final unresolvedBand = profile.breakupUnresolvedBand;
+    if (initiativeBand == null ||
+        emotionalBand == null ||
+        unresolvedBand == null) {
+      return null;
+    }
+
+    if (initiativeBand == BreakupInitiativeBand.them &&
+        emotionalBand == BreakupEmotionalBand.wantBack &&
+        unresolvedBand == BreakupUnresolvedBand.feelings) {
+      return _BreakupCombo.a;
+    }
+
+    if (initiativeBand == BreakupInitiativeBand.mutual &&
+        emotionalBand == BreakupEmotionalBand.torn &&
+        unresolvedBand == BreakupUnresolvedBand.closed) {
+      return _BreakupCombo.b;
+    }
+
+    if (initiativeBand == BreakupInitiativeBand.me &&
+        emotionalBand == BreakupEmotionalBand.moving &&
+        unresolvedBand == BreakupUnresolvedBand.conflict) {
+      return _BreakupCombo.c;
+    }
+
+    return null;
+  }
+
+  String? _relationshipTensionLine({
+    required SignalProfile profile,
+    required String languageCode,
+    RelationshipType? relationshipType,
+  }) {
+    final combo = _closestRelationshipCombo(profile);
+    if (combo == null) {
+      if (relationshipType == RelationshipType.relationship) {
+        return languageCode == 'de'
+            ? 'Hier ist noch zu wenig Signal um die Dynamik klar einzulesen. Was zwischen euch wirklich wirkt zeigt sich deutlicher wenn mehr Kontext da ist.'
+            : 'There is not yet enough signal here to read the dynamic clearly. What is really at work between you will show more clearly with more context.';
+      }
+
+      return null;
+    }
+
+    if (languageCode == 'de') {
+      switch (combo) {
+        case _RelationshipCombo.a:
+          return 'Zwischen euch ist noch Substanz. Es hat sich nicht viel veraendert - und das was da ist traegt euch durch den Alltag. Konflikte werden nicht vermieden, sondern angesprochen. Genau das haelt die Verbindung lebendig, statt sie langsam auszuhoehlen. Das hier funktioniert nicht zufaellig. Es funktioniert, weil ihr beide noch investiert. Und genau deshalb hat es Zukunft.';
+        case _RelationshipCombo.b:
+          return 'Ihr habt euch nicht ploetzlich verloren - ihr seid langsam auseinandergerutscht. Nichts Dramatisches, aber genug dass es sich nicht mehr stabil anfuehlt. Konflikte werden eher umgangen als geklaert. Dadurch bleibt alles ruhig an der Oberflaeche - und unklar darunter. Das kippt nicht von allein zurueck. Entweder ihr sprecht es aus - oder es driftet weiter auseinander.';
+        case _RelationshipCombo.c:
+          return 'Zwischen euch ist spuerbar Druck. Die Spannungen sind nicht mehr punktuell - sie gehoeren inzwischen zur Dynamik. Konflikte loesen sich nicht, sie ziehen sich. Und gleichzeitig waechst die Distanz. Das hier ist nicht mehr nur eine Phase. Wenn sich nichts Grundlegendes aendert, entwickelt sich die Beziehung in Richtung Ende.';
+      }
+    }
+
+    switch (combo) {
+      case _RelationshipCombo.a:
+        return 'There is still substance between you. Not much has changed - and what is there carries you through daily life. Conflicts are not avoided, they are addressed. That is exactly what keeps the connection alive instead of slowly hollowing it out. This is not working by accident. It works because you are both still investing. And that is exactly why it has a future.';
+      case _RelationshipCombo.b:
+        return 'You did not lose each other suddenly - you slid apart slowly. Nothing dramatic, but enough that it no longer feels stable. Conflicts are worked around rather than resolved. That keeps everything calm on the surface - and unclear underneath. This does not tip back on its own. Either you name it - or it keeps drifting.';
+      case _RelationshipCombo.c:
+        return 'There is visible pressure between you. The tensions are no longer isolated - they have become part of the dynamic. Conflicts do not resolve, they linger. And at the same time the distance grows. This is no longer just a phase. If nothing fundamental changes, this relationship is developing toward an ending.';
+    }
+  }
+
+  String? _relationshipPotentialLine({
+    required SignalProfile profile,
+    required String languageCode,
+    RelationshipType? relationshipType,
+  }) {
+    final combo = _closestRelationshipCombo(profile);
+    if (combo == null) {
+      if (relationshipType == RelationshipType.relationship) {
+        return languageCode == 'de'
+            ? 'Hier ist noch zu wenig Signal um die Dynamik klar einzulesen. Was zwischen euch wirklich wirkt zeigt sich deutlicher wenn mehr Kontext da ist.'
+            : 'There is not yet enough signal here to read the dynamic clearly. What is really at work between you will show more clearly with more context.';
+      }
+
+      return null;
+    }
+
+    if (languageCode == 'de') {
+      switch (combo) {
+        case _RelationshipCombo.a:
+          return 'Das Potenzial liegt nicht in einer Veraenderung, sondern darin was ihr bereits aufgebaut habt. Das ist mehr als die meisten.';
+        case _RelationshipCombo.b:
+          return 'Das Potenzial liegt noch da - aber es braucht einen Moment in dem beide ehrlich sind ueber was sich veraendert hat. Das ist unangenehm. Und notwendig.';
+        case _RelationshipCombo.c:
+          return 'Das Potenzial liegt nicht in der Hoffnung dass es sich von selbst loest. Es liegt darin ob einer von euch den Mut hat direkt auszusprechen was gerade wirklich passiert.';
+      }
+    }
+
+    switch (combo) {
+      case _RelationshipCombo.a:
+        return 'The potential is not in change. It is in what you have already built. That is more than most.';
+      case _RelationshipCombo.b:
+        return 'The potential is still there - but it needs a moment where both of you are honest about what has changed. That is uncomfortable. And necessary.';
+      case _RelationshipCombo.c:
+        return 'The potential is not in hoping it resolves itself. It is in whether one of you has the courage to say directly what is actually happening right now.';
+    }
+  }
+
+  String? _relationshipLockedHook({
+    required SignalProfile profile,
+    required String languageCode,
+    RelationshipType? relationshipType,
+  }) {
+    final combo = _closestRelationshipCombo(profile);
+    if (combo == null) {
+      if (relationshipType == RelationshipType.relationship) {
+        return languageCode == 'de'
+            ? 'Hier ist noch zu wenig Signal um die Dynamik klar einzulesen. Was zwischen euch wirklich wirkt zeigt sich deutlicher wenn mehr Kontext da ist.'
+            : 'There is not yet enough signal here to read the dynamic clearly. What is really at work between you will show more clearly with more context.';
+      }
+
+      return null;
+    }
+
+    if (languageCode == 'de') {
+      switch (combo) {
+        case _RelationshipCombo.a:
+          return 'Gesperrt bleibt die tiefere Lesart, welche Dynamiken eure Stabilitaet tragen - und wo noch stilles Wachstumspotenzial liegt.';
+        case _RelationshipCombo.b:
+          return 'Gesperrt bleibt die tiefere Lesart, was genau sich veraendert hat - und ob beide bereit waeren das anzusprechen.';
+        case _RelationshipCombo.c:
+          return 'Gesperrt bleibt die genaue Lesart, was die Spannung wirklich antreibt - und ob die Verbindung das noch tragen kann.';
+      }
+    }
+
+    switch (combo) {
+      case _RelationshipCombo.a:
+        return 'What stays locked is the deeper read on which dynamics are carrying your stability - and where quiet growth potential still exists.';
+      case _RelationshipCombo.b:
+        return 'What stays locked is the deeper read on what exactly has shifted - and whether both of you would be ready to name it.';
+      case _RelationshipCombo.c:
+        return 'What stays locked is the precise read on what is really driving the tension - and whether the connection can still hold it.';
+    }
+  }
+
+  _RelationshipCombo? _closestRelationshipCombo(SignalProfile profile) {
+    final stabilityBand = profile.stabilityBand;
+    final conflictBand = profile.conflictBand;
+    final closenessBand = profile.closenessBand;
+    if (stabilityBand == null ||
+        conflictBand == null ||
+        closenessBand == null) {
+      return null;
+    }
+
+    if (stabilityBand == StabilityBand.stable &&
+        conflictBand == ConflictBand.addressed &&
+        closenessBand == ClosenessBand.close) {
+      return _RelationshipCombo.a;
+    }
+
+    if (stabilityBand == StabilityBand.drifted &&
+        conflictBand == ConflictBand.avoided &&
+        closenessBand == ClosenessBand.fluctuating) {
+      return _RelationshipCombo.b;
+    }
+
+    if (stabilityBand == StabilityBand.tensions &&
+        conflictBand == ConflictBand.escalating &&
+        closenessBand == ClosenessBand.distant) {
+      return _RelationshipCombo.c;
+    }
+
+    return null;
+  }
 }
 
 enum _CrushCombo { a, b, c }
@@ -681,3 +1021,7 @@ enum _CrushCombo { a, b, c }
 enum _TalkingStageCombo { a, b, c }
 
 enum _SituationshipCombo { a, b, c }
+
+enum _BreakupCombo { a, b, c }
+
+enum _RelationshipCombo { a, b, c }

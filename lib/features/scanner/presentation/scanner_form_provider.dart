@@ -3,8 +3,10 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../results/domain/insight_generation_providers.dart';
 import '../../results/presentation/current_scan_draft_provider.dart';
+import '../domain/breakup_enums.dart';
 import '../domain/crush_signal_enums.dart';
 import '../domain/current_concern.dart';
+import '../domain/relationship_enums.dart';
 import '../domain/relationship_type.dart';
 import '../domain/scan_input.dart';
 import '../domain/scan_input_sanitizer.dart';
@@ -80,6 +82,16 @@ class ScannerFormController extends AutoDisposeNotifier<ScannerFormState> {
         clearEmotionalBalance: value != RelationshipType.situationship,
         clearStayReason: value != RelationshipType.situationship,
         clearSituationshipDirection: value != RelationshipType.situationship,
+        clearBreakupInitiative: value != RelationshipType.breakupEx,
+        clearBreakupContact: value != RelationshipType.breakupEx,
+        clearBreakupUnresolved: value != RelationshipType.breakupEx,
+        clearBreakupEmotionalStand: value != RelationshipType.breakupEx,
+        clearBreakupDirection: value != RelationshipType.breakupEx,
+        clearRelationshipChange: value != RelationshipType.relationship,
+        clearConflictStyle: value != RelationshipType.relationship,
+        clearEmotionalCloseness: value != RelationshipType.relationship,
+        clearRelationshipDoubt: value != RelationshipType.relationship,
+        clearRelationshipDirection: value != RelationshipType.relationship,
       ),
     );
   }
@@ -221,6 +233,96 @@ class ScannerFormController extends AutoDisposeNotifier<ScannerFormState> {
       state.input.copyWith(
         situationshipDirection: value,
         clearSituationshipDirection: value == null,
+      ),
+    );
+  }
+
+  void updateBreakupInitiative(BreakupInitiative? value) {
+    _updateInput(
+      state.input.copyWith(
+        breakupInitiative: value,
+        clearBreakupInitiative: value == null,
+      ),
+    );
+  }
+
+  void updateBreakupContact(BreakupContact? value) {
+    _updateInput(
+      state.input.copyWith(
+        breakupContact: value,
+        clearBreakupContact: value == null,
+      ),
+    );
+  }
+
+  void updateBreakupUnresolved(BreakupUnresolved? value) {
+    _updateInput(
+      state.input.copyWith(
+        breakupUnresolved: value,
+        clearBreakupUnresolved: value == null,
+      ),
+    );
+  }
+
+  void updateBreakupEmotionalStand(BreakupEmotionalStand? value) {
+    _updateInput(
+      state.input.copyWith(
+        breakupEmotionalStand: value,
+        clearBreakupEmotionalStand: value == null,
+      ),
+    );
+  }
+
+  void updateBreakupDirection(BreakupDirection? value) {
+    _updateInput(
+      state.input.copyWith(
+        breakupDirection: value,
+        clearBreakupDirection: value == null,
+      ),
+    );
+  }
+
+  void updateRelationshipChange(RelationshipChange? value) {
+    _updateInput(
+      state.input.copyWith(
+        relationshipChange: value,
+        clearRelationshipChange: value == null,
+      ),
+    );
+  }
+
+  void updateConflictStyle(ConflictStyle? value) {
+    _updateInput(
+      state.input.copyWith(
+        conflictStyle: value,
+        clearConflictStyle: value == null,
+      ),
+    );
+  }
+
+  void updateEmotionalCloseness(EmotionalCloseness? value) {
+    _updateInput(
+      state.input.copyWith(
+        emotionalCloseness: value,
+        clearEmotionalCloseness: value == null,
+      ),
+    );
+  }
+
+  void updateRelationshipDoubt(RelationshipDoubt? value) {
+    _updateInput(
+      state.input.copyWith(
+        relationshipDoubt: value,
+        clearRelationshipDoubt: value == null,
+      ),
+    );
+  }
+
+  void updateRelationshipDirection(RelationshipDirection? value) {
+    _updateInput(
+      state.input.copyWith(
+        relationshipDirection: value,
+        clearRelationshipDirection: value == null,
       ),
     );
   }

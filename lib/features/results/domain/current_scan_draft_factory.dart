@@ -1,14 +1,18 @@
 import 'dart:ui';
 
+import '../../scanner/domain/breakup_enums.dart';
 import '../../scanner/domain/crush_signal_enums.dart';
+import '../../scanner/domain/relationship_enums.dart';
 import '../../scanner/domain/relationship_type.dart';
 import '../../scanner/domain/scan_input.dart';
 import '../../scanner/domain/situationship_enums.dart';
 import '../../scanner/domain/talking_stage_enums.dart';
+import 'breakup_profile_bands.dart';
 import 'crush_profile_bands.dart';
 import 'current_scan_draft.dart';
 import 'generator_version.dart';
 import 'insight_teaser_assembler.dart';
+import 'relationship_profile_bands.dart';
 import 'signal_profile.dart';
 import 'signal_profile_generator.dart';
 import 'situationship_profile_bands.dart';
@@ -25,9 +29,15 @@ class CurrentScanDraftFactory {
   final InsightTeaserAssembler _insightTeaserAssembler;
 
   CurrentScanDraft create({required ScanInput input, required Locale locale}) {
-    final signalProfile = _applySituationshipSignals(
-      _applyTalkingStageSignals(
-        _applyCrushSignals(_signalProfileGenerator.generate(input), input),
+    final signalProfile = _applyRelationshipSignals(
+      _applyBreakupSignals(
+        _applySituationshipSignals(
+          _applyTalkingStageSignals(
+            _applyCrushSignals(_signalProfileGenerator.generate(input), input),
+            input,
+          ),
+          input,
+        ),
         input,
       ),
       input,
@@ -247,6 +257,127 @@ class CurrentScanDraftFactory {
       clearBalanceBand: balanceBand == null,
       clearStayBand: stayBand == null,
       clearSituationshipDirectionBand: directionBand == null,
+    );
+  }
+
+  SignalProfile _applyBreakupSignals(SignalProfile base, ScanInput input) {
+    if (input.relationshipType != RelationshipType.breakupEx) {
+      return base.copyWith(
+        clearBreakupInitiativeBand: true,
+        clearBreakupContactBand: true,
+        clearBreakupUnresolvedBand: true,
+        clearBreakupEmotionalBand: true,
+        clearBreakupDirectionBand: true,
+      );
+    }
+
+    final initiativeBand = switch (input.breakupInitiative) {
+      BreakupInitiative.iEndedIt => BreakupInitiativeBand.me,
+      BreakupInitiative.mutual => BreakupInitiativeBand.mutual,
+      BreakupInitiative.theyEndedIt => BreakupInitiativeBand.them,
+      null => null,
+    };
+
+    final contactBand = switch (input.breakupContact) {
+      BreakupContact.none => BreakupContactBand.none,
+      BreakupContact.sporadic => BreakupContactBand.sporadic,
+      BreakupContact.regular => BreakupContactBand.regular,
+      null => null,
+    };
+
+    final unresolvedBand = switch (input.breakupUnresolved) {
+      BreakupUnresolved.nothingReally => BreakupUnresolvedBand.closed,
+      BreakupUnresolved.feelingsStillThere => BreakupUnresolvedBand.feelings,
+      BreakupUnresolved.concreteConflict => BreakupUnresolvedBand.conflict,
+      null => null,
+    };
+
+    final emotionalBand = switch (input.breakupEmotionalStand) {
+      BreakupEmotionalStand.movingOn => BreakupEmotionalBand.moving,
+      BreakupEmotionalStand.backAndForth => BreakupEmotionalBand.torn,
+      BreakupEmotionalStand.wantItBack => BreakupEmotionalBand.wantBack,
+      null => null,
+    };
+
+    final directionBand = switch (input.breakupDirection) {
+      BreakupDirection.becomingClearer => BreakupDirectionBand.clearing,
+      BreakupDirection.staysUnclear => BreakupDirectionBand.unclear,
+      BreakupDirection.pullingMeBack => BreakupDirectionBand.pulling,
+      null => null,
+    };
+
+    return base.copyWith(
+      breakupInitiativeBand: initiativeBand,
+      breakupContactBand: contactBand,
+      breakupUnresolvedBand: unresolvedBand,
+      breakupEmotionalBand: emotionalBand,
+      breakupDirectionBand: directionBand,
+      clearBreakupInitiativeBand: initiativeBand == null,
+      clearBreakupContactBand: contactBand == null,
+      clearBreakupUnresolvedBand: unresolvedBand == null,
+      clearBreakupEmotionalBand: emotionalBand == null,
+      clearBreakupDirectionBand: directionBand == null,
+    );
+  }
+
+  SignalProfile _applyRelationshipSignals(SignalProfile base, ScanInput input) {
+    if (input.relationshipType != RelationshipType.relationship) {
+      return base.copyWith(
+        clearStabilityBand: true,
+        clearConflictBand: true,
+        clearClosenessBand: true,
+        clearDoubtBand: true,
+        clearRelationshipDirectionBand: true,
+      );
+    }
+
+    final stabilityBand = switch (input.relationshipChange) {
+      RelationshipChange.stable => StabilityBand.stable,
+      RelationshipChange.driftedApart => StabilityBand.drifted,
+      RelationshipChange.concreteTensions => StabilityBand.tensions,
+      null => null,
+    };
+
+    final conflictBand = switch (input.conflictStyle) {
+      ConflictStyle.weAddressIt => ConflictBand.addressed,
+      ConflictStyle.weAvoidIt => ConflictBand.avoided,
+      ConflictStyle.escalatesOrLingers => ConflictBand.escalating,
+      null => null,
+    };
+
+    final closenessBand = switch (input.emotionalCloseness) {
+      EmotionalCloseness.closeAndConnected => ClosenessBand.close,
+      EmotionalCloseness.fluctuating => ClosenessBand.fluctuating,
+      EmotionalCloseness.clearlyDistant => ClosenessBand.distant,
+      null => null,
+    };
+
+    final doubtBand = switch (input.relationshipDoubt) {
+      RelationshipDoubt.sameDirection => DoubtBand.aligned,
+      RelationshipDoubt.oneHasChanged => DoubtBand.changed,
+      RelationshipDoubt.foundationHolding => DoubtBand.foundation,
+      null => null,
+    };
+
+    final directionBand = switch (input.relationshipDirection) {
+      RelationshipDirection.workingOnIt => RelationshipDirectionBand.working,
+      RelationshipDirection.hardToRead => RelationshipDirectionBand.unclear,
+      RelationshipDirection.slowlyDrifting =>
+        RelationshipDirectionBand.drifting,
+      null => null,
+    };
+
+    return base.copyWith(
+      stabilityBand: stabilityBand,
+      conflictBand: conflictBand,
+      closenessBand: closenessBand,
+      doubtBand: doubtBand,
+      relationshipDirectionBand: directionBand,
+      clearStabilityBand: stabilityBand == null,
+      clearConflictBand: conflictBand == null,
+      clearClosenessBand: closenessBand == null,
+      clearDoubtBand: doubtBand == null,
+      clearRelationshipDirectionBand: directionBand == null,
     );
   }
 }

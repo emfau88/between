@@ -10,8 +10,10 @@ import '../domain/relationship_type.dart';
 import '../domain/scan_input_validator.dart';
 import 'scanner_form_provider.dart';
 import 'scanner_form_state.dart';
+import 'widgets/breakup_questions_section.dart';
 import 'widgets/crush_questions_section.dart';
 import 'widgets/current_concern_selector.dart';
+import 'widgets/relationship_questions_section.dart';
 import 'widgets/relationship_type_selector.dart';
 import 'widgets/scanner_date_field.dart';
 import 'widgets/scanner_name_fields_section.dart';
@@ -165,6 +167,40 @@ class _ScanInputScreenState extends ConsumerState<ScanInputScreen> {
                 onStayReasonChanged: controller.updateStayReason,
                 onSituationshipDirectionChanged:
                     controller.updateSituationshipDirection,
+              ),
+            ],
+            if (input.relationshipType == RelationshipType.breakupEx) ...[
+              const SizedBox(height: 16),
+              BreakupQuestionsSection(
+                breakupInitiative: input.breakupInitiative,
+                breakupContact: input.breakupContact,
+                breakupUnresolved: input.breakupUnresolved,
+                breakupEmotionalStand: input.breakupEmotionalStand,
+                breakupDirection: input.breakupDirection,
+                onBreakupInitiativeChanged: controller.updateBreakupInitiative,
+                onBreakupContactChanged: controller.updateBreakupContact,
+                onBreakupUnresolvedChanged: controller.updateBreakupUnresolved,
+                onBreakupEmotionalStandChanged:
+                    controller.updateBreakupEmotionalStand,
+                onBreakupDirectionChanged: controller.updateBreakupDirection,
+              ),
+            ],
+            if (input.relationshipType == RelationshipType.relationship) ...[
+              const SizedBox(height: 16),
+              RelationshipQuestionsSection(
+                relationshipChange: input.relationshipChange,
+                conflictStyle: input.conflictStyle,
+                emotionalCloseness: input.emotionalCloseness,
+                relationshipDoubt: input.relationshipDoubt,
+                relationshipDirection: input.relationshipDirection,
+                onRelationshipChangeChanged:
+                    controller.updateRelationshipChange,
+                onConflictStyleChanged: controller.updateConflictStyle,
+                onEmotionalClosenessChanged:
+                    controller.updateEmotionalCloseness,
+                onRelationshipDoubtChanged: controller.updateRelationshipDoubt,
+                onRelationshipDirectionChanged:
+                    controller.updateRelationshipDirection,
               ),
             ],
             const SizedBox(height: 24),

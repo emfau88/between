@@ -1,5 +1,7 @@
+import 'breakup_enums.dart';
 import 'crush_signal_enums.dart';
 import 'current_concern.dart';
+import 'relationship_enums.dart';
 import 'relationship_type.dart';
 import 'situationship_enums.dart';
 import 'talking_stage_enums.dart';
@@ -27,6 +29,16 @@ class ScanInput {
     this.emotionalBalance,
     this.stayReason,
     this.situationshipDirection,
+    this.breakupInitiative,
+    this.breakupContact,
+    this.breakupUnresolved,
+    this.breakupEmotionalStand,
+    this.breakupDirection,
+    this.relationshipChange,
+    this.conflictStyle,
+    this.emotionalCloseness,
+    this.relationshipDoubt,
+    this.relationshipDirection,
   });
 
   factory ScanInput.fromJson(Map<String, dynamic> json) {
@@ -80,6 +92,34 @@ class ScanInput {
       situationshipDirection: _situationshipDirectionFromName(
         json['situationshipDirection'] as String?,
       ),
+      breakupInitiative: _breakupInitiativeFromName(
+        json['breakupInitiative'] as String?,
+      ),
+      breakupContact: _breakupContactFromName(
+        json['breakupContact'] as String?,
+      ),
+      breakupUnresolved: _breakupUnresolvedFromName(
+        json['breakupUnresolved'] as String?,
+      ),
+      breakupEmotionalStand: _breakupEmotionalStandFromName(
+        json['breakupEmotionalStand'] as String?,
+      ),
+      breakupDirection: _breakupDirectionFromName(
+        json['breakupDirection'] as String?,
+      ),
+      relationshipChange: _relationshipChangeFromName(
+        json['relationshipChange'] as String?,
+      ),
+      conflictStyle: _conflictStyleFromName(json['conflictStyle'] as String?),
+      emotionalCloseness: _emotionalClosenessFromName(
+        json['emotionalCloseness'] as String?,
+      ),
+      relationshipDoubt: _relationshipDoubtFromName(
+        json['relationshipDoubt'] as String?,
+      ),
+      relationshipDirection: _relationshipDirectionFromName(
+        json['relationshipDirection'] as String?,
+      ),
     );
   }
 
@@ -104,6 +144,16 @@ class ScanInput {
   final EmotionalBalance? emotionalBalance;
   final StayReason? stayReason;
   final SituationshipDirection? situationshipDirection;
+  final BreakupInitiative? breakupInitiative;
+  final BreakupContact? breakupContact;
+  final BreakupUnresolved? breakupUnresolved;
+  final BreakupEmotionalStand? breakupEmotionalStand;
+  final BreakupDirection? breakupDirection;
+  final RelationshipChange? relationshipChange;
+  final ConflictStyle? conflictStyle;
+  final EmotionalCloseness? emotionalCloseness;
+  final RelationshipDoubt? relationshipDoubt;
+  final RelationshipDirection? relationshipDirection;
 
   ScanInput copyWith({
     String? personAName,
@@ -146,6 +196,26 @@ class ScanInput {
     bool clearStayReason = false,
     SituationshipDirection? situationshipDirection,
     bool clearSituationshipDirection = false,
+    BreakupInitiative? breakupInitiative,
+    bool clearBreakupInitiative = false,
+    BreakupContact? breakupContact,
+    bool clearBreakupContact = false,
+    BreakupUnresolved? breakupUnresolved,
+    bool clearBreakupUnresolved = false,
+    BreakupEmotionalStand? breakupEmotionalStand,
+    bool clearBreakupEmotionalStand = false,
+    BreakupDirection? breakupDirection,
+    bool clearBreakupDirection = false,
+    RelationshipChange? relationshipChange,
+    bool clearRelationshipChange = false,
+    ConflictStyle? conflictStyle,
+    bool clearConflictStyle = false,
+    EmotionalCloseness? emotionalCloseness,
+    bool clearEmotionalCloseness = false,
+    RelationshipDoubt? relationshipDoubt,
+    bool clearRelationshipDoubt = false,
+    RelationshipDirection? relationshipDirection,
+    bool clearRelationshipDirection = false,
   }) {
     return ScanInput(
       personAName: personAName ?? this.personAName,
@@ -205,6 +275,36 @@ class ScanInput {
       situationshipDirection: clearSituationshipDirection
           ? null
           : situationshipDirection ?? this.situationshipDirection,
+      breakupInitiative: clearBreakupInitiative
+          ? null
+          : breakupInitiative ?? this.breakupInitiative,
+      breakupContact: clearBreakupContact
+          ? null
+          : breakupContact ?? this.breakupContact,
+      breakupUnresolved: clearBreakupUnresolved
+          ? null
+          : breakupUnresolved ?? this.breakupUnresolved,
+      breakupEmotionalStand: clearBreakupEmotionalStand
+          ? null
+          : breakupEmotionalStand ?? this.breakupEmotionalStand,
+      breakupDirection: clearBreakupDirection
+          ? null
+          : breakupDirection ?? this.breakupDirection,
+      relationshipChange: clearRelationshipChange
+          ? null
+          : relationshipChange ?? this.relationshipChange,
+      conflictStyle: clearConflictStyle
+          ? null
+          : conflictStyle ?? this.conflictStyle,
+      emotionalCloseness: clearEmotionalCloseness
+          ? null
+          : emotionalCloseness ?? this.emotionalCloseness,
+      relationshipDoubt: clearRelationshipDoubt
+          ? null
+          : relationshipDoubt ?? this.relationshipDoubt,
+      relationshipDirection: clearRelationshipDirection
+          ? null
+          : relationshipDirection ?? this.relationshipDirection,
     );
   }
 
@@ -231,6 +331,16 @@ class ScanInput {
       'emotionalBalance': emotionalBalance?.name,
       'stayReason': stayReason?.name,
       'situationshipDirection': situationshipDirection?.name,
+      'breakupInitiative': breakupInitiative?.name,
+      'breakupContact': breakupContact?.name,
+      'breakupUnresolved': breakupUnresolved?.name,
+      'breakupEmotionalStand': breakupEmotionalStand?.name,
+      'breakupDirection': breakupDirection?.name,
+      'relationshipChange': relationshipChange?.name,
+      'conflictStyle': conflictStyle?.name,
+      'emotionalCloseness': emotionalCloseness?.name,
+      'relationshipDoubt': relationshipDoubt?.name,
+      'relationshipDirection': relationshipDirection?.name,
     };
   }
 
@@ -474,6 +584,146 @@ class ScanInput {
     }
 
     for (final item in SituationshipDirection.values) {
+      if (item.name == value) {
+        return item;
+      }
+    }
+
+    return null;
+  }
+
+  static BreakupInitiative? _breakupInitiativeFromName(String? value) {
+    if (value == null || value.isEmpty) {
+      return null;
+    }
+
+    for (final item in BreakupInitiative.values) {
+      if (item.name == value) {
+        return item;
+      }
+    }
+
+    return null;
+  }
+
+  static BreakupContact? _breakupContactFromName(String? value) {
+    if (value == null || value.isEmpty) {
+      return null;
+    }
+
+    for (final item in BreakupContact.values) {
+      if (item.name == value) {
+        return item;
+      }
+    }
+
+    return null;
+  }
+
+  static BreakupUnresolved? _breakupUnresolvedFromName(String? value) {
+    if (value == null || value.isEmpty) {
+      return null;
+    }
+
+    for (final item in BreakupUnresolved.values) {
+      if (item.name == value) {
+        return item;
+      }
+    }
+
+    return null;
+  }
+
+  static BreakupEmotionalStand? _breakupEmotionalStandFromName(String? value) {
+    if (value == null || value.isEmpty) {
+      return null;
+    }
+
+    for (final item in BreakupEmotionalStand.values) {
+      if (item.name == value) {
+        return item;
+      }
+    }
+
+    return null;
+  }
+
+  static BreakupDirection? _breakupDirectionFromName(String? value) {
+    if (value == null || value.isEmpty) {
+      return null;
+    }
+
+    for (final item in BreakupDirection.values) {
+      if (item.name == value) {
+        return item;
+      }
+    }
+
+    return null;
+  }
+
+  static RelationshipChange? _relationshipChangeFromName(String? value) {
+    if (value == null || value.isEmpty) {
+      return null;
+    }
+
+    for (final item in RelationshipChange.values) {
+      if (item.name == value) {
+        return item;
+      }
+    }
+
+    return null;
+  }
+
+  static ConflictStyle? _conflictStyleFromName(String? value) {
+    if (value == null || value.isEmpty) {
+      return null;
+    }
+
+    for (final item in ConflictStyle.values) {
+      if (item.name == value) {
+        return item;
+      }
+    }
+
+    return null;
+  }
+
+  static EmotionalCloseness? _emotionalClosenessFromName(String? value) {
+    if (value == null || value.isEmpty) {
+      return null;
+    }
+
+    for (final item in EmotionalCloseness.values) {
+      if (item.name == value) {
+        return item;
+      }
+    }
+
+    return null;
+  }
+
+  static RelationshipDoubt? _relationshipDoubtFromName(String? value) {
+    if (value == null || value.isEmpty) {
+      return null;
+    }
+
+    for (final item in RelationshipDoubt.values) {
+      if (item.name == value) {
+        return item;
+      }
+    }
+
+    return null;
+  }
+
+  static RelationshipDirection? _relationshipDirectionFromName(String? value) {
+    if (value == null || value.isEmpty) {
+      return null;
+    }
+
+    for (final item in RelationshipDirection.values) {
       if (item.name == value) {
         return item;
       }

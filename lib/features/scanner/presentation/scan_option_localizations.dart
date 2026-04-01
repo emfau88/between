@@ -1,6 +1,8 @@
 import '../../../app/l10n/app_localizations.dart';
+import '../domain/breakup_enums.dart';
 import '../domain/crush_signal_enums.dart';
 import '../domain/current_concern.dart';
+import '../domain/relationship_enums.dart';
 import '../domain/relationship_type.dart';
 import '../domain/situationship_enums.dart';
 import '../domain/talking_stage_enums.dart';
@@ -217,6 +219,136 @@ extension SituationshipDirectionLocalization on SituationshipDirection {
         return l10n.situationshipDirectionHardToGrasp;
       case SituationshipDirection.slowlyMoving:
         return l10n.situationshipDirectionSlowlyMoving;
+    }
+  }
+}
+
+extension BreakupInitiativeLocalization on BreakupInitiative {
+  String localizedLabel(AppLocalizations l10n) {
+    switch (this) {
+      case BreakupInitiative.iEndedIt:
+        return l10n.breakupInitiativeIEndedIt;
+      case BreakupInitiative.mutual:
+        return l10n.breakupInitiativeMutual;
+      case BreakupInitiative.theyEndedIt:
+        return l10n.breakupInitiativeTheyEndedIt;
+    }
+  }
+}
+
+extension BreakupContactLocalization on BreakupContact {
+  String localizedLabel(AppLocalizations l10n) {
+    switch (this) {
+      case BreakupContact.none:
+        return l10n.breakupContactNone;
+      case BreakupContact.sporadic:
+        return l10n.breakupContactSporadic;
+      case BreakupContact.regular:
+        return l10n.breakupContactRegular;
+    }
+  }
+}
+
+extension BreakupUnresolvedLocalization on BreakupUnresolved {
+  String localizedLabel(AppLocalizations l10n) {
+    switch (this) {
+      case BreakupUnresolved.nothingReally:
+        return l10n.breakupUnresolvedNothingReally;
+      case BreakupUnresolved.feelingsStillThere:
+        return l10n.breakupUnresolvedFeelingsStillThere;
+      case BreakupUnresolved.concreteConflict:
+        return l10n.breakupUnresolvedConcreteConflict;
+    }
+  }
+}
+
+extension BreakupEmotionalStandLocalization on BreakupEmotionalStand {
+  String localizedLabel(AppLocalizations l10n) {
+    switch (this) {
+      case BreakupEmotionalStand.movingOn:
+        return l10n.breakupEmotionalStandMovingOn;
+      case BreakupEmotionalStand.backAndForth:
+        return l10n.breakupEmotionalStandBackAndForth;
+      case BreakupEmotionalStand.wantItBack:
+        return l10n.breakupEmotionalStandWantItBack;
+    }
+  }
+}
+
+extension BreakupDirectionLocalization on BreakupDirection {
+  String localizedLabel(AppLocalizations l10n) {
+    switch (this) {
+      case BreakupDirection.becomingClearer:
+        return l10n.breakupDirectionBecomingClearer;
+      case BreakupDirection.staysUnclear:
+        return l10n.breakupDirectionStaysUnclear;
+      case BreakupDirection.pullingMeBack:
+        return l10n.breakupDirectionPullingMeBack;
+    }
+  }
+}
+
+extension RelationshipChangeLocalization on RelationshipChange {
+  String localizedLabel(AppLocalizations l10n) {
+    switch (this) {
+      case RelationshipChange.stable:
+        return l10n.relationshipChangeStable;
+      case RelationshipChange.driftedApart:
+        return l10n.relationshipChangeDriftedApart;
+      case RelationshipChange.concreteTensions:
+        return l10n.relationshipChangeConcreteTensions;
+    }
+  }
+}
+
+extension ConflictStyleLocalization on ConflictStyle {
+  String localizedLabel(AppLocalizations l10n) {
+    switch (this) {
+      case ConflictStyle.weAddressIt:
+        return l10n.relationshipConflictStyleWeAddressIt;
+      case ConflictStyle.weAvoidIt:
+        return l10n.relationshipConflictStyleWeAvoidIt;
+      case ConflictStyle.escalatesOrLingers:
+        return l10n.relationshipConflictStyleEscalatesOrLingers;
+    }
+  }
+}
+
+extension EmotionalClosenessLocalization on EmotionalCloseness {
+  String localizedLabel(AppLocalizations l10n) {
+    switch (this) {
+      case EmotionalCloseness.closeAndConnected:
+        return l10n.relationshipEmotionalClosenessCloseAndConnected;
+      case EmotionalCloseness.fluctuating:
+        return l10n.relationshipEmotionalClosenessFluctuating;
+      case EmotionalCloseness.clearlyDistant:
+        return l10n.relationshipEmotionalClosenessClearlyDistant;
+    }
+  }
+}
+
+extension RelationshipDoubtLocalization on RelationshipDoubt {
+  String localizedLabel(AppLocalizations l10n) {
+    switch (this) {
+      case RelationshipDoubt.sameDirection:
+        return l10n.relationshipDoubtSameDirection;
+      case RelationshipDoubt.oneHasChanged:
+        return l10n.relationshipDoubtOneHasChanged;
+      case RelationshipDoubt.foundationHolding:
+        return l10n.relationshipDoubtFoundationHolding;
+    }
+  }
+}
+
+extension RelationshipDirectionLocalization on RelationshipDirection {
+  String localizedLabel(AppLocalizations l10n) {
+    switch (this) {
+      case RelationshipDirection.workingOnIt:
+        return l10n.relationshipDirectionWorkingOnIt;
+      case RelationshipDirection.hardToRead:
+        return l10n.relationshipDirectionHardToRead;
+      case RelationshipDirection.slowlyDrifting:
+        return l10n.relationshipDirectionSlowlyDrifting;
     }
   }
 }
