@@ -138,6 +138,7 @@ class _LockedPreviewCardState extends State<_LockedPreviewCard>
   late final AnimationController _pulseController;
   late final Animation<double> _pulseScale;
   bool _pressed = false;
+  var _pulseCycles = 0;
 
   @override
   void initState() {
@@ -145,7 +146,18 @@ class _LockedPreviewCardState extends State<_LockedPreviewCard>
     _pulseController = AnimationController(
       vsync: this,
       duration: const Duration(milliseconds: 1500),
-    )..repeat(reverse: true);
+    );
+    _pulseController.addStatusListener((status) {
+      if (status == AnimationStatus.completed) {
+        _pulseController.reverse();
+      } else if (status == AnimationStatus.dismissed) {
+        _pulseCycles += 1;
+        if (_pulseCycles < 3) {
+          _pulseController.forward();
+        }
+      }
+    });
+    _pulseController.forward();
     _pulseScale = Tween<double>(
       begin: 1,
       end: 1.08,
@@ -168,7 +180,9 @@ class _LockedPreviewCardState extends State<_LockedPreviewCard>
     final isGerman = Localizations.localeOf(context).languageCode == 'de';
     final previewHint = _previewHint(widget.item.title);
 
-    return AnimatedScale(
+    return SizedBox(
+      height: 112,
+      child: AnimatedScale(
         scale: _pressed ? 0.95 : 1,
         duration: const Duration(milliseconds: 110),
         curve: Curves.easeOut,
@@ -182,9 +196,7 @@ class _LockedPreviewCardState extends State<_LockedPreviewCard>
             onTapDown: (_) => setState(() => _pressed = true),
             onTapCancel: () => setState(() => _pressed = false),
             onTapUp: (_) => setState(() => _pressed = false),
-            child: ConstrainedBox(
-              constraints: const BoxConstraints(minHeight: 104),
-              child: ClipRRect(
+            child: ClipRRect(
                 borderRadius: BorderRadius.circular(14),
                 child: Container(
                   padding: const EdgeInsets.all(1),
@@ -297,10 +309,10 @@ class _LockedPreviewCardState extends State<_LockedPreviewCard>
                     ],
                   ),
                 ),
-              ),
             ),
           ),
         ),
-      );
+      ),
+    );
   }
 }
