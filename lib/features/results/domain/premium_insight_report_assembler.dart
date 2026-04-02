@@ -44,26 +44,32 @@ class PremiumInsightReportAssembler {
         languageCode: languageCode,
       ),
       attractionGlue: _attractionGlueGenerator.generate(
+        input: input,
         profile: profile,
         languageCode: languageCode,
       ),
       friction: _frictionGenerator.generate(
+        input: input,
         profile: profile,
         languageCode: languageCode,
       ),
       hiddenImbalance: _hiddenImbalanceGenerator.generate(
+        input: input,
         profile: profile,
         languageCode: languageCode,
       ),
       timingOutlook: _timingOutlookGenerator.generate(
+        input: input,
         profile: profile,
         languageCode: languageCode,
       ),
       guidance: _guidanceSummaryGenerator.generateGuidance(
+        input: input,
         profile: profile,
         languageCode: languageCode,
       ),
       redGreenSummary: _guidanceSummaryGenerator.generateRedGreenSummary(
+        input: input,
         profile: profile,
         languageCode: languageCode,
       ),
