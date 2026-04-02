@@ -399,7 +399,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get resultsTensionCardTitle => 'Hier wird es schwierig';
 
   @override
-  String get resultsPotentialCardTitle => 'Was euch noch zueinander zieht';
+  String get resultsPotentialCardTitle => 'Was hier noch zieht';
 
   @override
   String get resultsLockedPreviewTitle => 'Was du noch nicht siehst';
@@ -430,7 +430,7 @@ class AppLocalizationsDe extends AppLocalizations {
       'Schliesse zuerst den Unlock-Flow ab, damit der Premium-Report Inhalte anzeigen kann.';
 
   @override
-  String get paywallTitle => 'Auswertung freischalten';
+  String get paywallTitle => 'Sieh was wirklich passiert';
 
   @override
   String get paywallHeadline => 'Du spuerst, dass da mehr ist.';
@@ -449,13 +449,13 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get paywallSingleUnlockSubtitle =>
-      'Passt, wenn du gerade nur diese eine Verbindung vertiefen willst.';
+      'Fuer diese eine Verbindung — jetzt sofort.';
 
   @override
   String get paywallSingleUnlockLabel => 'Alles sehen';
 
   @override
-  String get paywallSubscriptionTitle => 'Unbegrenzte Auswertungen';
+  String get paywallSubscriptionTitle => 'Unbegrenzte Klarheit';
 
   @override
   String get paywallSubscriptionSubtitle =>

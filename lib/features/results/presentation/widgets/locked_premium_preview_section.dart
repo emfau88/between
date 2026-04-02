@@ -25,6 +25,8 @@ class LockedPremiumPreviewSection extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final isGerman = Localizations.localeOf(context).languageCode == 'de';
+
     return Card(
       color: Colors.transparent,
       shadowColor: Colors.transparent,
@@ -53,6 +55,17 @@ class LockedPremiumPreviewSection extends StatelessWidget {
             ),
             if (previewItems.isNotEmpty) ...[
               const SizedBox(height: 16),
+              Text(
+                isGerman
+                    ? 'Tippe auf eine Kachel fuer eine Vorschau'
+                    : 'Tap a card to preview',
+                style: Theme.of(context).textTheme.labelSmall?.copyWith(
+                  fontSize: 11,
+                  color: AppColors.textSecondary,
+                  height: 1.25,
+                ),
+              ),
+              const SizedBox(height: 12),
               LayoutBuilder(
                 builder: (context, constraints) {
                   final useTwoColumns = constraints.maxWidth >= 520;
@@ -110,70 +123,184 @@ class LockedPremiumPreviewSection extends StatelessWidget {
   }
 }
 
-class _LockedPreviewCard extends StatelessWidget {
+class _LockedPreviewCard extends StatefulWidget {
   const _LockedPreviewCard({required this.item, required this.onTap});
 
   final LockedTeaserItem item;
   final VoidCallback onTap;
 
   @override
+  State<_LockedPreviewCard> createState() => _LockedPreviewCardState();
+}
+
+class _LockedPreviewCardState extends State<_LockedPreviewCard>
+    with SingleTickerProviderStateMixin {
+  late final AnimationController _pulseController;
+  late final Animation<double> _pulseScale;
+  bool _pressed = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _pulseController = AnimationController(
+      vsync: this,
+      duration: const Duration(milliseconds: 1500),
+    )..repeat(reverse: true);
+    _pulseScale = Tween<double>(
+      begin: 1,
+      end: 1.08,
+    ).animate(CurvedAnimation(parent: _pulseController, curve: Curves.easeInOut));
+  }
+
+  @override
+  void dispose() {
+    _pulseController.dispose();
+    super.dispose();
+  }
+
+  String _previewHint(String label) {
+    final parts = label.split(RegExp(r'\s+')).where((part) => part.isNotEmpty);
+    return parts.take(3).join(' ');
+  }
+
+  @override
   Widget build(BuildContext context) {
-    return SizedBox(
-      height: 86,
-      child: Material(
-        color: Colors.transparent,
-        child: InkWell(
-          borderRadius: BorderRadius.circular(14),
-          onTap: onTap,
-          child: ClipRRect(
+    final isGerman = Localizations.localeOf(context).languageCode == 'de';
+    final previewHint = _previewHint(widget.item.title);
+
+    return AnimatedScale(
+        scale: _pressed ? 0.95 : 1,
+        duration: const Duration(milliseconds: 110),
+        curve: Curves.easeOut,
+        child: Material(
+          color: Colors.transparent,
+          child: InkWell(
             borderRadius: BorderRadius.circular(14),
-            child: Stack(
-              fit: StackFit.expand,
-              children: [
-                Container(
+            splashColor: const Color(0xFF9333EA).withValues(alpha: 0.2),
+            highlightColor: const Color(0xFF9333EA).withValues(alpha: 0.08),
+            onTap: widget.onTap,
+            onTapDown: (_) => setState(() => _pressed = true),
+            onTapCancel: () => setState(() => _pressed = false),
+            onTapUp: (_) => setState(() => _pressed = false),
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(minHeight: 104),
+              child: ClipRRect(
+                borderRadius: BorderRadius.circular(14),
+                child: Container(
+                  padding: const EdgeInsets.all(1),
                   decoration: BoxDecoration(
-                    color: AppColors.cardBackground,
-                    border: Border.all(color: AppColors.cardBorder, width: 0.5),
                     borderRadius: BorderRadius.circular(14),
+                    gradient: LinearGradient(
+                      colors: [
+                        const Color(0xFF9333EA).withValues(alpha: 0.6),
+                        const Color(0xFFF472B6).withValues(alpha: 0.3),
+                        const Color(0xFF9333EA).withValues(alpha: 0.6),
+                      ],
+                    ),
                   ),
-                ),
-                BackdropFilter(
-                  filter: ImageFilter.blur(sigmaX: 2, sigmaY: 2),
-                  child: Container(color: Colors.transparent),
-                ),
-                Padding(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 12,
-                    vertical: 12,
-                  ),
-                  child: Column(
-                    mainAxisAlignment: MainAxisAlignment.center,
+                  child: Stack(
+                    fit: StackFit.expand,
                     children: [
-                      const Icon(
-                        Icons.lock,
-                        size: 18,
-                        color: AppColors.textMuted,
+                      Container(
+                        decoration: BoxDecoration(
+                          color: AppColors.cardBackground,
+                          borderRadius: BorderRadius.circular(13),
+                        ),
                       ),
-                      const SizedBox(height: 8),
-                      Text(
-                        item.title,
-                        textAlign: TextAlign.center,
-                        maxLines: 2,
-                        overflow: TextOverflow.ellipsis,
-                        style: Theme.of(context).textTheme.labelSmall?.copyWith(
-                          fontSize: 11,
-                          color: AppColors.textMuted,
-                          height: 1.25,
+                      BackdropFilter(
+                        filter: ImageFilter.blur(sigmaX: 2, sigmaY: 2),
+                        child: Container(color: Colors.transparent),
+                      ),
+                      Positioned.fill(
+                        child: Center(
+                          child: ImageFiltered(
+                            imageFilter: ImageFilter.blur(sigmaX: 3, sigmaY: 3),
+                            child: Padding(
+                              padding: const EdgeInsets.symmetric(horizontal: 10),
+                              child: Text(
+                                previewHint,
+                                textAlign: TextAlign.center,
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                                style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                                  color: AppColors.textPrimary.withValues(alpha: 0.25),
+                                  fontWeight: FontWeight.w600,
+                                ),
+                              ),
+                            ),
+                          ),
+                        ),
+                      ),
+                      Padding(
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 12,
+                          vertical: 10,
+                        ),
+                        child: Column(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            AnimatedBuilder(
+                              animation: _pulseScale,
+                              builder: (context, child) {
+                                return Transform.scale(
+                                  scale: _pulseScale.value,
+                                  child: child,
+                                );
+                              },
+                              child: Container(
+                                padding: const EdgeInsets.all(8),
+                                decoration: BoxDecoration(
+                                  color: const Color(0xFF9333EA).withValues(alpha: 0.14),
+                                  shape: BoxShape.circle,
+                                  boxShadow: [
+                                    BoxShadow(
+                                      color: const Color(0xFF9333EA).withValues(alpha: 0.18),
+                                      blurRadius: 14,
+                                      spreadRadius: 1,
+                                    ),
+                                  ],
+                                ),
+                                child: const Icon(
+                                  Icons.lock,
+                                  size: 16,
+                                  color: AppColors.textPrimary,
+                                ),
+                              ),
+                            ),
+                            const SizedBox(height: 8),
+                            Text(
+                              widget.item.title,
+                              textAlign: TextAlign.center,
+                              maxLines: 2,
+                              overflow: TextOverflow.ellipsis,
+                              style: Theme.of(context).textTheme.labelSmall?.copyWith(
+                                fontSize: 11,
+                                color: AppColors.textPrimary.withValues(alpha: 0.92),
+                                height: 1.25,
+                              ),
+                            ),
+                            const SizedBox(height: 5),
+                            Text(
+                              isGerman ? 'Tippen zum Ansehen' : 'Tap to preview',
+                              textAlign: TextAlign.center,
+                              style: Theme.of(context).textTheme.labelSmall?.copyWith(
+                                fontSize: 9,
+                                color: const Color(0xFF9333EA),
+                                fontWeight: FontWeight.w600,
+                                letterSpacing: 0.1,
+                              ),
+                            ),
+                          ],
                         ),
                       ),
                     ],
                   ),
                 ),
-              ],
+              ),
             ),
           ),
         ),
-      ),
-    );
+      );
   }
 }

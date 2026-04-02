@@ -785,7 +785,7 @@ abstract class AppLocalizations {
   /// No description provided for @resultsPotentialCardTitle.
   ///
   /// In en, this message translates to:
-  /// **'What still pulls you toward each other'**
+  /// **'What still pulls'**
   String get resultsPotentialCardTitle;
 
   /// No description provided for @resultsLockedPreviewTitle.
@@ -839,7 +839,7 @@ abstract class AppLocalizations {
   /// No description provided for @paywallTitle.
   ///
   /// In en, this message translates to:
-  /// **'Unlock reading'**
+  /// **'See what is really happening'**
   String get paywallTitle;
 
   /// No description provided for @paywallHeadline.
@@ -869,7 +869,7 @@ abstract class AppLocalizations {
   /// No description provided for @paywallSingleUnlockSubtitle.
   ///
   /// In en, this message translates to:
-  /// **'Best if you only want this one relationship read right now.'**
+  /// **'For this one connection — right now.'**
   String get paywallSingleUnlockSubtitle;
 
   /// No description provided for @paywallSingleUnlockLabel.
@@ -881,7 +881,7 @@ abstract class AppLocalizations {
   /// No description provided for @paywallSubscriptionTitle.
   ///
   /// In en, this message translates to:
-  /// **'Unlimited readings'**
+  /// **'Unlimited clarity'**
   String get paywallSubscriptionTitle;
 
   /// No description provided for @paywallSubscriptionSubtitle.
