@@ -24,7 +24,6 @@ final appRouterProvider = Provider<GoRouter>((ref) {
         AppRoute.startup.path,
         AppRoute.onboardingIntro.path,
         AppRoute.disclaimer.path,
-        AppRoute.language.path,
       };
 
       if (onboardingGateStep == OnboardingGateStep.consentRequired) {
@@ -37,23 +36,8 @@ final appRouterProvider = Provider<GoRouter>((ref) {
             location == AppRoute.results.path ||
             location == AppRoute.paywall.path ||
             location == AppRoute.premiumReport.path ||
-            location == AppRoute.settings.path ||
-            location == AppRoute.language.path) {
-          return AppRoute.onboardingIntro.path;
-        }
-      }
-
-      if (onboardingGateStep == OnboardingGateStep.languageRequired) {
-        if (location == AppRoute.startup.path ||
-            location == AppRoute.onboardingIntro.path ||
-            location == AppRoute.disclaimer.path ||
-            location == AppRoute.home.path ||
-            location == AppRoute.scan.path ||
-            location == AppRoute.results.path ||
-            location == AppRoute.paywall.path ||
-            location == AppRoute.premiumReport.path ||
             location == AppRoute.settings.path) {
-          return AppRoute.language.path;
+          return AppRoute.onboardingIntro.path;
         }
       }
 

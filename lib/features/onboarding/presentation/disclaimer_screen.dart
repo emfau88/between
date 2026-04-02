@@ -33,6 +33,9 @@ class DisclaimerScreen extends ConsumerWidget {
               side: const BorderSide(color: Color(0x1AFFFFFF), width: 0.5),
             ),
             child: CheckboxListTile(
+              activeColor: const Color(0xFF9333EA),
+              checkColor: Colors.white,
+              side: const BorderSide(color: Color(0xFFA78BCA), width: 1.5),
               value: flowState.hasAcceptedDisclaimerCheckbox,
               onChanged: (value) {
                 ref
@@ -47,17 +50,15 @@ class DisclaimerScreen extends ConsumerWidget {
           const SizedBox(height: 16),
           PrimaryButton(
             label: l10n.acceptDisclaimerLabel,
-            onPressed: flowState.canSubmitDisclaimer
-                ? () async {
-                    final success = await ref
-                        .read(onboardingFlowProvider.notifier)
-                        .submitDisclaimer();
+            onPressed: () async {
+              final success = await ref
+                  .read(onboardingFlowProvider.notifier)
+                  .submitDisclaimer();
 
-                    if (success && context.mounted) {
-                      context.goNamed(AppRoute.language.name);
-                    }
-                  }
-                : null,
+              if (success && context.mounted) {
+                context.goNamed(AppRoute.home.name);
+              }
+            },
           ),
           const SizedBox(height: 12),
           PrimaryButton(

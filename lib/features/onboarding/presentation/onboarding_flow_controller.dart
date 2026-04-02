@@ -29,9 +29,10 @@ class OnboardingFlowController
   }
 
   Future<bool> submitDisclaimer() async {
-    if (!state.hasAcceptedDisclaimerCheckbox) {
-      return false;
-    }
+    final languageCode =
+        WidgetsBinding.instance.platformDispatcher.locale.languageCode == 'de'
+        ? 'de'
+        : 'en';
 
     await ref
         .read(analyticsServiceProvider)
@@ -39,6 +40,16 @@ class OnboardingFlowController
     await ref
         .read(disclaimerAcceptanceProvider.notifier)
         .acceptCurrentDisclaimer();
+    await ref
+        .read(appLocaleProvider.notifier)
+        .setLocale(Locale(languageCode));
+    await ref
+        .read(analyticsServiceProvider)
+        .track(AnalyticsEvent.onboardingLanguageConfirmed);
+    await ref.read(onboardingCompletionProvider.notifier).markCompleted();
+    await ref
+        .read(analyticsServiceProvider)
+        .track(AnalyticsEvent.onboardingCompleted);
     return true;
   }
 

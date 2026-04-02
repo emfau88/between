@@ -2,7 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../features/settings/domain/settings_repository_provider.dart';
 
-enum OnboardingGateStep { consentRequired, languageRequired, complete }
+enum OnboardingGateStep { consentRequired, complete }
 
 final onboardingGateStepProvider = Provider<OnboardingGateStep>((ref) {
   final disclaimerAccepted = ref.watch(disclaimerAcceptanceProvider);
@@ -12,11 +12,9 @@ final onboardingGateStepProvider = Provider<OnboardingGateStep>((ref) {
     return OnboardingGateStep.consentRequired;
   }
 
-  if (!onboardingCompleted) {
-    return OnboardingGateStep.languageRequired;
-  }
-
-  return OnboardingGateStep.complete;
+  return onboardingCompleted
+      ? OnboardingGateStep.complete
+      : OnboardingGateStep.consentRequired;
 });
 
 final disclaimerAcceptanceProvider =

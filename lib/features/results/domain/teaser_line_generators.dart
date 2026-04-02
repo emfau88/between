@@ -221,25 +221,25 @@ class TeaserLineGenerators {
 
     if (languageCode == 'de') {
       if (trustHeavy) {
-        return 'Gesperrt ist vor allem der Teil, der zeigt, wo Vertrauen aufgebaut wird und wo Misstrauen weiterarbeitet.';
+        return 'Wo Vertrauen hier wirklich steht - und wo es bereits broeckelt.';
       }
 
       if (futureHeavy) {
-        return 'Gesperrt bleibt die tiefere Lesart, warum diese Verbindung emotional weiter nach vorne zieht als logisch erwartet.';
+        return 'Warum dich das emotional weiterzieht - obwohl es logisch laengst leichter sein sollte.';
       }
 
-      return 'Gesperrt bleibt die tiefere Dynamik, also der Teil, der erklaert, was euch bindet und was euch gleichzeitig bremst.';
+      return 'Was euch hier festhaelt - und was es gleichzeitig immer wieder ausbremst.';
     }
 
     if (trustHeavy) {
-      return 'The locked part is the deeper read on where trust can still build and where doubt keeps doing damage.';
+      return 'Where trust really stands here - and where it is already starting to crack.';
     }
 
     if (futureHeavy) {
-      return 'What stays locked is the deeper reason this connection keeps pulling forward more strongly than logic would suggest.';
+      return 'Why this keeps pulling you forward emotionally - even when it should be easier to step back.';
     }
 
-    return 'What stays locked is the deeper dynamic: the part that explains what keeps pulling you together and what keeps slowing this down.';
+    return 'What is keeping this alive - and what keeps slowing it down at the same time.';
   }
 
   String? _crushTensionLine({
@@ -325,8 +325,8 @@ class TeaserLineGenerators {
     if (combo == null) {
       if (relationshipType == RelationshipType.crush) {
         return languageCode == 'de'
-            ? 'Gesperrt bleibt die tiefere Lesart, ob zwischen euch nur Projektion wirkt oder schon echte Gegenseitigkeit entsteht.'
-            : 'What stays locked is the deeper read on whether what is between you is projection or already something mutual.';
+            ? 'Ob das, was du spuerst, auf Gegenseitigkeit trifft - oder nur in eine Richtung geht.'
+            : 'Whether what you feel is actually mutual - or only moving in one direction.';
       }
 
       return null;
@@ -335,21 +335,21 @@ class TeaserLineGenerators {
     if (languageCode == 'de') {
       switch (combo) {
         case _CrushCombo.a:
-          return 'Im gesperrten Teil liegt die genaue Lesart, wie aus kaum greifbarer Distanz ueberhaupt ein echter Einstieg werden koennte - ohne dich in Wunschdenken festzuhalten.';
+          return 'Wie aus dieser Distanz ueberhaupt etwas Echtes werden koennte - ohne dass du dich weiter in Wunschdenken verlierst.';
         case _CrushCombo.b:
-          return 'Im gesperrten Teil liegt die tiefere Lesart, welche Signale zwischen euch tragfaehig sind und an welchem Punkt du nicht weiter im Mehrdeutigen bleiben solltest.';
+          return 'Welche Signale hier wirklich tragen - und ab wann dich das Warten nur noch im Mehrdeutigen festhaelt.';
         case _CrushCombo.c:
-          return 'Im gesperrten Teil liegt die klare Frage, was zwischen euch schon offen genug ist - und warum genau dein eigenes Zoegern gerade mehr blockiert als die Situation selbst.';
+          return 'Was zwischen euch laengst offen genug waere - und warum gerade dein eigenes Zoegern mehr blockiert als die Situation selbst.';
       }
     }
 
     switch (combo) {
       case _CrushCombo.a:
-        return 'What stays locked is the precise read on how this can move from barely tangible distance into a real opening without trapping you in projection.';
+        return 'How this could move from distance into something real - without pulling you deeper into projection.';
       case _CrushCombo.b:
-        return 'What stays locked is the deeper read on which signals between you are solid and the point where staying in ambiguity stops helping you.';
+        return 'Which signals actually hold here - and when waiting stops helping you and starts keeping you stuck.';
       case _CrushCombo.c:
-        return 'What stays locked is the clear read on what is already open between you and why your own hesitation is blocking more than the situation itself.';
+        return 'What is already open between you - and why your hesitation is blocking more than the situation itself.';
     }
   }
 
@@ -531,8 +531,8 @@ class TeaserLineGenerators {
     if (combo == null) {
       if (relationshipType == RelationshipType.talkingStage) {
         return languageCode == 'de'
-            ? 'Gesperrt bleibt die Lesart, ob das Interesse auf beiden Seiten traegt - oder nur auf einer.'
-            : 'What stays locked is the read on whether the interest holds on both sides - or only one.';
+            ? 'Was du gerade nicht siehst:\nDas hier entscheidet, ob das wirklich traegt - oder auseinanderlaeuft.'
+            : 'What you’re not seeing yet:\nThis is what decides if this actually holds — or falls apart.';
       }
 
       return null;
@@ -541,21 +541,21 @@ class TeaserLineGenerators {
     if (languageCode == 'de') {
       switch (combo) {
         case _TalkingStageCombo.a:
-          return 'Gesperrt bleibt die genaue Lesart, ob das Interesse real ist - oder ob du gerade vor allem in eine Hoffnung investierst.';
+          return 'Ob das Interesse wirklich traegt - oder ob du gerade vor allem in eine Hoffnung investierst.';
         case _TalkingStageCombo.b:
-          return 'Gesperrt bleibt die tiefere Lesart, welche Signale zwischen euch tragfaehig sind - und ab wann Abwarten aufhoert zu helfen.';
+          return 'Welche Signale hier wirklich tragen - und ab wann dich weiteres Warten nur noch festhaelt.';
         case _TalkingStageCombo.c:
-          return 'Gesperrt bleibt die klare Frage, was dich genau bremst - und ob das an ihr liegt oder an dir.';
+          return 'Was dich hier wirklich bremst - und ob es eher an der anderen Person liegt oder an dir.';
       }
     }
 
     switch (combo) {
       case _TalkingStageCombo.a:
-        return 'What stays locked is the precise read on whether the interest is real - or whether you are mostly investing in a hope.';
+        return 'Whether the interest is actually real - or whether you are mostly investing in hope.';
       case _TalkingStageCombo.b:
-        return 'What stays locked is the deeper read on which signals between you are solid - and the point where waiting stops helping.';
+        return 'Which signals actually hold here - and when waiting stops helping and starts holding you in place.';
       case _TalkingStageCombo.c:
-        return 'What stays locked is the clear read on what is holding you back - and whether that comes from them or from you.';
+        return 'What is really holding you back here - and whether it is coming more from them or from you.';
     }
   }
 
@@ -674,8 +674,8 @@ class TeaserLineGenerators {
     if (combo == null) {
       if (relationshipType == RelationshipType.situationship) {
         return languageCode == 'de'
-            ? 'Gesperrt bleibt die Frage, ob das was zwischen euch ist wachsen kann - oder nur solange funktioniert wie es unbenannt bleibt.'
-            : 'What stays locked is whether what is between you can grow - or only works as long as it stays unnamed.';
+            ? 'Ob das hier wirklich wachsen kann - oder nur funktioniert, solange niemand es klar benennt.'
+            : 'Whether this can actually grow - or only works as long as nobody names it clearly.';
       }
 
       return null;
@@ -684,21 +684,21 @@ class TeaserLineGenerators {
     if (languageCode == 'de') {
       switch (combo) {
         case _SituationshipCombo.a:
-          return 'Gesperrt bleibt die tiefere Lesart, was die andere Person wirklich haelt - Zuneigung, Bequemlichkeit, oder beides.';
+          return 'Was die andere Person hier wirklich haelt - Zuneigung, Bequemlichkeit oder beides.';
         case _SituationshipCombo.b:
-          return 'Gesperrt bleibt die Frage, wer von euch den ersten klaren Schritt machen wird - und was passiert wenn keiner es tut.';
+          return 'Wer von euch den ersten echten Schritt machen wuerde - und was passiert, wenn keiner es tut.';
         case _SituationshipCombo.c:
-          return 'Gesperrt bleibt die klare Lesart, was dich in diesem Zwischenzustand haelt - und ob du bereit waerst, das zu aendern.';
+          return 'Was dich in diesem Zwischenzustand haelt - und ob du wirklich bereit waerst, daran etwas zu aendern.';
       }
     }
 
     switch (combo) {
       case _SituationshipCombo.a:
-        return 'What stays locked is the deeper read on what is really keeping the other person here - affection, convenience, or both.';
+        return 'What is really keeping the other person here - affection, convenience, or both.';
       case _SituationshipCombo.b:
-        return 'What stays locked is the question of who between you will take the first clear step - and what happens if neither of you does.';
+        return 'Who would take the first real step here - and what happens if neither of you does.';
       case _SituationshipCombo.c:
-        return 'What stays locked is the clear read on what is keeping you in this in-between - and whether you would be ready to change that.';
+        return 'What is keeping you in this in-between - and whether you would really be ready to change it.';
     }
   }
 
@@ -824,21 +824,21 @@ class TeaserLineGenerators {
     if (languageCode == 'de') {
       switch (combo) {
         case _BreakupCombo.a:
-          return 'Gesperrt bleibt die tiefere Lesart, ob das was dich haelt echte Verbindung ist - oder vor allem der Schmerz ueber das Ende.';
+          return 'Ob dich hier noch echte Verbindung haelt - oder vor allem der Schmerz ueber das Ende.';
         case _BreakupCombo.b:
-          return 'Gesperrt bleibt die Lesart, wer von euch den naechsten Schritt wirklich machen will - und wer gerade nur wartet.';
+          return 'Wer von euch den naechsten Schritt wirklich will - und wer gerade nur wartet.';
         case _BreakupCombo.c:
-          return 'Gesperrt bleibt die genaue Lesart, was dich der ungeloeste Konflikt noch kostet - und ob ein klareres Ende moeglich waere.';
+          return 'Was dich der ungeloeste Konflikt noch kostet - und ob ein klareres Ende noch moeglich ist.';
       }
     }
 
     switch (combo) {
       case _BreakupCombo.a:
-        return 'What stays locked is the deeper read on whether what is holding you here is real connection - or mostly the pain of how it ended.';
+        return 'Whether what is holding you here is real connection - or mostly the pain of how it ended.';
       case _BreakupCombo.b:
-        return 'What stays locked is the read on who between you actually wants to take the next step - and who is just waiting.';
+        return 'Who actually wants to take the next step here - and who is only waiting.';
       case _BreakupCombo.c:
-        return 'What stays locked is the precise read on what the unresolved conflict is still costing you - and whether a cleaner ending is possible.';
+        return 'What the unresolved conflict is still costing you - and whether a cleaner ending is still possible.';
     }
   }
 
@@ -966,21 +966,21 @@ class TeaserLineGenerators {
     if (languageCode == 'de') {
       switch (combo) {
         case _RelationshipCombo.a:
-          return 'Gesperrt bleibt die tiefere Lesart, welche Dynamiken eure Stabilitaet tragen - und wo noch stilles Wachstumspotenzial liegt.';
+          return 'Was eure Stabilitaet hier wirklich traegt - und wo noch stilles Wachstum moeglich waere.';
         case _RelationshipCombo.b:
-          return 'Gesperrt bleibt die tiefere Lesart, was genau sich veraendert hat - und ob beide bereit waeren das anzusprechen.';
+          return 'Was sich zwischen euch wirklich veraendert hat - und ob ihr beide bereit waert, das auszusprechen.';
         case _RelationshipCombo.c:
-          return 'Gesperrt bleibt die genaue Lesart, was die Spannung wirklich antreibt - und ob die Verbindung das noch tragen kann.';
+          return 'Was die Spannung zwischen euch wirklich antreibt - und ob die Verbindung das noch tragen kann.';
       }
     }
 
     switch (combo) {
       case _RelationshipCombo.a:
-        return 'What stays locked is the deeper read on which dynamics are carrying your stability - and where quiet growth potential still exists.';
+        return 'What is really carrying your stability here - and where quiet growth is still possible.';
       case _RelationshipCombo.b:
-        return 'What stays locked is the deeper read on what exactly has shifted - and whether both of you would be ready to name it.';
+        return 'What has really shifted between you - and whether both of you would be ready to name it.';
       case _RelationshipCombo.c:
-        return 'What stays locked is the precise read on what is really driving the tension - and whether the connection can still hold it.';
+        return 'What is really driving the tension between you - and whether the connection can still hold it.';
     }
   }
 
