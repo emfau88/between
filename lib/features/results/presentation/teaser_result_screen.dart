@@ -73,8 +73,6 @@ class _TeaserResultScreenState extends ConsumerState<TeaserResultScreen> {
                   TeaserHeadlineCard(
                     title: l10n.resultsHeadlineCardLabel,
                     headline: draft.insightTeaser.headline,
-                    namesLabel:
-                        '${draft.input.personAName} x ${draft.input.personBName}',
                   ),
                   const SizedBox(height: 16),
                   TeaserSummaryCard(

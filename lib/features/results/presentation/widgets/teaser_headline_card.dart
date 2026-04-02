@@ -7,12 +7,10 @@ class TeaserHeadlineCard extends StatelessWidget {
     super.key,
     required this.title,
     required this.headline,
-    required this.namesLabel,
   });
 
   final String title;
   final String headline;
-  final String namesLabel;
 
   @override
   Widget build(BuildContext context) {
@@ -43,13 +41,6 @@ class TeaserHeadlineCard extends StatelessWidget {
                 height: 1.2,
                 fontWeight: FontWeight.w700,
               ),
-            ),
-            const SizedBox(height: 12),
-            Text(
-              namesLabel,
-              style: Theme.of(
-                context,
-              ).textTheme.bodyMedium?.copyWith(color: AppColors.textSecondary),
             ),
           ],
         ),

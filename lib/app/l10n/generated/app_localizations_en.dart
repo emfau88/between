@@ -590,10 +590,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get placeholderLabel => 'Not yet available';
 
   @override
-  String get onboardingStepOne => 'Step 1 of 3';
+  String get onboardingStepOne => 'Step 1 of 2';
 
   @override
-  String get onboardingStepTwo => 'Step 2 of 3';
+  String get onboardingStepTwo => 'Step 2 of 2';
 
   @override
   String get onboardingStepThree => 'Step 3 of 3';

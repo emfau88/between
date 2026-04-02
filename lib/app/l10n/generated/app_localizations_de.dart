@@ -27,13 +27,13 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get homePrimaryCardBody =>
-      'Ob Crush, Kennenlernphase, Ex oder Beziehung – hol dir eine klarere Einordnung fuer genau diese Situation.';
+      'Ob Crush, Kennenlernphase, Ex oder Beziehung – hol dir eine klarere Einordnung für genau diese Situation.';
 
   @override
   String get homePrimaryCta => 'Schau, was hier wirklich passiert';
 
   @override
-  String get homeSettingsCta => 'Einstellungen oeffnen';
+  String get homeSettingsCta => 'Einstellungen öffnen';
 
   @override
   String get homeRecentSectionTitle => 'Letzte Auswertungen';
@@ -89,16 +89,16 @@ class AppLocalizationsDe extends AppLocalizations {
       'Geburtstag der anderen Person (optional)';
 
   @override
-  String get scanRelationshipTypeLabel => 'Was ist das fuer eine Situation?';
+  String get scanRelationshipTypeLabel => 'Was ist das für eine Situation?';
 
   @override
-  String get scanConcernLabel => 'Was beschaeftigt dich gerade am meisten?';
+  String get scanConcernLabel => 'Was beschäftigt dich gerade am meisten?';
 
   @override
   String get scanSettingQuestionsLabel => 'Mach klarer, was hier passiert';
 
   @override
-  String get scanOptionalSelectionLabel => 'Falls relevant auswaehlen';
+  String get scanOptionalSelectionLabel => 'Falls relevant auswählen';
 
   @override
   String get crushContactFrequencyQuestion =>
@@ -143,7 +143,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get crushBlockadeTypeQuestion =>
-      'Was haelt das hier davon ab, real zu werden?';
+      'Was hält das hier davon ab, real zu werden?';
 
   @override
   String get crushBlockadeTypeBarelyKnow => 'Wir kennen uns noch kaum';
@@ -171,7 +171,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get talkingStageContactInitiativeQuestion =>
-      'Wer haelt das hier wirklich am Laufen?';
+      'Wer hält das hier wirklich am Laufen?';
 
   @override
   String get talkingStageContactInitiativeMostlyMe => 'Meistens ich';
@@ -184,7 +184,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get talkingStageInterestQualityQuestion =>
-      'Wie echt fuehlt sich das Interesse gerade an?';
+      'Wie echt fühlt sich das Interesse gerade an?';
 
   @override
   String get talkingStageInterestQualityReserved => 'Eher zurueckgehalten';
@@ -199,7 +199,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get talkingStageContactConsistencyQuestion =>
-      'Wie verlaesslich ist der Kontakt?';
+      'Wie verlässlich ist der Kontakt?';
 
   @override
   String get talkingStageContactConsistencyKeepsBreaking =>
@@ -213,7 +213,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get talkingStageBlockadeQuestion =>
-      'Warum fuehlt sich das noch so unklar an?';
+      'Warum fühlt sich das noch so unklar an?';
 
   @override
   String get talkingStageBlockadeTooLittleKnowledge =>
@@ -258,7 +258,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get situationshipCommitmentAvoidanceQuestion =>
-      'Wer drueckt sich hier wirklich vor einer Entscheidung?';
+      'Wer drückt sich hier wirklich vor einer Entscheidung?';
 
   @override
   String get situationshipCommitmentAvoidanceThemMore => 'Eher sie/er';
@@ -286,7 +286,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get situationshipStayReasonQuestion =>
-      'Warum haeltst du noch daran fest?';
+      'Warum hältst du noch daran fest?';
 
   @override
   String get situationshipStayReasonConnectionFeelsReal =>
@@ -333,7 +333,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get breakupContactRegular => 'Noch regelmaessig';
 
   @override
-  String get breakupUnresolvedQuestion => 'Was fuehlt sich noch unfertig an?';
+  String get breakupUnresolvedQuestion => 'Was fühlt sich noch unfertig an?';
 
   @override
   String get breakupEmotionalStandQuestion => 'Wo stehst du gerade emotional?';
@@ -353,7 +353,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get relationshipChangeQuestion =>
-      'Was hat sich in letzter Zeit am meisten veraendert?';
+      'Was hat sich in letzter Zeit am meisten verändert?';
 
   @override
   String get relationshipChangeStable => 'Es fuehlt sich noch stabil an';
@@ -368,7 +368,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get relationshipDirectionQuestion =>
-      'Wenn sich nichts aendert — wo geht das hin?';
+      'Wenn sich nichts ändert — wo geht das hin?';
 
   @override
   String get relationshipDirectionWorkingOnIt => 'Wir arbeiten noch daran';
@@ -386,7 +386,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get resultsScreenTitle => 'Dein Teaser';
 
   @override
-  String get resultsDraftMissingTitle => 'Noch kein Teaser verfuegbar';
+  String get resultsDraftMissingTitle => 'Noch kein Teaser verfügbar';
 
   @override
   String get resultsDraftMissingBody =>
@@ -433,15 +433,15 @@ class AppLocalizationsDe extends AppLocalizations {
   String get paywallTitle => 'Sieh was wirklich passiert';
 
   @override
-  String get paywallHeadline => 'Du spuerst, dass da mehr ist.';
+  String get paywallHeadline => 'Du spürst, dass da mehr ist.';
 
   @override
   String get paywallBody =>
-      'Sieh, was dahintersteckt, was das kippen laesst und woran es als Naechstes haengt.';
+      'Sieh, was dahintersteckt, was das kippen lässt und woran es als Nächstes hängt.';
 
   @override
   String paywallRelevanceText(Object personA, Object personB) {
-    return 'Dieses Angebot ist fuer $personA und $personB vorbereitet.';
+    return 'Dieses Angebot ist für $personA und $personB vorbereitet.';
   }
 
   @override
@@ -449,7 +449,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get paywallSingleUnlockSubtitle =>
-      'Fuer diese eine Verbindung — jetzt sofort.';
+      'Für diese eine Verbindung — jetzt sofort.';
 
   @override
   String get paywallSingleUnlockLabel => 'Alles sehen';
@@ -471,11 +471,11 @@ class AppLocalizationsDe extends AppLocalizations {
   String get paywallRecommendedBadge => 'Empfohlen';
 
   @override
-  String get paywallRestoreLabel => 'Kaeufe wiederherstellen';
+  String get paywallRestoreLabel => 'Käufe wiederherstellen';
 
   @override
   String get paywallRestoreInProgressLabel =>
-      'Kaeufe werden wiederhergestellt...';
+      'Käufe werden wiederhergestellt...';
 
   @override
   String get relationshipTypeTalkingStage => 'Kennenlernen';
@@ -566,11 +566,11 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get relationshipConflictEscalate =>
-      'Es eskaliert oder bleibt einfach haengen';
+      'Es eskaliert oder bleibt einfach hängen';
 
   @override
   String get relationshipClosenessQuestion =>
-      'Wie nah fuehlt ihr euch gerade wirklich?';
+      'Wie nah fühlt ihr euch gerade wirklich?';
 
   @override
   String get relationshipClosenessClose => 'Nah und verbunden';
@@ -601,13 +601,13 @@ class AppLocalizationsDe extends AppLocalizations {
       'Es fuehlt sich an, als wuerde es langsam wegrutschen';
 
   @override
-  String get placeholderLabel => 'Noch nicht verfuegbar';
+  String get placeholderLabel => 'Noch nicht verfügbar';
 
   @override
-  String get onboardingStepOne => 'Schritt 1 von 3';
+  String get onboardingStepOne => 'Schritt 1 von 2';
 
   @override
-  String get onboardingStepTwo => 'Schritt 2 von 3';
+  String get onboardingStepTwo => 'Schritt 2 von 2';
 
   @override
   String get onboardingStepThree => 'Schritt 3 von 3';
@@ -618,14 +618,14 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get onboardingIntroBody =>
-      'Versteh schneller, warum du an dieser Person haengst und woran es gerade schwierig wird.';
+      'Versteh schneller, warum du an dieser Person hängst und woran es gerade schwierig wird.';
 
   @override
   String get onboardingIntroCardOneTitle => 'Personalisierte Verbindungs-Scans';
 
   @override
   String get onboardingIntroCardOneBody =>
-      'Starte mit zwei Namen und erhalte eine klare, gefuehrte Auswertung statt eines generischen Horoskop-Feeds.';
+      'Starte mit zwei Namen und erhalte eine klare, geführte Auswertung statt eines generischen Horoskop-Feeds.';
 
   @override
   String get onboardingIntroCardTwoTitle => 'Emotionale Klarheit zuerst';
@@ -639,7 +639,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get onboardingIntroCardThreeBody =>
-      'Die fruehen MVP-Daten bleiben lokal auf dem Geraet, waehrend die Erfahrung schnell und fokussiert bleibt.';
+      'Die frühen MVP-Daten bleiben lokal auf dem Gerät, während die Erfahrung schnell und fokussiert bleibt.';
 
   @override
   String get continueLabel => 'Weiter';
@@ -657,29 +657,29 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get disclaimerCheckboxHint =>
-      'Du musst das akzeptieren, bevor du fortfaehrst.';
+      'Du musst das akzeptieren, bevor du fortfährst.';
 
   @override
   String get acceptDisclaimerLabel => 'Akzeptieren und weiter';
 
   @override
-  String get languageTitle => 'Sprache waehlen';
+  String get languageTitle => 'Sprache wählen';
 
   @override
   String get languageBody =>
-      'Waehle die Sprache, mit der du von Anfang an arbeiten willst. Spaeter kannst du sie in den Einstellungen erneut aendern.';
+      'Wähle die Sprache, mit der du von Anfang an arbeiten willst. Später kannst du sie in den Einstellungen erneut ändern.';
 
   @override
   String get languageGermanDescription =>
-      'Verwende App-Oberflaeche und Copy auf Deutsch.';
+      'Verwende App-Oberfläche und Copy auf Deutsch.';
 
   @override
   String get languageEnglishDescription =>
-      'Verwende App-Oberflaeche und Copy auf Englisch.';
+      'Verwende App-Oberfläche und Copy auf Englisch.';
 
   @override
   String get languageContinueHint =>
-      'Waehle eine Sprache, um das Onboarding abzuschliessen.';
+      'Wähle eine Sprache, um das Onboarding abzuschließen.';
 
   @override
   String get finishOnboardingLabel => 'Setup abschliessen';
@@ -688,18 +688,18 @@ class AppLocalizationsDe extends AppLocalizations {
   String get settingsTitle => 'Einstellungen';
 
   @override
-  String get settingsBody => 'Waehle hier die Sprache der App.';
+  String get settingsBody => 'Wähle hier die Sprache der App.';
 
   @override
   String get settingsResetOnboardingLabel =>
-      'Onboarding fuer Tests zuruecksetzen';
+      'Onboarding für Tests zurücksetzen';
 
   @override
   String get legalTitle => 'Rechtliches';
 
   @override
   String get legalBody =>
-      'Hier findest du rechtliche Hinweise, Support und die Wiederherstellung von Kaeufen.';
+      'Hier findest du rechtliche Hinweise, Support und die Wiederherstellung von Käufen.';
 
   @override
   String get selectGerman => 'Deutsch';

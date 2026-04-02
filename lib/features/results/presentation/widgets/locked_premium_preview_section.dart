@@ -57,7 +57,7 @@ class LockedPremiumPreviewSection extends StatelessWidget {
               const SizedBox(height: 16),
               Text(
                 isGerman
-                    ? 'Tippe auf eine Kachel fuer eine Vorschau'
+                    ? 'Tippe auf eine Kachel fÃ¼r eine Vorschau'
                     : 'Tap a card to preview',
                 style: Theme.of(context).textTheme.labelSmall?.copyWith(
                   fontSize: 11,

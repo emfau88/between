@@ -1151,13 +1151,13 @@ abstract class AppLocalizations {
   /// No description provided for @onboardingStepOne.
   ///
   /// In en, this message translates to:
-  /// **'Step 1 of 3'**
+  /// **'Step 1 of 2'**
   String get onboardingStepOne;
 
   /// No description provided for @onboardingStepTwo.
   ///
   /// In en, this message translates to:
-  /// **'Step 2 of 3'**
+  /// **'Step 2 of 2'**
   String get onboardingStepTwo;
 
   /// No description provided for @onboardingStepThree.

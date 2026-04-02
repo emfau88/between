@@ -9,7 +9,7 @@ class DeterministicTemplateLibrary {
   static const Map<AppLanguage, List<String>> teaserHeadlines = {
     AppLanguage.de: [
       'Da ist Zug - aber der Verlauf ist nicht eindeutig.',
-      'Etwas haelt diese Verbindung offen, ohne sie klar zu machen.',
+      'Etwas hÃ¤lt diese Verbindung offen, ohne sie klar zu machen.',
       'Die Situation wirkt nah genug um zu ziehen - und offen genug um unsicher zu bleiben.',
     ],
     AppLanguage.en: [
@@ -21,7 +21,7 @@ class DeterministicTemplateLibrary {
 
   static const Map<AppLanguage, List<String>> crushTeaserHeadlines = {
     AppLanguage.de: [
-      'Da ist Interesse - aber es laeuft nach einem Rhythmus den du nicht kontrollierst.',
+      'Da ist Interesse - aber es lÃ¤uft nach einem Rhythmus den du nicht kontrollierst.',
     ],
     AppLanguage.en: [
       'There is interest - but it runs on a rhythm you are not setting.',
@@ -30,7 +30,7 @@ class DeterministicTemplateLibrary {
 
   static const Map<AppLanguage, List<String>> breakupTeaserHeadlines = {
     AppLanguage.de: [
-      'Nach aussen ist es vorbei. In dir noch nicht.',
+      'Nach auÃen ist es vorbei. In dir noch nicht.',
     ],
     AppLanguage.en: [
       'Outwardly it is over. Inside you it is not.',
@@ -40,7 +40,7 @@ class DeterministicTemplateLibrary {
   static const Map<SubPattern, LanguagePool> teaserTensionTemplates = {
     SubPattern.inconsistent_warmth: {
       AppLanguage.de: [
-        'Diese Verbindung existiert noch fast nur in dir. Was von der anderen Person zurueckkommt ist zu wenig, um daraus etwas zu lesen. Solange das so bleibt, bleibst du im Warten statt in etwas Echtem.',
+        'Diese Verbindung existiert noch fast nur in dir. Was von der anderen Person zurÃ¼ckkommt ist zu wenig, um daraus etwas zu lesen. Solange das so bleibt, bleibst du im Warten statt in etwas Echtem.',
         'Mal kommt etwas auf dich zu, dann wieder gar nichts. Genau dieses Auftauchen und Verschwinden gibt dir keinen Boden, auf dem du erkennen kannst, woran du bist.',
       ],
       AppLanguage.en: [
@@ -50,8 +50,8 @@ class DeterministicTemplateLibrary {
     },
     SubPattern.reactive_interest: {
       AppLanguage.de: [
-        'Du haeltst den Kontakt eher am Laufen als die andere Person. Was von dort kommt ist meist Antwort, nicht eigener Schritt. Solange das so bleibt, fuehlt sich jeder Fortschritt groesser an als er ist.',
-        'Ihr schreibt miteinander, aber nicht aus demselben Antrieb. Eine Seite stoesst an, die andere macht mit. Genau dadurch bleibt offen, ob hier wirklich etwas von selbst tragen wuerde.',
+        'Du hÃ¤ltst den Kontakt eher am Laufen als die andere Person. Was von dort kommt ist meist Antwort, nicht eigener Schritt. Solange das so bleibt, fÃ¼hlt sich jeder Fortschritt grÃ¶Ãer an als er ist.',
+        'Ihr schreibt miteinander, aber nicht aus demselben Antrieb. Eine Seite st??t an, die andere macht mit. Genau dadurch bleibt offen, ob hier wirklich etwas von selbst tragen wÃ¼rde.',
       ],
       AppLanguage.en: [
         'You are keeping this in motion more than the other person is. What comes from them is mostly response, not initiative. As long as that stays true, every small step feels bigger than it actually is.',
@@ -60,8 +60,8 @@ class DeterministicTemplateLibrary {
     },
     SubPattern.emotional_openness_no_action: {
       AppLanguage.de: [
-        'Zwischen euch ist Naehe da, aber niemand sagt klar, was sie bedeuten soll. Genau dadurch kann es sich echt anfuehlen, ohne irgendwohin zu fuehren. Du bleibst in etwas drin, das nie ganz bei dir ankommt.',
-        'Ihr seid euch nah, aber an dem Punkt an dem man etwas benennen muesste, weicht die andere Person aus. So bleibt alles offen genug, um Hoffnung zu halten, und offen genug, um nichts entscheiden zu muessen.',
+        'Zwischen euch ist NÃ¤he da, aber niemand sagt klar, was sie bedeuten soll. Genau dadurch kann es sich echt anf?hlen, ohne irgendwohin zu f?hren. Du bleibst in etwas drin, das nie ganz bei dir ankommt.',
+        'Ihr seid euch nah, aber an dem Punkt an dem man etwas benennen mÃ¼sste, weicht die andere Person aus. So bleibt alles offen genug, um Hoffnung zu halten, und offen genug, um nichts entscheiden zu mÃ¼ssen.',
       ],
       AppLanguage.en: [
         'There is closeness between you, but nobody says clearly what it is supposed to mean. That is exactly how it can feel real without actually going anywhere. You stay inside something that never fully arrives for you.',
@@ -70,8 +70,8 @@ class DeterministicTemplateLibrary {
     },
     SubPattern.projection_bias: {
       AppLanguage.de: [
-        'Nach aussen ist es vorbei, aber in dir nicht. Du gehst noch durch was gesagt wurde, was haette anders laufen koennen und an welchem Punkt es gekippt ist. Genau deshalb zieht es weiter, obwohl zwischen euch nichts Neues mehr passiert.',
-        'Die Trennung ist passiert, aber dein Kopf ist noch nicht an derselben Stelle. Was in dir weiterlaeuft ist staerker als das, was zwischen euch noch real existiert.',
+        'Nach auÃen ist es vorbei, aber in dir nicht. Du gehst noch durch was gesagt wurde, was haette anders laufen koennen und an welchem Punkt es gekippt ist. Genau deshalb zieht es weiter, obwohl zwischen euch nichts Neues mehr passiert.',
+        'Die Trennung ist passiert, aber dein Kopf ist noch nicht an derselben Stelle. Was in dir weiterlÃ¤uft ist stÃ¤rker als das, was zwischen euch noch real existiert.',
       ],
       AppLanguage.en: [
         'Outwardly it is over, but inside you it is not. You are still going over what was said, what could have gone differently, and the point where it broke. That is why it still pulls even though nothing new is happening between you.',
@@ -80,8 +80,8 @@ class DeterministicTemplateLibrary {
     },
     SubPattern.silent_drift: {
       AppLanguage.de: [
-        'Ihr verliert euch nicht laut, sondern leise. Schwierige Themen werden eher umgangen als geklaert, und genau dadurch waechst Abstand ohne einen offenen Bruch. Wenn das so bleibt, wird das Schweigen wichtiger als die Naehe.',
-        'Nach aussen wirkt es ruhig, aber innen bleibt zu viel liegen. Was nicht besprochen wird, verschwindet nicht. Es setzt sich zwischen euch fest.',
+        'Ihr verliert euch nicht laut, sondern leise. Schwierige Themen werden eher umgangen als geklÃ¤rt, und genau dadurch wÃ¤chst Abstand ohne einen offenen Bruch. Wenn das so bleibt, wird das Schweigen wichtiger als die NÃ¤he.',
+        'Nach auÃen wirkt es ruhig, aber innen bleibt zu viel liegen. Was nicht besprochen wird, verschwindet nicht. Es setzt sich zwischen euch fest.',
       ],
       AppLanguage.en: [
         'You are not losing each other loudly, but quietly. Difficult things are being worked around instead of resolved, and that is exactly how distance grows without an open break. If that continues, silence starts carrying more weight than closeness.',
@@ -90,8 +90,8 @@ class DeterministicTemplateLibrary {
     },
     SubPattern.generic_misalignment: {
       AppLanguage.de: [
-        'Eine Seite richtet sich bereits staerker nach dem aus was hier passiert als die andere. Genau dadurch fuehlt sich dieselbe Sache fuer euch nicht gleich an. Wenn das so bleibt, waechst auf einer Seite Bindung und auf der anderen nur Spielraum.',
-        'Ihr seid nicht an derselben Stelle, auch wenn es von aussen noch offen wirkt. Eine Person wartet schon auf mehr, waehrend die andere noch nicht dieselbe Konsequenz daraus zieht.',
+        'Eine Seite richtet sich bereits stÃ¤rker nach dem aus was hier passiert als die andere. Genau dadurch fÃ¼hlt sich dieselbe Sache fÃ¼r euch nicht gleich an. Wenn das so bleibt, wÃ¤chst auf einer Seite Bindung und auf der anderen nur Spielraum.',
+        'Ihr seid nicht an derselben Stelle, auch wenn es von auÃen noch offen wirkt. Eine Person wartet schon auf mehr, waehrend die andere noch nicht dieselbe Konsequenz daraus zieht.',
       ],
       AppLanguage.en: [
         'One side is already organizing itself around this more than the other. That is exactly why the same thing does not feel equal to both of you. If that continues, attachment grows on one side while freedom stays on the other.',
@@ -103,8 +103,8 @@ class DeterministicTemplateLibrary {
   static const Map<SubPattern, LanguagePool> teaserPotentialTemplates = {
     SubPattern.inconsistent_warmth: {
       AppLanguage.de: [
-        'Wenn hier ueberhaupt etwas entsteht, dann nicht durch weiteres Nachdenken, sondern durch mehr echte Beruehrung mit der Realitaet. Mehr Kontakt wuerde mehr zeigen als jede weitere Deutung.',
-        'Das Potenzial liegt hier nicht in einem grossen Zeichen, sondern darin, ob aus Distanz erst Wiederholung werden kann. Mehr Oberflaeche wuerde schneller zeigen, woran du bist.',
+        'Wenn hier Ã¼berhaupt etwas entsteht, dann nicht durch weiteres Nachdenken, sondern durch mehr echte BerÃ¼hrung mit der Realitaet. Mehr Kontakt wÃ¼rde mehr zeigen als jede weitere Deutung.',
+        'Das Potenzial liegt hier nicht in einem grossen Zeichen, sondern darin, ob aus Distanz erst Wiederholung werden kann. Mehr OberflÃ¤che wÃ¼rde schneller zeigen, woran du bist.',
       ],
       AppLanguage.en: [
         'If anything develops here, it will not come from more overthinking but from more contact with reality. More contact would reveal more than any further interpretation.',
@@ -114,7 +114,7 @@ class DeterministicTemplateLibrary {
     SubPattern.reactive_interest: {
       AppLanguage.de: [
         'Weiter geht es hier nur, wenn nicht weiter nur du anschiebst. Entscheidend ist nicht was geantwortet wird, sondern ob von der anderen Seite eigener Zug entsteht.',
-        'Was hier Potenzial hat, zeigt sich nicht in einzelnen Antworten, sondern daran, ob die andere Person selbst beginnt. Erst dann veraendert sich wirklich etwas.',
+        'Was hier Potenzial hat, zeigt sich nicht in einzelnen Antworten, sondern daran, ob die andere Person selbst beginnt. Erst dann verÃ¤ndert sich wirklich etwas.',
       ],
       AppLanguage.en: [
         'This only moves if you stop being the only one pushing it forward. What matters is not what gets answered but whether pull starts coming from the other side on its own.',
@@ -123,8 +123,8 @@ class DeterministicTemplateLibrary {
     },
     SubPattern.emotional_openness_no_action: {
       AppLanguage.de: [
-        'Das Potenzial ist da, aber es wartet auf einen Moment der Benennung. Sobald einer von euch ausspricht, was laengst im Raum steht, veraendert sich die Lage sofort.',
-        'Was hier moeglich ist bleibt gebunden, solange Naehe nicht in Absicht uebersetzt wird. Erst wenn jemand benennt, was das sein soll, wird daraus mehr oder weniger.',
+        'Das Potenzial ist da, aber es wartet auf einen Moment der Benennung. Sobald einer von euch ausspricht, was lÃ¤ngst im Raum steht, verÃ¤ndert sich die Lage sofort.',
+        'Was hier mÃ¶glich ist bleibt gebunden, solange NÃ¤he nicht in Absicht Ã¼bersetzt wird. Erst wenn jemand benennt, was das sein soll, wird daraus mehr oder weniger.',
       ],
       AppLanguage.en: [
         'The potential is there, but it is waiting for a moment of naming. The moment one of you says what has already been hanging in the air, the situation shifts immediately.',
@@ -133,8 +133,8 @@ class DeterministicTemplateLibrary {
     },
     SubPattern.projection_bias: {
       AppLanguage.de: [
-        'Das Potenzial liegt hier nicht in einer Rueckkehr, sondern darin, ob du den offenen Teil sauberer von der Person trennen kannst. Entlastung kommt eher aus Verarbeitung als aus Wiederannaeherung.',
-        'Was hier weiterfuehrt ist nicht mehr Rueckblick, sondern ein klarerer innerer Schnitt. Solange der ausbleibt, bleibt auch das Ende groesser als es heute noch ist.',
+        'Das Potenzial liegt hier nicht in einer RÃ¼ckkehr, sondern darin, ob du den offenen Teil sauberer von der Person trennen kannst. Entlastung kommt eher aus Verarbeitung als aus WiederannÃ¤herung.',
+        'Was hier weiterf?hrt ist nicht mehr Rueckblick, sondern ein klarerer innerer Schnitt. Solange der ausbleibt, bleibt auch das Ende grÃ¶Ãer als es heute noch ist.',
       ],
       AppLanguage.en: [
         'The potential here is not in getting them back but in separating the open part more cleanly from the person. Relief is more likely to come from processing than from return.',
@@ -143,8 +143,8 @@ class DeterministicTemplateLibrary {
     },
     SubPattern.silent_drift: {
       AppLanguage.de: [
-        'Etwas aendert sich hier nur, wenn Schweigen nicht weiter als Schonung gelesen wird. Mehr Alltag wird das nicht drehen; es braucht ein klares Aussprechen.',
-        'Das Potenzial liegt noch da, aber nur wenn einer von euch benennt, was sich bereits veraendert hat. Ohne diesen Schritt traegt Gewohnheit mehr als echte Naehe.',
+        'Etwas Ã¤ndert sich hier nur, wenn Schweigen nicht weiter als Schonung gelesen wird. Mehr Alltag wird das nicht drehen; es braucht ein klares Aussprechen.',
+        'Das Potenzial liegt noch da, aber nur wenn einer von euch benennt, was sich bereits verÃ¤ndert hat. Ohne diesen Schritt tr?gt Gewohnheit mehr als echte NÃ¤he.',
       ],
       AppLanguage.en: [
         'Something only changes here if silence stops being read as protection. More daily routine will not turn this around; it takes naming what is already there.',
@@ -153,7 +153,7 @@ class DeterministicTemplateLibrary {
     },
     SubPattern.generic_misalignment: {
       AppLanguage.de: [
-        'Wenn hier etwas tragfaehig werden soll, reicht Offenheit nicht. Es braucht einen Moment, in dem Verhalten und Erwartung endlich zusammenfallen.',
+        'Wenn hier etwas tragfÃ¤hig werden soll, reicht Offenheit nicht. Es braucht einen Moment, in dem Verhalten und Erwartung endlich zusammenfallen.',
         'Das Potenzial liegt nicht in weiterem Schweben, sondern darin, dass eine Seite zeigt, ob sie wirklich mitgeht. Erst dann wird aus Hoffnung etwas Belastbares.',
       ],
       AppLanguage.en: [
@@ -176,7 +176,7 @@ class DeterministicTemplateLibrary {
     },
     SubPattern.reactive_interest: {
       AppLanguage.de: [
-        'Ob Antworten hier schon das Maximum sind - oder ob echte Initiative noch fehlen wuerde.',
+        'Ob Antworten hier schon das Maximum sind - oder ob echte Initiative noch fehlen wÃ¼rde.',
         'Was passiert, wenn diese Verbindung nicht weiter von einer Seite getragen wird.',
       ],
       AppLanguage.en: [
@@ -186,7 +186,7 @@ class DeterministicTemplateLibrary {
     },
     SubPattern.emotional_openness_no_action: {
       AppLanguage.de: [
-        'Was die Nicht-Benennung hier schuetzt - und fuer wen sie gerade funktioniert.',
+        'Was die Nicht-Benennung hier schÃ¼tzt - und fÃ¼r wen sie gerade funktioniert.',
         'Ob diese Offenheit noch Potenzial ist oder bereits die Form dieser Verbindung.',
       ],
       AppLanguage.en: [
@@ -196,7 +196,7 @@ class DeterministicTemplateLibrary {
     },
     SubPattern.projection_bias: {
       AppLanguage.de: [
-        'Ob du an der Person haengst - oder an dem Teil der nie sauber abgeschlossen wurde.',
+        'Ob du an der Person hÃ¤ngst - oder an dem Teil der nie sauber abgeschlossen wurde.',
         'Was hier noch aktiv ist - und ob es wirklich zwischen euch liegt.',
       ],
       AppLanguage.en: [
@@ -207,7 +207,7 @@ class DeterministicTemplateLibrary {
     SubPattern.silent_drift: {
       AppLanguage.de: [
         'Was ihr beide nicht ansprecht - und was genau dadurch weiter driftet.',
-        'Ob diese Ruhe noch Stabilitaet ist - oder nur vermiedene Klaerung.',
+        'Ob diese Ruhe noch Stabilit?t ist - oder nur vermiedene Kl?rung.',
       ],
       AppLanguage.en: [
         'What neither of you is saying out loud and what keeps drifting because of it.',
@@ -216,7 +216,7 @@ class DeterministicTemplateLibrary {
     },
     SubPattern.generic_misalignment: {
       AppLanguage.de: [
-        'Was hier wirklich unausgeglichen bleibt - und wer den Preis dafuer traegt.',
+        'Was hier wirklich unausgeglichen bleibt - und wer den Preis dafÃ¼r tr?gt.',
         'Ob die Offenheit noch Entwicklung ist oder nur fehlende Entscheidung.',
       ],
       AppLanguage.en: [
