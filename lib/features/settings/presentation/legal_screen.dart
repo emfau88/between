@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../../app/l10n/app_localizations.dart';
+import '../../../app/router/app_router.dart';
 import '../../../shared/widgets/app_scaffold.dart';
 
 class LegalScreen extends StatelessWidget {
@@ -12,6 +14,16 @@ class LegalScreen extends StatelessWidget {
 
     return AppScaffold(
       title: l10n.legalTitle,
+      leading: IconButton(
+        icon: const Icon(Icons.arrow_back_ios_new),
+        onPressed: () {
+          if (context.canPop()) {
+            context.pop();
+          } else {
+            context.goNamed(AppRoute.disclaimer.name);
+          }
+        },
+      ),
       body: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [

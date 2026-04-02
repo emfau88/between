@@ -71,15 +71,24 @@ void main() {
 
     expect(
       draft.insightTeaser.tensionLine,
-      contains('You are moving toward each other - but not evenly.'),
+      anyOf(
+        contains('You are keeping this in motion more than the other person is.'),
+        contains('You are in contact, but not from the same impulse.'),
+      ),
     );
     expect(
       draft.insightTeaser.potentialLine,
-      contains('The potential is real - but it depends on one clear moment.'),
+      anyOf(
+        contains('This only moves if you stop being the only one pushing it forward.'),
+        contains('Whatever potential exists here does not show in isolated replies'),
+      ),
     );
     expect(
       draft.insightTeaser.lockedHook,
-      contains('What stays locked is the deeper read on which signals'),
+      anyOf(
+        contains('Whether replies are already the maximum here'),
+        contains('What happens if this connection stops being carried by one side.'),
+      ),
     );
   });
 

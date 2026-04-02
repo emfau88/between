@@ -1,6 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:love_insight_scanner/features/results/domain/locked_teaser_items_generator.dart';
 import 'package:love_insight_scanner/features/results/domain/signal_profile.dart';
+import 'package:love_insight_scanner/features/results/domain/text/app_language.dart';
 import 'package:love_insight_scanner/features/scanner/domain/relationship_type.dart';
 
 void main() {
@@ -31,12 +32,12 @@ void main() {
   test('generator returns localized locked items for english and german', () {
     final englishItems = generator.generate(
       profile: calmProfile,
-      languageCode: 'en',
+      language: AppLanguage.en,
       relationshipType: RelationshipType.crush,
     );
     final germanItems = generator.generate(
       profile: calmProfile,
-      languageCode: 'de',
+      language: AppLanguage.de,
       relationshipType: RelationshipType.crush,
     );
 
@@ -50,12 +51,12 @@ void main() {
   test('generator can vary locked item count based on profile intensity', () {
     final calmItems = generator.generate(
       profile: calmProfile,
-      languageCode: 'en',
+      language: AppLanguage.en,
       relationshipType: RelationshipType.situationship,
     );
     final intenseItems = generator.generate(
       profile: intenseProfile,
-      languageCode: 'en',
+      language: AppLanguage.en,
       relationshipType: RelationshipType.situationship,
     );
 

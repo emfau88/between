@@ -2,7 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../features/settings/domain/settings_repository_provider.dart';
 
-enum OnboardingGateStep { consentRequired, complete }
+enum OnboardingGateStep { consentRequired, completionRequired, complete }
 
 final onboardingGateStepProvider = Provider<OnboardingGateStep>((ref) {
   final disclaimerAccepted = ref.watch(disclaimerAcceptanceProvider);
@@ -14,7 +14,7 @@ final onboardingGateStepProvider = Provider<OnboardingGateStep>((ref) {
 
   return onboardingCompleted
       ? OnboardingGateStep.complete
-      : OnboardingGateStep.consentRequired;
+      : OnboardingGateStep.completionRequired;
 });
 
 final disclaimerAcceptanceProvider =

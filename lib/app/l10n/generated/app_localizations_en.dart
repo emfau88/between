@@ -9,34 +9,34 @@ class AppLocalizationsEn extends AppLocalizations {
   AppLocalizationsEn([String locale = 'en']) : super(locale);
 
   @override
-  String get appTitle => 'Love Insight Scanner';
+  String get appTitle => 'between';
 
   @override
-  String get homeTitle => 'Love Insight Scanner';
+  String get homeTitle => 'between';
 
   @override
   String get homeWelcomeTitle =>
-      'Start with one connection that is still on your mind.';
+      'Start with the person you can\'t stop thinking about.';
 
   @override
   String get homeIntro =>
-      'Scan a relationship dynamic, revisit past insights, and keep the next step emotionally clear.';
+      'Find out faster what is really happening between you.';
 
   @override
-  String get homePrimaryCardTitle => 'Create a new relationship insight';
+  String get homePrimaryCardTitle => 'Start a new connection scan';
 
   @override
   String get homePrimaryCardBody =>
-      'Use the next scan to check a crush, a situationship, an ex, or someone whose signals still feel mixed.';
+      'Whether it’s a crush, dating, an ex, or a relationship — get a clearer read on what’s actually going on.';
 
   @override
-  String get homePrimaryCta => 'Scan a new connection';
+  String get homePrimaryCta => 'See what’s really going on';
 
   @override
   String get homeSettingsCta => 'Open settings';
 
   @override
-  String get homeRecentSectionTitle => 'Recent insights';
+  String get homeRecentSectionTitle => 'Recent readings';
 
   @override
   String get homeRecentUnlockedLabel => 'Unlocked report';
@@ -49,31 +49,31 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get homeHistoryEmptyBody =>
-      'Your recent relationship insights will appear here after you complete your first scan.';
+      'Your recent readings will appear here after you complete your first scan.';
 
   @override
-  String get homeHistoryLoadingLabel => 'Loading your recent insights...';
+  String get homeHistoryLoadingLabel => 'Loading your recent readings...';
 
   @override
-  String get homeHistoryErrorTitle => 'Recent insights are unavailable';
+  String get homeHistoryErrorTitle => 'Your readings are unavailable right now';
 
   @override
   String get homeHistoryErrorBody =>
-      'The placeholder history state could not be prepared. Try reopening the app shell.';
+      'Your recent readings aren’t available right now. Try again in a moment.';
 
   @override
   String get scanPlaceholderTitle => 'New scan';
 
   @override
   String get scanPlaceholderBody =>
-      'The scan input flow will be built in the next block. This route is already wired so home navigation stays stable.';
+      'This is where your new connection scan begins.';
 
   @override
   String get scanScreenTitle => 'New scan';
 
   @override
   String get scanScreenIntro =>
-      'Add the two people involved, then refine the connection with a few optional details.';
+      'Enter both of you and make it clearer what’s really going on.';
 
   @override
   String get scanYourNameLabel => 'Your name';
@@ -88,354 +88,288 @@ class AppLocalizationsEn extends AppLocalizations {
   String get scanOtherBirthdayLabel => 'Other person\'s birthday (optional)';
 
   @override
-  String get scanRelationshipTypeLabel => 'Relationship status';
+  String get scanRelationshipTypeLabel =>
+      'What kind of situation is this for you?';
 
   @override
-  String get scanConcernLabel => 'What is on your mind right now?';
+  String get scanConcernLabel => 'What is weighing on you most right now?';
 
   @override
-  String get scanSettingQuestionsLabel => 'Refine your connection';
+  String get scanSettingQuestionsLabel => 'Make it clearer what’s going on';
 
   @override
   String get scanOptionalSelectionLabel => 'Select if relevant';
 
   @override
-  String get crushContactFrequencyQuestion => 'How much contact is there?';
+  String get crushContactFrequencyQuestion =>
+      'How much real contact do you actually have?';
 
   @override
-  String get crushContactFrequencyNone => 'None';
+  String get crushContactFrequencyNone => 'Basically none';
 
   @override
-  String get crushContactFrequencyOccasional => 'Occasional';
+  String get crushContactFrequencyOccasional => 'Now and then';
 
   @override
-  String get crushContactFrequencyRegular => 'Regular';
+  String get crushContactFrequencyRegular => 'Fairly regular';
 
   @override
   String get crushPersonReactionQuestion =>
-      'How does the person react when you meet?';
+      'When you see each other, how do they react to you?';
 
   @override
-  String get crushPersonReactionNoReaction => 'Barely any reaction';
+  String get crushPersonReactionNoReaction => 'Nothing really stands out';
 
   @override
-  String get crushPersonReactionFriendlyNeutral => 'Friendly but neutral';
+  String get crushPersonReactionFriendlyNeutral =>
+      'Warm, but not in a special way';
 
   @override
   String get crushPersonReactionNoticeablyDifferent =>
-      'Noticeably different than with others';
+      'Different with me than with other people';
 
   @override
-  String get crushSignalClarityQuestion => 'Has the person given any signal?';
+  String get crushSignalClarityQuestion =>
+      'Have they given you anything real to hold onto?';
 
   @override
-  String get crushSignalClarityNothing => 'Nothing noticeable';
+  String get crushSignalClarityNothing => 'Not really';
 
   @override
-  String get crushSignalClarityAmbiguous => 'Ambiguous';
+  String get crushSignalClarityAmbiguous => 'Maybe, but I can\'t trust it';
 
   @override
-  String get crushSignalClarityClearlyPositive => 'Clearly positive';
+  String get crushSignalClarityClearlyPositive => 'Yes, clearly';
 
   @override
-  String get crushBlockadeTypeQuestion => 'What is blocking you right now?';
+  String get crushBlockadeTypeQuestion =>
+      'What is stopping this from becoming real?';
 
   @override
-  String get crushBlockadeTypeBarelyKnow => 'I barely know the person';
+  String get crushBlockadeTypeBarelyKnow => 'We barely know each other yet';
 
   @override
   String get crushBlockadeTypeUnclearStanding =>
-      'I do not know how they feel about me';
+      'I still don\'t know where I stand';
 
   @override
-  String get crushBlockadeTypeSelfHesitation => 'I do not dare to make a move';
+  String get crushBlockadeTypeSelfHesitation => 'I\'m holding myself back';
 
   @override
   String get crushSituationDirectionQuestion =>
-      'How is the situation developing right now?';
+      'If you\'re honest, where is this heading?';
 
   @override
-  String get crushSituationDirectionNotMoving => 'Not moving at all';
+  String get crushSituationDirectionNotMoving => 'Nowhere right now';
 
   @override
-  String get crushSituationDirectionHardToRead => 'Hard to read';
+  String get crushSituationDirectionHardToRead => 'I really can\'t tell';
 
   @override
-  String get crushSituationDirectionSlowlyMoving => 'Slowly moving';
+  String get crushSituationDirectionSlowlyMoving => 'It\'s slowly moving';
 
   @override
   String get talkingStageContactInitiativeQuestion =>
-      'Who usually keeps the contact going?';
+      'Who is really keeping this going?';
 
   @override
   String get talkingStageContactInitiativeMostlyMe => 'Mostly me';
 
   @override
-  String get talkingStageContactInitiativeRoughlyEqual => 'Roughly equal';
+  String get talkingStageContactInitiativeRoughlyEqual => 'About equal';
 
   @override
   String get talkingStageContactInitiativeMostlyThem => 'Mostly them';
 
   @override
   String get talkingStageInterestQualityQuestion =>
-      'How does the interest feel right now?';
+      'How real does the interest feel to you right now?';
 
   @override
-  String get talkingStageInterestQualityReserved => 'Reserved';
+  String get talkingStageInterestQualityReserved => 'Held back';
 
   @override
-  String get talkingStageInterestQualityHardToRead => 'Hard to read';
+  String get talkingStageInterestQualityHardToRead => 'I can\'t really read it';
 
   @override
-  String get talkingStageInterestQualityFeelsGenuine => 'Feels genuine';
+  String get talkingStageInterestQualityFeelsGenuine => 'It feels real';
 
   @override
   String get talkingStageContactConsistencyQuestion =>
-      'How consistent is the contact?';
+      'How steady is the contact really?';
 
   @override
   String get talkingStageContactConsistencyKeepsBreaking =>
-      'It keeps breaking off';
+      'It keeps dropping off';
 
   @override
-  String get talkingStageContactConsistencyComesInWaves => 'It comes in waves';
+  String get talkingStageContactConsistencyComesInWaves => 'It comes and goes';
 
   @override
-  String get talkingStageContactConsistencyStable => 'It feels stable';
+  String get talkingStageContactConsistencyStable => 'It\'s fairly steady';
 
   @override
   String get talkingStageBlockadeQuestion =>
-      'What is blocking this from feeling clearer?';
+      'Why does this still feel so unclear?';
 
   @override
   String get talkingStageBlockadeTooLittleKnowledge =>
-      'We still know too little about each other';
+      'We still don\'t really know each other';
 
   @override
   String get talkingStageBlockadeOneKeepsDistance =>
-      'One of us keeps a distance';
+      'One of us keeps holding back';
 
   @override
   String get talkingStageBlockadeUnclearIfMutual =>
-      'I cannot tell if it is mutual';
+      'I still can\'t tell if it\'s mutual';
 
   @override
   String get talkingStageDirectionQuestion =>
-      'Where is this heading right now?';
+      'Where does this honestly seem to be going?';
 
   @override
-  String get talkingStageDirectionStagnating => 'It is stagnating';
+  String get talkingStageDirectionStagnating => 'It\'s stalling';
 
   @override
-  String get talkingStageDirectionHardToRead => 'Hard to read';
+  String get talkingStageDirectionHardToRead => 'I can\'t read it';
 
   @override
-  String get talkingStageDirectionMovingForward => 'It is moving forward';
+  String get talkingStageDirectionMovingForward => 'It\'s moving forward';
 
   @override
   String get situationshipClarityQuestion =>
-      'How clearly have you defined this connection?';
+      'How clearly have you actually defined this?';
 
   @override
-  String get situationshipClarityNeverSpoken => 'We never spoke about it';
+  String get situationshipClarityNeverSpoken =>
+      'We\'ve never really talked about it';
 
   @override
   String get situationshipClarityHintedNotNamed =>
-      'It has been hinted but never named';
+      'It\'s been hinted at, never named';
 
   @override
-  String get situationshipClarityBothKnow => 'We both know what it is';
+  String get situationshipClarityBothKnow => 'We both know what this is';
 
   @override
   String get situationshipCommitmentAvoidanceQuestion =>
-      'Who is avoiding commitment more?';
+      'Who is really avoiding commitment here?';
 
   @override
   String get situationshipCommitmentAvoidanceThemMore => 'Mostly them';
 
   @override
-  String get situationshipCommitmentAvoidanceBothAvoiding => 'Both of us';
+  String get situationshipCommitmentAvoidanceBothAvoiding =>
+      'Honestly, both of us';
 
   @override
   String get situationshipCommitmentAvoidanceMeMore => 'Mostly me';
 
   @override
   String get situationshipEmotionalBalanceQuestion =>
-      'Who is investing more emotionally?';
+      'Who is more emotionally in this?';
 
   @override
-  String get situationshipEmotionalBalanceIInvestMore => 'I invest more';
+  String get situationshipEmotionalBalanceIInvestMore => 'I am';
 
   @override
-  String get situationshipEmotionalBalanceRoughlyEqual => 'Roughly equal';
+  String get situationshipEmotionalBalanceRoughlyEqual => 'It feels balanced';
 
   @override
-  String get situationshipEmotionalBalanceTheyInvestMore => 'They invest more';
+  String get situationshipEmotionalBalanceTheyInvestMore => 'They are';
 
   @override
   String get situationshipStayReasonQuestion =>
-      'Why are you still staying in this?';
+      'Why are you still holding on to this?';
 
   @override
   String get situationshipStayReasonConnectionFeelsReal =>
-      'Because the connection feels real';
+      'Because it feels real to me';
 
   @override
   String get situationshipStayReasonFearOfLosingIt =>
-      'Because I am afraid of losing it';
+      'Because I\'m scared to lose it';
 
   @override
   String get situationshipStayReasonHopingItSelfResolves =>
-      'Because I hope it will resolve itself';
+      'Because I keep hoping it will sort itself out';
 
   @override
   String get situationshipDirectionQuestion =>
-      'How is the situationship moving right now?';
+      'What is this actually doing right now?';
 
   @override
-  String get situationshipDirectionGoingInCircles =>
-      'It keeps going in circles';
+  String get situationshipDirectionGoingInCircles => 'Going in circles';
 
   @override
-  String get situationshipDirectionHardToGrasp => 'It is hard to grasp';
+  String get situationshipDirectionHardToGrasp => 'Staying hard to hold onto';
 
   @override
-  String get situationshipDirectionSlowlyMoving => 'It is slowly moving';
+  String get situationshipDirectionSlowlyMoving => 'Slowly moving somewhere';
 
   @override
-  String get breakupInitiativeQuestion => 'Who ended the connection?';
-
-  @override
-  String get breakupInitiativeIEndedIt => 'I ended it';
+  String get breakupInitiativeQuestion => 'Who ended it?';
 
   @override
   String get breakupInitiativeMutual => 'It was mutual';
 
   @override
-  String get breakupInitiativeTheyEndedIt => 'They ended it';
+  String get breakupContactQuestion =>
+      'How much contact do you still have now?';
 
   @override
-  String get breakupContactQuestion => 'How much contact is there now?';
+  String get breakupContactNone => 'None at all';
 
   @override
-  String get breakupContactNone => 'None';
+  String get breakupContactSporadic => 'Off and on';
 
   @override
-  String get breakupContactSporadic => 'Sporadic';
+  String get breakupContactRegular => 'Still fairly regular';
 
   @override
-  String get breakupContactRegular => 'Regular';
-
-  @override
-  String get breakupUnresolvedQuestion => 'What still feels unresolved?';
-
-  @override
-  String get breakupUnresolvedNothingReally => 'Nothing really';
-
-  @override
-  String get breakupUnresolvedFeelingsStillThere =>
-      'The feelings are still there';
-
-  @override
-  String get breakupUnresolvedConcreteConflict =>
-      'There is a concrete conflict';
+  String get breakupUnresolvedQuestion =>
+      'What still feels unfinished for you?';
 
   @override
   String get breakupEmotionalStandQuestion =>
-      'Where do you stand emotionally right now?';
+      'Where are you emotionally right now?';
 
   @override
-  String get breakupEmotionalStandMovingOn => 'I am moving on';
+  String get breakupEmotionalStandMovingOn => 'I\'m moving on';
 
   @override
-  String get breakupEmotionalStandBackAndForth => 'Back and forth';
+  String get breakupEmotionalStandBackAndForth => 'I keep going back and forth';
 
   @override
-  String get breakupEmotionalStandWantItBack => 'I want it back';
+  String get breakupEmotionalStandWantItBack => 'I still want it back';
 
   @override
-  String get breakupDirectionQuestion => 'What direction is this taking now?';
-
-  @override
-  String get breakupDirectionBecomingClearer => 'It is becoming clearer';
-
-  @override
-  String get breakupDirectionStaysUnclear => 'It stays unclear';
-
-  @override
-  String get breakupDirectionPullingMeBack => 'It keeps pulling me back';
+  String get breakupDirectionQuestion => 'What is this doing to you right now?';
 
   @override
   String get relationshipChangeQuestion =>
-      'How has the relationship changed lately?';
+      'What has changed most in the relationship lately?';
 
   @override
-  String get relationshipChangeStable => 'It feels stable';
+  String get relationshipChangeStable => 'It still feels stable';
 
   @override
-  String get relationshipChangeDriftedApart => 'We drifted apart';
-
-  @override
-  String get relationshipChangeConcreteTensions =>
-      'There are concrete tensions';
-
-  @override
-  String get relationshipConflictStyleQuestion =>
-      'How do you handle conflict together?';
-
-  @override
-  String get relationshipConflictStyleWeAddressIt => 'We address it';
-
-  @override
-  String get relationshipConflictStyleWeAvoidIt => 'We avoid it';
-
-  @override
-  String get relationshipConflictStyleEscalatesOrLingers =>
-      'It escalates or lingers';
-
-  @override
-  String get relationshipEmotionalClosenessQuestion =>
-      'How emotionally close do you feel?';
-
-  @override
-  String get relationshipEmotionalClosenessCloseAndConnected =>
-      'Close and connected';
-
-  @override
-  String get relationshipEmotionalClosenessFluctuating => 'Fluctuating';
-
-  @override
-  String get relationshipEmotionalClosenessClearlyDistant => 'Clearly distant';
+  String get relationshipChangeDriftedApart => 'We\'ve been drifting apart';
 
   @override
   String get relationshipDoubtQuestion =>
-      'What best describes your current doubt?';
-
-  @override
-  String get relationshipDoubtSameDirection =>
-      'We still want the same direction';
-
-  @override
-  String get relationshipDoubtOneHasChanged => 'One of us has changed';
-
-  @override
-  String get relationshipDoubtFoundationHolding => 'The foundation still holds';
+      'What is your real doubt about this relationship?';
 
   @override
   String get relationshipDirectionQuestion =>
-      'Where is the relationship heading?';
+      'If nothing changes, where does this seem to be going?';
 
   @override
-  String get relationshipDirectionWorkingOnIt => 'We are working on it';
+  String get relationshipDirectionWorkingOnIt => 'We\'re still working on it';
 
   @override
-  String get relationshipDirectionHardToRead => 'Hard to read';
-
-  @override
-  String get relationshipDirectionSlowlyDrifting => 'It is slowly drifting';
-
-  @override
-  String get scanSubmitLabel => 'Generate insight';
+  String get scanSubmitLabel => 'See it clearly';
 
   @override
   String get scanRequiredNameError => 'Please enter a name.';
@@ -454,16 +388,17 @@ class AppLocalizationsEn extends AppLocalizations {
       'Start a scan first so the current teaser flow has something to show.';
 
   @override
-  String get resultsHeadlineCardLabel => 'Current connection read';
+  String get resultsHeadlineCardLabel => 'What’s going on here';
 
   @override
-  String get resultsTensionCardTitle => 'What feels tense';
+  String get resultsTensionCardTitle => 'This is where it gets difficult';
 
   @override
-  String get resultsPotentialCardTitle => 'What still has pull';
+  String get resultsPotentialCardTitle =>
+      'What still pulls you toward each other';
 
   @override
-  String get resultsLockedPreviewTitle => 'What unlocks next';
+  String get resultsLockedPreviewTitle => 'What you’re not seeing yet';
 
   @override
   String get resultsPreviewItemCoreDynamic =>
@@ -478,10 +413,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'Timing, outlook, and practical guidance';
 
   @override
-  String get resultsUnlockCta => 'Unlock full insight';
+  String get resultsUnlockCta => 'See the full picture';
 
   @override
-  String get premiumReportTitle => 'Premium insight';
+  String get premiumReportTitle => 'What’s really behind this';
 
   @override
   String get premiumReportMissingTitle => 'No premium report is ready';
@@ -491,15 +426,14 @@ class AppLocalizationsEn extends AppLocalizations {
       'Complete the unlock flow first so the premium report has content to show.';
 
   @override
-  String get paywallTitle => 'Unlock insight';
+  String get paywallTitle => 'Unlock reading';
 
   @override
-  String get paywallHeadline =>
-      'See where real attraction ends and emotional imbalance begins.';
+  String get paywallHeadline => 'You can feel there’s more here.';
 
   @override
   String get paywallBody =>
-      'This shell keeps the paywall entry clean while billing stays out of scope for this block.';
+      'See what’s really behind this, what throws it off, and what matters next.';
 
   @override
   String paywallRelevanceText(Object personA, Object personB) {
@@ -507,17 +441,17 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get paywallSingleUnlockTitle => 'Single insight unlock';
+  String get paywallSingleUnlockTitle => 'Unlock this reading';
 
   @override
   String get paywallSingleUnlockSubtitle =>
       'Best if you only want this one relationship read right now.';
 
   @override
-  String get paywallSingleUnlockLabel => 'Unlock this insight';
+  String get paywallSingleUnlockLabel => 'See the full picture';
 
   @override
-  String get paywallSubscriptionTitle => 'Unlimited relationship insights';
+  String get paywallSubscriptionTitle => 'Unlimited readings';
 
   @override
   String get paywallSubscriptionSubtitle =>
@@ -527,7 +461,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get paywallSubscriptionPeriodLabel => 'per month';
 
   @override
-  String get paywallUnlimitedLabel => 'Get unlimited insights';
+  String get paywallUnlimitedLabel => 'Get clarity without limits';
 
   @override
   String get paywallRecommendedBadge => 'Recommended';
@@ -539,7 +473,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get paywallRestoreInProgressLabel => 'Restoring purchases...';
 
   @override
-  String get relationshipTypeTalkingStage => 'Talking stage';
+  String get relationshipTypeTalkingStage => 'Getting to know each other';
 
   @override
   String get relationshipTypeSituationship => 'Situationship';
@@ -560,31 +494,101 @@ class AppLocalizationsEn extends AppLocalizations {
   String get relationshipTypeUndefined => 'Undefined';
 
   @override
-  String get concernTrust => 'Trust';
+  String get concernTrust => 'I don\'t know if I can trust this';
 
   @override
-  String get concernMixedSignals => 'Mixed signals';
+  String get concernMixedSignals => 'The signals keep changing';
 
   @override
-  String get concernFuturePotential => 'Future';
+  String get concernFuturePotential => 'I need to know if this has a future';
 
   @override
-  String get concernCommitment => 'Commitment';
+  String get concernCommitment => 'I want clarity on commitment';
 
   @override
-  String get concernEmotionalDistance => 'Emotional distance';
+  String get concernEmotionalDistance => 'Something feels emotionally off';
 
   @override
-  String get concernReunion => 'Reunion';
+  String get concernReunion => 'I can\'t let go / I want another chance';
 
   @override
-  String get concernRedFlags => 'Red flags';
+  String get concernRedFlags => 'I\'m worried I\'m missing something';
 
   @override
-  String get concernGeneral => 'General';
+  String get concernGeneral => 'I just need clarity';
 
   @override
-  String get placeholderLabel => 'Placeholder route';
+  String get breakupInitiativeMe => 'I did';
+
+  @override
+  String get breakupInitiativeThem => 'They did';
+
+  @override
+  String get breakupUnresolvedNothing => 'Honestly, not much';
+
+  @override
+  String get breakupUnresolvedFeelings => 'The feelings are still there';
+
+  @override
+  String get breakupUnresolvedConflict => 'There\'s still a real conflict';
+
+  @override
+  String get breakupDirectionClearing => 'It\'s becoming clearer';
+
+  @override
+  String get breakupDirectionUnclear => 'It\'s still unresolved';
+
+  @override
+  String get breakupDirectionPulling => 'It keeps pulling me back in';
+
+  @override
+  String get relationshipChangeTensions => 'The tension feels real now';
+
+  @override
+  String get relationshipConflictQuestion =>
+      'What usually happens when something is wrong?';
+
+  @override
+  String get relationshipConflictAddress => 'We talk about it';
+
+  @override
+  String get relationshipConflictAvoid => 'We avoid it';
+
+  @override
+  String get relationshipConflictEscalate =>
+      'It escalates or never really goes away';
+
+  @override
+  String get relationshipClosenessQuestion =>
+      'How close do you actually feel right now?';
+
+  @override
+  String get relationshipClosenessClose => 'Close and connected';
+
+  @override
+  String get relationshipClosenessFluctuating => 'It keeps shifting';
+
+  @override
+  String get relationshipClosenessDistant => 'Clearly distant';
+
+  @override
+  String get relationshipDoubtAligned => 'I think we still want the same thing';
+
+  @override
+  String get relationshipDoubtChanged => 'I feel like one of us has changed';
+
+  @override
+  String get relationshipDoubtFoundation =>
+      'I think the foundation is still there';
+
+  @override
+  String get relationshipDirectionUnclear => 'I really can\'t tell';
+
+  @override
+  String get relationshipDirectionDrifting => 'It feels like it\'s drifting';
+
+  @override
+  String get placeholderLabel => 'Not yet available';
 
   @override
   String get onboardingStepOne => 'Step 1 of 3';
@@ -596,18 +600,19 @@ class AppLocalizationsEn extends AppLocalizations {
   String get onboardingStepThree => 'Step 3 of 3';
 
   @override
-  String get onboardingIntroTitle => 'Relationship clarity, without the noise.';
+  String get onboardingIntroTitle =>
+      'See faster where you really stand with this person.';
 
   @override
   String get onboardingIntroBody =>
-      'Get a focused relationship reading that feels personal, emotionally sharp, and easy to revisit.';
+      'Understand faster why you keep thinking about this person and where things are getting difficult.';
 
   @override
   String get onboardingIntroCardOneTitle => 'Personalized connection scans';
 
   @override
   String get onboardingIntroCardOneBody =>
-      'Start with two names and get a clean, guided reading instead of a generic horoscope feed.';
+      'Start with two names and get a clear, guided reading instead of a generic horoscope feed.';
 
   @override
   String get onboardingIntroCardTwoTitle => 'Emotional clarity first';
@@ -627,15 +632,15 @@ class AppLocalizationsEn extends AppLocalizations {
   String get continueLabel => 'Continue';
 
   @override
-  String get disclaimerTitle => 'Entertainment and self-reflection';
+  String get disclaimerTitle => 'Clarity, not false certainty.';
 
   @override
   String get disclaimerBody =>
-      'This app is intended for entertainment and self-reflection. It does not replace professional psychological, medical, or legal advice.';
+      'This app helps you make sense of your situation, but it does not replace professional psychological, medical, or legal advice.';
 
   @override
   String get disclaimerCheckboxLabel =>
-      'I understand that this app is for entertainment and self-reflection.';
+      'I understand that this app is for self-reflection and does not replace professional advice.';
 
   @override
   String get disclaimerCheckboxHint =>
@@ -669,15 +674,17 @@ class AppLocalizationsEn extends AppLocalizations {
   String get settingsTitle => 'Settings';
 
   @override
-  String get settingsBody =>
-      'Language switching is wired at app level in this baseline.';
+  String get settingsBody => 'Choose the app language here.';
+
+  @override
+  String get settingsResetOnboardingLabel => 'Reset onboarding for testing';
 
   @override
   String get legalTitle => 'Legal';
 
   @override
   String get legalBody =>
-      'Legal, support, and restore placeholders will stay simple until later blocks.';
+      'Find legal information, support, and purchase restore here.';
 
   @override
   String get selectGerman => 'Deutsch';

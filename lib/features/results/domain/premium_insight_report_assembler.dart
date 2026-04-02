@@ -8,6 +8,7 @@ import 'premium_sections/guidance_summary_generator.dart';
 import 'premium_sections/hidden_imbalance_generator.dart';
 import 'premium_sections/timing_outlook_generator.dart';
 import 'signal_profile.dart';
+import 'text/app_language.dart';
 
 class PremiumInsightReportAssembler {
   const PremiumInsightReportAssembler({
@@ -36,42 +37,44 @@ class PremiumInsightReportAssembler {
     required SignalProfile profile,
     required String languageCode,
   }) {
+    final language = appLanguageFromCode(languageCode);
+
     return PremiumInsightReport(
       generatorVersion: insightGeneratorVersion,
       coreDynamic: _coreDynamicGenerator.generate(
         input: input,
         profile: profile,
-        languageCode: languageCode,
+        language: language,
       ),
       attractionGlue: _attractionGlueGenerator.generate(
         input: input,
         profile: profile,
-        languageCode: languageCode,
+        language: language,
       ),
       friction: _frictionGenerator.generate(
         input: input,
         profile: profile,
-        languageCode: languageCode,
+        language: language,
       ),
       hiddenImbalance: _hiddenImbalanceGenerator.generate(
         input: input,
         profile: profile,
-        languageCode: languageCode,
+        language: language,
       ),
       timingOutlook: _timingOutlookGenerator.generate(
         input: input,
         profile: profile,
-        languageCode: languageCode,
+        language: language,
       ),
       guidance: _guidanceSummaryGenerator.generateGuidance(
         input: input,
         profile: profile,
-        languageCode: languageCode,
+        language: language,
       ),
       redGreenSummary: _guidanceSummaryGenerator.generateRedGreenSummary(
         input: input,
         profile: profile,
-        languageCode: languageCode,
+        language: language,
       ),
     );
   }

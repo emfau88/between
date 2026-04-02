@@ -26,6 +26,7 @@ class ScannerDateField extends StatelessWidget {
     final formattedValue = value == null
         ? null
         : DateFormat.yMMMd(localeName).format(value!);
+    final textTheme = Theme.of(context).textTheme;
 
     return Card(
       color: Colors.transparent,
@@ -40,9 +41,24 @@ class ScannerDateField extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text(label, style: Theme.of(context).textTheme.titleLarge),
-            const SizedBox(height: 8),
-            Text(formattedValue ?? label),
+            Text(
+              label,
+              style: const TextStyle(
+                fontSize: 16,
+                fontWeight: FontWeight.w600,
+                height: 1.25,
+                color: AppColors.textPrimary,
+              ),
+            ),
+            const SizedBox(height: 10),
+            Text(
+              formattedValue ?? label,
+              style: textTheme.bodyMedium?.copyWith(
+                color: formattedValue == null
+                    ? AppColors.textMuted
+                    : AppColors.textPrimary,
+              ),
+            ),
             const SizedBox(height: 12),
             Wrap(
               spacing: 12,

@@ -83,9 +83,9 @@ void main() {
     await tester.pumpAndSettle();
 
     await tester.ensureVisible(
-      find.widgetWithText(FilledButton, 'Unlock full reading').last,
+      find.widgetWithText(FilledButton, 'See the full picture').last,
     );
-    await tester.tap(find.widgetWithText(FilledButton, 'Unlock full reading').last);
+    await tester.tap(find.widgetWithText(FilledButton, 'See the full picture').last);
     await tester.pumpAndSettle();
 
     expect(analytics.events, contains(AnalyticsEvent.teaserUnlockTapped));

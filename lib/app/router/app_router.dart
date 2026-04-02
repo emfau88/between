@@ -41,6 +41,19 @@ final appRouterProvider = Provider<GoRouter>((ref) {
         }
       }
 
+      if (onboardingGateStep == OnboardingGateStep.completionRequired) {
+        if (location == AppRoute.startup.path ||
+            location == AppRoute.onboardingIntro.path ||
+            location == AppRoute.home.path ||
+            location == AppRoute.scan.path ||
+            location == AppRoute.results.path ||
+            location == AppRoute.paywall.path ||
+            location == AppRoute.premiumReport.path ||
+            location == AppRoute.settings.path) {
+          return AppRoute.disclaimer.path;
+        }
+      }
+
       if (onboardingGateStep == OnboardingGateStep.complete &&
           onboardingOnlyLocations.contains(location)) {
         return AppRoute.home.path;

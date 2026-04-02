@@ -7,8 +7,8 @@ import 'insight_teaser.dart';
 import 'locked_teaser_items_generator.dart';
 import 'signal_profile.dart';
 import 'teaser_line_generators.dart';
-import 'teaser_templates/insight_teaser_templates_de.dart';
-import 'teaser_templates/insight_teaser_templates_en.dart';
+import 'text/app_language.dart';
+import 'text/deterministic_template_library.dart';
 
 class InsightTeaserAssembler {
   const InsightTeaserAssembler(this._lineGenerators, this._lockedItemsGenerator);
@@ -21,12 +21,11 @@ class InsightTeaserAssembler {
     required ScanInput input,
     required SignalProfile profile,
   }) {
-    final languageCode = locale.languageCode.toLowerCase() == 'de'
-        ? 'de'
-        : 'en';
-    final headlineTemplates = languageCode == 'de'
-        ? insightTeaserHeadlineTemplatesDe
-        : insightTeaserHeadlineTemplatesEn;
+    final language = appLanguageFromLocale(locale);
+    final headlineTemplates = _headlineTemplates(
+      relationshipType: input.relationshipType,
+      language: language,
+    );
     final variantIndex = _variantIndex(
       profile.seed,
       input.personAName,
@@ -37,23 +36,23 @@ class InsightTeaserAssembler {
       generatorVersion: insightGeneratorVersion,
       headline: headlineTemplates[variantIndex % headlineTemplates.length],
       tensionLine: _lineGenerators.tensionLine(
+        input: input,
         profile: profile,
-        languageCode: languageCode,
-        relationshipType: input.relationshipType,
+        language: language,
       ),
       potentialLine: _lineGenerators.potentialLine(
+        input: input,
         profile: profile,
-        languageCode: languageCode,
-        relationshipType: input.relationshipType,
+        language: language,
       ),
       lockedHook: _lineGenerators.lockedHook(
+        input: input,
         profile: profile,
-        languageCode: languageCode,
-        relationshipType: input.relationshipType,
+        language: language,
       ),
       lockedItems: _lockedItemsGenerator.generate(
         profile: profile,
-        languageCode: languageCode,
+        language: language,
         relationshipType: input.relationshipType ?? RelationshipType.undefined,
       ),
     );
@@ -61,5 +60,24 @@ class InsightTeaserAssembler {
 
   int _variantIndex(int seed, String personAName, String personBName) {
     return seed + personAName.length + (personBName.length * 3);
+  }
+
+  List<String> _headlineTemplates({
+    required RelationshipType? relationshipType,
+    required AppLanguage language,
+  }) {
+    switch (relationshipType) {
+      case RelationshipType.crush:
+        return DeterministicTemplateLibrary.crushTeaserHeadlines[language]!;
+      case RelationshipType.breakupEx:
+        return DeterministicTemplateLibrary.breakupTeaserHeadlines[language]!;
+      case RelationshipType.dating:
+      case RelationshipType.talkingStage:
+      case RelationshipType.situationship:
+      case RelationshipType.relationship:
+      case RelationshipType.undefined:
+      case null:
+        return DeterministicTemplateLibrary.teaserHeadlines[language]!;
+    }
   }
 }

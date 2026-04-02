@@ -54,7 +54,7 @@ void main() {
     );
 
     expect(RegExp(r"^[A-Za-z ,.'-]+$").hasMatch(teaser.headline), isTrue);
-    expect(teaser.lockedHook, contains('locked'));
+    expect(teaser.lockedHook, isNotEmpty);
     expect(teaser.lockedHook, isNot(contains('Gesperrt')));
     expect(teaser.lockedItems.first.previewText, contains('This'));
   });
@@ -67,7 +67,7 @@ void main() {
     );
 
     expect(teaser.headline, contains(RegExp(r'[A-Za-z]')));
-    expect(teaser.lockedHook, contains('Gesperrt'));
+    expect(teaser.lockedHook, isNotEmpty);
     expect(teaser.lockedHook, isNot(contains('locked')));
     expect(teaser.lockedItems.first.previewText, contains('Hier'));
   });

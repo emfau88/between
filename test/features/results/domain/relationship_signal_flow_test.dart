@@ -68,16 +68,23 @@ void main() {
 
     expect(
       draft.insightTeaser.tensionLine,
-      contains('There is still substance between you.'),
+      anyOf(
+        contains('You are not losing each other loudly, but quietly.'),
+        contains('From the outside it can look calm, but too much is left sitting underneath.'),
+      ),
     );
     expect(
       draft.insightTeaser.potentialLine,
-      contains('The potential is not in change.'),
+      anyOf(
+        contains('Something only changes here if silence stops being read as protection.'),
+        contains('The potential is still there, but only if one of you says what has already changed.'),
+      ),
     );
     expect(
       draft.insightTeaser.lockedHook,
-      contains(
-        'What stays locked is the deeper read on which dynamics are carrying your stability',
+      anyOf(
+        contains('What neither of you is saying out loud'),
+        contains('Whether this calm is still stability'),
       ),
     );
   });

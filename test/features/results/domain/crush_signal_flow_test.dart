@@ -64,15 +64,24 @@ void main() {
 
     expect(
       draft.insightTeaser.tensionLine,
-      contains('Diese Verbindung existiert noch fast nur in dir.'),
+      anyOf(
+        contains('Diese Verbindung existiert noch fast nur in dir.'),
+        contains('Mal kommt etwas auf dich zu, dann wieder gar nichts.'),
+      ),
     );
     expect(
       draft.insightTeaser.potentialLine,
-      contains('Das Potenzial liegt hier noch nicht in einem grossen Zeichen'),
+      anyOf(
+        contains('Wenn hier ueberhaupt etwas entsteht, dann nicht durch weiteres Nachdenken'),
+        contains('Mehr Oberflaeche wuerde schneller zeigen, woran du bist.'),
+      ),
     );
     expect(
       draft.insightTeaser.lockedHook,
-      contains('Im gesperrten Teil liegt die genaue Lesart'),
+      anyOf(
+        contains('Ob diese Signale wirklich auf dich gerichtet sind'),
+        contains('Was an diesem Verhalten wirklich Gegenseitigkeit ist'),
+      ),
     );
   });
 
@@ -109,7 +118,10 @@ void main() {
 
       expect(
         draft.insightTeaser.tensionLine,
-        contains('Anziehung in Gedanken'),
+        anyOf(
+          contains('Diese Verbindung existiert noch fast nur in dir.'),
+          contains('Mal kommt etwas auf dich zu, dann wieder gar nichts.'),
+        ),
       );
       expect(
         draft.insightTeaser.tensionLine,

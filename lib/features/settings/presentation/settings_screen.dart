@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -5,8 +6,10 @@ import 'package:go_router/go_router.dart';
 import '../../../app/l10n/app_localizations.dart';
 import '../../../app/locale/app_locale_controller.dart';
 import '../../../app/router/app_router.dart';
+import '../../../app/startup/startup_flow.dart';
 import '../../../shared/widgets/app_scaffold.dart';
 import '../../../shared/widgets/primary_button.dart';
+import '../domain/settings_repository_provider.dart';
 
 class SettingsScreen extends ConsumerWidget {
   const SettingsScreen({super.key});
@@ -50,6 +53,26 @@ class SettingsScreen extends ConsumerWidget {
             label: l10n.legalTitle,
             onPressed: () => context.goNamed(AppRoute.legal.name),
           ),
+          if (kDebugMode) ...[
+            const SizedBox(height: 16),
+            Align(
+              alignment: Alignment.centerLeft,
+              child: TextButton(
+                onPressed: () async {
+                  await ref
+                      .read(settingsRepositoryProvider)
+                      .resetOnboardingForTesting();
+                  ref.invalidate(disclaimerAcceptanceProvider);
+                  ref.invalidate(onboardingCompletionProvider);
+
+                  if (context.mounted) {
+                    context.goNamed(AppRoute.onboardingIntro.name);
+                  }
+                },
+                child: Text(l10n.settingsResetOnboardingLabel),
+              ),
+            ),
+          ],
         ],
       ),
     );

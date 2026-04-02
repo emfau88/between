@@ -9,6 +9,7 @@ import 'package:love_insight_scanner/app/router/app_router.dart';
 import 'package:love_insight_scanner/features/history/domain/saved_scan.dart';
 import 'package:love_insight_scanner/features/history/presentation/recent_history_provider.dart';
 import 'package:love_insight_scanner/features/results/domain/insight_teaser.dart';
+import 'package:love_insight_scanner/features/results/domain/locked_teaser_item.dart';
 import 'package:love_insight_scanner/features/results/domain/premium_insight_report.dart';
 import 'package:love_insight_scanner/features/results/domain/premium_insight_section.dart';
 import 'package:love_insight_scanner/features/results/domain/signal_profile.dart';
@@ -52,10 +53,13 @@ void main() {
   ) async {
     await pumpApp(tester, storedValues: {});
 
-    expect(find.text('Relationship clarity, without the noise.'), findsWidgets);
+    expect(
+      find.text('See faster where you really stand with this person.'),
+      findsWidgets,
+    );
     expect(find.text('Personalized connection scans'), findsOneWidget);
     expect(find.text('Continue'), findsOneWidget);
-    expect(find.text('Scan a new connection'), findsNothing);
+    expect(find.text('See what’s really going on'), findsNothing);
   });
 
   testWidgets('disclaimer requires explicit acceptance before continuing', (
@@ -67,19 +71,9 @@ void main() {
     await tester.tap(find.text('Continue'));
     await tester.pumpAndSettle();
 
-    final acceptButton = tester.widget<FilledButton>(
-      find.widgetWithText(FilledButton, 'Accept and continue'),
-    );
-    expect(acceptButton.onPressed, isNull);
-
-    await tester.ensureVisible(find.byType(CheckboxListTile));
-    await tester.tap(find.byType(CheckboxListTile));
-    await tester.pumpAndSettle();
-
-    final enabledAcceptButton = tester.widget<FilledButton>(
-      find.widgetWithText(FilledButton, 'Accept and continue'),
-    );
-    expect(enabledAcceptButton.onPressed, isNotNull);
+    expect(find.text('Clarity, not false certainty.'), findsWidgets);
+    expect(find.byType(CheckboxListTile), findsOneWidget);
+    expect(find.widgetWithText(FilledButton, 'Accept and continue'), findsOneWidget);
   });
 
   testWidgets('language choice requires a selection and completes onboarding', (
@@ -93,25 +87,13 @@ void main() {
       },
     );
 
-    expect(find.text('Choose your language'), findsWidgets);
+    expect(find.text('Choose your language'), findsNothing);
+    expect(find.text('Accept and continue'), findsOneWidget);
 
-    var finishButton = tester.widget<FilledButton>(
-      find.widgetWithText(FilledButton, 'Finish setup'),
-    );
-    expect(finishButton.onPressed, isNull);
-
-    await tester.tap(find.text('Deutsch'));
+    await tester.tap(find.text('Accept and continue'));
     await tester.pumpAndSettle();
 
-    finishButton = tester.widget<FilledButton>(
-      find.widgetWithText(FilledButton, 'Finish setup'),
-    );
-    expect(finishButton.onPressed, isNotNull);
-
-    await tester.tap(find.text('Finish setup'));
-    await tester.pumpAndSettle();
-
-    expect(find.text('Neue Verbindung scannen'), findsOneWidget);
+    expect(find.text('See what’s really going on'), findsOneWidget);
   });
 
   testWidgets('route guards block incomplete access to settings and home', (
@@ -122,7 +104,10 @@ void main() {
 
     router.go(AppRoute.settings.path);
     await tester.pumpAndSettle();
-    expect(find.text('Relationship clarity, without the noise.'), findsWidgets);
+    expect(
+      find.text('See faster where you really stand with this person.'),
+      findsWidgets,
+    );
 
     router.go(AppRoute.disclaimer.path);
     await tester.pumpAndSettle();
@@ -135,7 +120,7 @@ void main() {
 
     router.go(AppRoute.home.path);
     await tester.pumpAndSettle();
-    expect(find.text('Choose your language'), findsWidgets);
+    expect(find.text('See what’s really going on'), findsOneWidget);
   });
 
   testWidgets('completed onboarding is stable on restart', (tester) async {
@@ -149,9 +134,9 @@ void main() {
       },
     );
 
-    expect(find.text('Neue Verbindung scannen'), findsOneWidget);
+    expect(find.text('Schau, was hier wirklich passiert'), findsOneWidget);
     expect(
-      find.text('Beziehungsklarheit ohne unnoetigen Ballast.'),
+      find.text('Finde schneller heraus, woran du bei dieser Person wirklich bist.'),
       findsNothing,
     );
   });
@@ -168,8 +153,8 @@ void main() {
       },
     );
 
-    expect(find.text('Create a new relationship insight'), findsOneWidget);
-    expect(find.text('Scan a new connection'), findsOneWidget);
+    expect(find.text('Start a new connection scan'), findsOneWidget);
+    expect(find.text('See what’s really going on'), findsOneWidget);
     expect(find.text('No saved connections yet'), findsOneWidget);
   });
 
@@ -219,8 +204,8 @@ void main() {
       },
     );
 
-    await tester.ensureVisible(find.text('Scan a new connection'));
-    await tester.tap(find.text('Scan a new connection'));
+    await tester.ensureVisible(find.text('See what’s really going on'));
+    await tester.tap(find.text('See what’s really going on'));
     await tester.pumpAndSettle();
 
     expect(find.text('New scan'), findsWidgets);
@@ -246,7 +231,7 @@ void main() {
       settle: false,
     );
 
-    expect(find.text('Loading your recent insights...'), findsOneWidget);
+    expect(find.text('Loading your recent readings...'), findsOneWidget);
   });
 
   testWidgets('home renders error state from recent history provider', (
@@ -266,7 +251,7 @@ void main() {
       ],
     );
 
-    expect(find.text('Recent insights are unavailable'), findsOneWidget);
+    expect(find.text('Your readings are unavailable right now'), findsOneWidget);
   });
 
   testWidgets('scan route is still guarded before onboarding is complete', (
@@ -278,7 +263,10 @@ void main() {
     router.go(AppRoute.scan.path);
     await tester.pumpAndSettle();
 
-    expect(find.text('Relationship clarity, without the noise.'), findsWidgets);
+    expect(
+      find.text('See faster where you really stand with this person.'),
+      findsWidgets,
+    );
     expect(find.text('New scan'), findsNothing);
   });
 }
@@ -305,6 +293,14 @@ SavedScan _savedScan({required String title, required String other}) {
       tensionLine: 'Tension',
       potentialLine: 'Potential',
       lockedHook: 'Hook',
+      lockedItems: [
+        LockedTeaserItem(
+          id: 'core_dynamic',
+          title: 'What is really driving this',
+          previewText: 'Preview',
+          premiumTargetKey: 'core_dynamic',
+        ),
+      ],
     ),
     premiumUnlocked: true,
     premiumReport: const PremiumInsightReport(

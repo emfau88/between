@@ -7,6 +7,8 @@ abstract interface class SettingsRepository {
 
   Future<void> acceptCurrentDisclaimer();
 
+  Future<void> resetOnboardingForTesting();
+
   bool loadOnboardingCompleted();
 
   Future<void> saveOnboardingCompleted(bool completed);

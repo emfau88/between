@@ -35,8 +35,8 @@ void main() {
     await tester.pumpAndSettle();
 
     final homeCta = localeCode == 'de'
-        ? 'Neue Verbindung scannen'
-        : 'Scan a new connection';
+        ? 'Schau, was hier wirklich passiert'
+        : 'See what’s really going on';
 
     await tester.ensureVisible(find.text(homeCta));
     await tester.tap(find.text(homeCta));
@@ -50,8 +50,8 @@ void main() {
   ) async {
     await pumpScannerApp(tester);
 
-    await tester.ensureVisible(find.text('Generate insight'));
-    await tester.tap(find.text('Generate insight'));
+    await tester.ensureVisible(find.text('See it clearly'));
+    await tester.tap(find.text('See it clearly'));
     await tester.pumpAndSettle();
 
     expect(find.text('Please enter a name.'), findsNWidgets(2));
@@ -62,8 +62,8 @@ void main() {
   ) async {
     await pumpScannerApp(tester);
 
-    await tester.ensureVisible(find.text('Generate insight'));
-    await tester.tap(find.text('Generate insight'));
+    await tester.ensureVisible(find.text('See it clearly'));
+    await tester.tap(find.text('See it clearly'));
     await tester.pumpAndSettle();
 
     await tester.enterText(find.byType(TextField).at(0), '  Ana  ');
@@ -78,20 +78,16 @@ void main() {
   ) async {
     await pumpScannerApp(tester);
 
-    await tester.ensureVisible(find.text('Relationship status'));
-    await tester.tap(find.byIcon(Icons.arrow_drop_down).at(0));
-    await tester.pumpAndSettle();
+    await tester.ensureVisible(find.text('What kind of situation is this for you?'));
     await tester.tap(find.text('Situationship').last);
     await tester.pumpAndSettle();
 
-    await tester.ensureVisible(find.text('What is on your mind right now?'));
-    await tester.tap(find.byIcon(Icons.arrow_drop_down).at(1));
-    await tester.pumpAndSettle();
-    await tester.tap(find.text('Mixed signals').last);
+    await tester.ensureVisible(find.text('What is weighing on you most right now?'));
+    await tester.tap(find.text('The signals keep changing').last);
     await tester.pumpAndSettle();
 
     expect(find.text('Situationship'), findsOneWidget);
-    expect(find.text('Mixed signals'), findsOneWidget);
+    expect(find.text('The signals keep changing'), findsOneWidget);
   });
 
   testWidgets('crush questions show only for crush relationship type', (
@@ -99,33 +95,29 @@ void main() {
   ) async {
     await pumpScannerApp(tester);
 
-    expect(find.text('How much contact is there?'), findsNothing);
+    expect(find.text('How much real contact do you actually have?'), findsNothing);
 
-    await tester.ensureVisible(find.text('Relationship status'));
-    await tester.tap(find.byIcon(Icons.arrow_drop_down).at(0));
-    await tester.pumpAndSettle();
+    await tester.ensureVisible(find.text('What kind of situation is this for you?'));
     await tester.tap(find.text('Crush').last);
     await tester.pumpAndSettle();
 
-    expect(find.text('How much contact is there?'), findsOneWidget);
+    expect(find.text('How much real contact do you actually have?'), findsOneWidget);
     expect(
-      find.text('How does the person react when you meet?'),
+      find.text('When you see each other, how do they react to you?'),
       findsOneWidget,
     );
-    expect(find.text('Has the person given any signal?'), findsOneWidget);
-    expect(find.text('What is blocking you right now?'), findsOneWidget);
+    expect(find.text('Have they given you anything real to hold onto?'), findsOneWidget);
+    expect(find.text('What is stopping this from becoming real?'), findsOneWidget);
     expect(
-      find.text('How is the situation developing right now?'),
+      find.text("If you're honest, where is this heading?"),
       findsOneWidget,
     );
 
-    await tester.ensureVisible(find.text('Relationship status'));
-    await tester.tap(find.byIcon(Icons.arrow_drop_down).at(0));
-    await tester.pumpAndSettle();
+    await tester.ensureVisible(find.text('What kind of situation is this for you?'));
     await tester.tap(find.text('Dating').last);
     await tester.pumpAndSettle();
 
-    expect(find.text('How much contact is there?'), findsNothing);
+    expect(find.text('How much real contact do you actually have?'), findsNothing);
   });
 
   testWidgets('optional birthday controls render without blocking the form', (
@@ -138,8 +130,8 @@ void main() {
 
     await tester.enterText(find.byType(TextField).at(0), 'Ana');
     await tester.enterText(find.byType(TextField).at(1), 'Ben');
-    await tester.ensureVisible(find.text('Generate insight'));
-    await tester.tap(find.text('Generate insight'));
+    await tester.ensureVisible(find.text('See it clearly'));
+    await tester.tap(find.text('See it clearly'));
     await tester.pumpAndSettle();
 
     expect(find.text('Please enter a name.'), findsNothing);
@@ -150,15 +142,15 @@ void main() {
 
     await tester.enterText(find.byType(TextField).at(0), 'Anna');
     await tester.enterText(find.byType(TextField).at(1), 'Ben');
-    await tester.ensureVisible(find.text('Generate insight'));
-    await tester.tap(find.text('Generate insight'));
+    await tester.ensureVisible(find.text('See it clearly'));
+    await tester.tap(find.text('See it clearly'));
     await tester.pumpAndSettle();
 
     expect(find.text('Your teaser'), findsOneWidget);
-    expect(find.text('What feels tense'), findsOneWidget);
-    expect(find.text('What still has pull'), findsOneWidget);
-    expect(find.text('What unlocks next'), findsOneWidget);
-    expect(find.text('Generate insight'), findsNothing);
+    expect(find.text('This is where it gets difficult'), findsOneWidget);
+    expect(find.text('What still pulls you toward each other'), findsOneWidget);
+    expect(find.text('What you’re not seeing yet'), findsOneWidget);
+    expect(find.text('See it clearly'), findsNothing);
   });
 
   testWidgets('unlock cta reaches paywall route and tracks analytics', (
@@ -168,23 +160,23 @@ void main() {
 
     await tester.enterText(find.byType(TextField).at(0), 'Anna');
     await tester.enterText(find.byType(TextField).at(1), 'Ben');
-    await tester.ensureVisible(find.text('Generate insight'));
-    await tester.tap(find.text('Generate insight'));
+    await tester.ensureVisible(find.text('See it clearly'));
+    await tester.tap(find.text('See it clearly'));
     await tester.pumpAndSettle();
 
     expect(analytics.events, contains(AnalyticsEvent.teaserViewed));
 
-    await tester.ensureVisible(find.text('Unlock full insight'));
-    await tester.tap(find.text('Unlock full insight'));
+    await tester.ensureVisible(find.text('See the full picture'));
+    await tester.tap(find.text('See the full picture'));
     await tester.pumpAndSettle();
 
     expect(analytics.events, contains(AnalyticsEvent.teaserUnlockTapped));
-    expect(find.text('Unlock insight'), findsOneWidget);
-    expect(find.text('Single insight unlock'), findsOneWidget);
-    expect(find.text('Unlimited relationship insights'), findsOneWidget);
+    expect(find.text('Unlock reading'), findsOneWidget);
+    expect(find.text('Unlock this reading'), findsOneWidget);
+    expect(find.text('Unlimited readings'), findsOneWidget);
     expect(find.text('Recommended'), findsOneWidget);
     expect(find.text('Restore purchases'), findsOneWidget);
-    expect(find.text('Get unlimited insights'), findsWidgets);
+    expect(find.text('Get clarity without limits'), findsWidgets);
   });
 
   testWidgets('german teaser result basics render cleanly', (tester) async {
@@ -192,13 +184,13 @@ void main() {
 
     await tester.enterText(find.byType(TextField).at(0), 'Anna');
     await tester.enterText(find.byType(TextField).at(1), 'Ben');
-    await tester.ensureVisible(find.text('Insight erstellen'));
-    await tester.tap(find.text('Insight erstellen'));
+    await tester.ensureVisible(find.text('Jetzt verstehen'));
+    await tester.tap(find.text('Jetzt verstehen'));
     await tester.pumpAndSettle();
 
     expect(find.text('Dein Teaser'), findsOneWidget);
-    expect(find.text('Was angespannt wirkt'), findsOneWidget);
-    expect(find.text('Vollstaendigen Insight freischalten'), findsOneWidget);
+    expect(find.text('Hier wird es schwierig'), findsOneWidget);
+    expect(find.text('Alles sehen'), findsOneWidget);
   });
 
   testWidgets('german paywall basics render cleanly', (tester) async {
@@ -206,19 +198,17 @@ void main() {
 
     await tester.enterText(find.byType(TextField).at(0), 'Anna');
     await tester.enterText(find.byType(TextField).at(1), 'Ben');
-    await tester.ensureVisible(find.text('Insight erstellen'));
-    await tester.tap(find.text('Insight erstellen'));
+    await tester.ensureVisible(find.text('Jetzt verstehen'));
+    await tester.tap(find.text('Jetzt verstehen'));
     await tester.pumpAndSettle();
 
-    await tester.ensureVisible(
-      find.text('Vollstaendigen Insight freischalten'),
-    );
-    await tester.tap(find.text('Vollstaendigen Insight freischalten'));
+    await tester.ensureVisible(find.text('Alles sehen'));
+    await tester.tap(find.text('Alles sehen'));
     await tester.pumpAndSettle();
 
-    expect(find.text('Insight freischalten'), findsOneWidget);
-    expect(find.text('Einzelnen Insight freischalten'), findsOneWidget);
-    expect(find.text('Unbegrenzte Beziehungs-Insights'), findsOneWidget);
+    expect(find.text('Auswertung freischalten'), findsOneWidget);
+    expect(find.text('Einzelne Auswertung freischalten'), findsOneWidget);
+    expect(find.text('Unbegrenzte Auswertungen'), findsOneWidget);
     expect(find.text('Empfohlen'), findsOneWidget);
   });
 
@@ -227,26 +217,26 @@ void main() {
 
     await tester.enterText(find.byType(TextField).at(0), 'Anna');
     await tester.enterText(find.byType(TextField).at(1), 'Ben');
-    await tester.ensureVisible(find.text('Generate insight'));
-    await tester.tap(find.text('Generate insight'));
+    await tester.ensureVisible(find.text('See it clearly'));
+    await tester.tap(find.text('See it clearly'));
     await tester.pumpAndSettle();
 
-    await tester.ensureVisible(find.text('Unlock full insight'));
-    await tester.tap(find.text('Unlock full insight'));
+    await tester.ensureVisible(find.text('See the full picture'));
+    await tester.tap(find.text('See the full picture'));
     await tester.pumpAndSettle();
 
-    await tester.ensureVisible(find.text('Get unlimited insights').last);
-    await tester.tap(find.text('Get unlimited insights').last);
+    await tester.ensureVisible(find.text('Get clarity without limits').last);
+    await tester.tap(find.text('Get clarity without limits').last);
     await tester.pumpAndSettle();
 
-    expect(find.text('Premium insight'), findsOneWidget);
+    expect(find.text('What’s really behind this'), findsOneWidget);
     expect(find.text('Core dynamic'), findsOneWidget);
     expect(find.text('What pulls you together'), findsOneWidget);
     expect(find.text('What creates friction'), findsOneWidget);
     expect(find.text('Hidden imbalance'), findsOneWidget);
     expect(find.text('Timing and outlook'), findsOneWidget);
     expect(find.text('Guidance'), findsWidgets);
-    expect(find.text('Red / Green summary'), findsOneWidget);
+    expect(find.text('Bottom line'), findsOneWidget);
 
     final sharedPreferences = await SharedPreferences.getInstance();
     expect(sharedPreferences.getString('history.saved_scans'), isNotNull);

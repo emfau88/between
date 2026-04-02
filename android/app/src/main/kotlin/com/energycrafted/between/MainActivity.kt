@@ -1,4 +1,4 @@
-package com.example.love_insight_scanner
+package com.energycrafted.between
 
 import io.flutter.embedding.android.FlutterActivity
 

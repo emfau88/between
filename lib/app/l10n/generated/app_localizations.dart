@@ -101,43 +101,43 @@ abstract class AppLocalizations {
   /// No description provided for @appTitle.
   ///
   /// In en, this message translates to:
-  /// **'Love Insight Scanner'**
+  /// **'between'**
   String get appTitle;
 
   /// No description provided for @homeTitle.
   ///
   /// In en, this message translates to:
-  /// **'Love Insight Scanner'**
+  /// **'between'**
   String get homeTitle;
 
   /// No description provided for @homeWelcomeTitle.
   ///
   /// In en, this message translates to:
-  /// **'Start with one connection that is still on your mind.'**
+  /// **'Start with the person you can\'t stop thinking about.'**
   String get homeWelcomeTitle;
 
   /// No description provided for @homeIntro.
   ///
   /// In en, this message translates to:
-  /// **'Scan a relationship dynamic, revisit past insights, and keep the next step emotionally clear.'**
+  /// **'Find out faster what is really happening between you.'**
   String get homeIntro;
 
   /// No description provided for @homePrimaryCardTitle.
   ///
   /// In en, this message translates to:
-  /// **'Create a new relationship insight'**
+  /// **'Start a new connection scan'**
   String get homePrimaryCardTitle;
 
   /// No description provided for @homePrimaryCardBody.
   ///
   /// In en, this message translates to:
-  /// **'Use the next scan to check a crush, a situationship, an ex, or someone whose signals still feel mixed.'**
+  /// **'Whether it’s a crush, dating, an ex, or a relationship — get a clearer read on what’s actually going on.'**
   String get homePrimaryCardBody;
 
   /// No description provided for @homePrimaryCta.
   ///
   /// In en, this message translates to:
-  /// **'Scan a new connection'**
+  /// **'See what’s really going on'**
   String get homePrimaryCta;
 
   /// No description provided for @homeSettingsCta.
@@ -149,7 +149,7 @@ abstract class AppLocalizations {
   /// No description provided for @homeRecentSectionTitle.
   ///
   /// In en, this message translates to:
-  /// **'Recent insights'**
+  /// **'Recent readings'**
   String get homeRecentSectionTitle;
 
   /// No description provided for @homeRecentUnlockedLabel.
@@ -173,25 +173,25 @@ abstract class AppLocalizations {
   /// No description provided for @homeHistoryEmptyBody.
   ///
   /// In en, this message translates to:
-  /// **'Your recent relationship insights will appear here after you complete your first scan.'**
+  /// **'Your recent readings will appear here after you complete your first scan.'**
   String get homeHistoryEmptyBody;
 
   /// No description provided for @homeHistoryLoadingLabel.
   ///
   /// In en, this message translates to:
-  /// **'Loading your recent insights...'**
+  /// **'Loading your recent readings...'**
   String get homeHistoryLoadingLabel;
 
   /// No description provided for @homeHistoryErrorTitle.
   ///
   /// In en, this message translates to:
-  /// **'Recent insights are unavailable'**
+  /// **'Your readings are unavailable right now'**
   String get homeHistoryErrorTitle;
 
   /// No description provided for @homeHistoryErrorBody.
   ///
   /// In en, this message translates to:
-  /// **'The placeholder history state could not be prepared. Try reopening the app shell.'**
+  /// **'Your recent readings aren’t available right now. Try again in a moment.'**
   String get homeHistoryErrorBody;
 
   /// No description provided for @scanPlaceholderTitle.
@@ -203,7 +203,7 @@ abstract class AppLocalizations {
   /// No description provided for @scanPlaceholderBody.
   ///
   /// In en, this message translates to:
-  /// **'The scan input flow will be built in the next block. This route is already wired so home navigation stays stable.'**
+  /// **'This is where your new connection scan begins.'**
   String get scanPlaceholderBody;
 
   /// No description provided for @scanScreenTitle.
@@ -215,7 +215,7 @@ abstract class AppLocalizations {
   /// No description provided for @scanScreenIntro.
   ///
   /// In en, this message translates to:
-  /// **'Add the two people involved, then refine the connection with a few optional details.'**
+  /// **'Enter both of you and make it clearer what’s really going on.'**
   String get scanScreenIntro;
 
   /// No description provided for @scanYourNameLabel.
@@ -245,19 +245,19 @@ abstract class AppLocalizations {
   /// No description provided for @scanRelationshipTypeLabel.
   ///
   /// In en, this message translates to:
-  /// **'Relationship status'**
+  /// **'What kind of situation is this for you?'**
   String get scanRelationshipTypeLabel;
 
   /// No description provided for @scanConcernLabel.
   ///
   /// In en, this message translates to:
-  /// **'What is on your mind right now?'**
+  /// **'What is weighing on you most right now?'**
   String get scanConcernLabel;
 
   /// No description provided for @scanSettingQuestionsLabel.
   ///
   /// In en, this message translates to:
-  /// **'Refine your connection'**
+  /// **'Make it clearer what’s going on'**
   String get scanSettingQuestionsLabel;
 
   /// No description provided for @scanOptionalSelectionLabel.
@@ -269,127 +269,127 @@ abstract class AppLocalizations {
   /// No description provided for @crushContactFrequencyQuestion.
   ///
   /// In en, this message translates to:
-  /// **'How much contact is there?'**
+  /// **'How much real contact do you actually have?'**
   String get crushContactFrequencyQuestion;
 
   /// No description provided for @crushContactFrequencyNone.
   ///
   /// In en, this message translates to:
-  /// **'None'**
+  /// **'Basically none'**
   String get crushContactFrequencyNone;
 
   /// No description provided for @crushContactFrequencyOccasional.
   ///
   /// In en, this message translates to:
-  /// **'Occasional'**
+  /// **'Now and then'**
   String get crushContactFrequencyOccasional;
 
   /// No description provided for @crushContactFrequencyRegular.
   ///
   /// In en, this message translates to:
-  /// **'Regular'**
+  /// **'Fairly regular'**
   String get crushContactFrequencyRegular;
 
   /// No description provided for @crushPersonReactionQuestion.
   ///
   /// In en, this message translates to:
-  /// **'How does the person react when you meet?'**
+  /// **'When you see each other, how do they react to you?'**
   String get crushPersonReactionQuestion;
 
   /// No description provided for @crushPersonReactionNoReaction.
   ///
   /// In en, this message translates to:
-  /// **'Barely any reaction'**
+  /// **'Nothing really stands out'**
   String get crushPersonReactionNoReaction;
 
   /// No description provided for @crushPersonReactionFriendlyNeutral.
   ///
   /// In en, this message translates to:
-  /// **'Friendly but neutral'**
+  /// **'Warm, but not in a special way'**
   String get crushPersonReactionFriendlyNeutral;
 
   /// No description provided for @crushPersonReactionNoticeablyDifferent.
   ///
   /// In en, this message translates to:
-  /// **'Noticeably different than with others'**
+  /// **'Different with me than with other people'**
   String get crushPersonReactionNoticeablyDifferent;
 
   /// No description provided for @crushSignalClarityQuestion.
   ///
   /// In en, this message translates to:
-  /// **'Has the person given any signal?'**
+  /// **'Have they given you anything real to hold onto?'**
   String get crushSignalClarityQuestion;
 
   /// No description provided for @crushSignalClarityNothing.
   ///
   /// In en, this message translates to:
-  /// **'Nothing noticeable'**
+  /// **'Not really'**
   String get crushSignalClarityNothing;
 
   /// No description provided for @crushSignalClarityAmbiguous.
   ///
   /// In en, this message translates to:
-  /// **'Ambiguous'**
+  /// **'Maybe, but I can\'t trust it'**
   String get crushSignalClarityAmbiguous;
 
   /// No description provided for @crushSignalClarityClearlyPositive.
   ///
   /// In en, this message translates to:
-  /// **'Clearly positive'**
+  /// **'Yes, clearly'**
   String get crushSignalClarityClearlyPositive;
 
   /// No description provided for @crushBlockadeTypeQuestion.
   ///
   /// In en, this message translates to:
-  /// **'What is blocking you right now?'**
+  /// **'What is stopping this from becoming real?'**
   String get crushBlockadeTypeQuestion;
 
   /// No description provided for @crushBlockadeTypeBarelyKnow.
   ///
   /// In en, this message translates to:
-  /// **'I barely know the person'**
+  /// **'We barely know each other yet'**
   String get crushBlockadeTypeBarelyKnow;
 
   /// No description provided for @crushBlockadeTypeUnclearStanding.
   ///
   /// In en, this message translates to:
-  /// **'I do not know how they feel about me'**
+  /// **'I still don\'t know where I stand'**
   String get crushBlockadeTypeUnclearStanding;
 
   /// No description provided for @crushBlockadeTypeSelfHesitation.
   ///
   /// In en, this message translates to:
-  /// **'I do not dare to make a move'**
+  /// **'I\'m holding myself back'**
   String get crushBlockadeTypeSelfHesitation;
 
   /// No description provided for @crushSituationDirectionQuestion.
   ///
   /// In en, this message translates to:
-  /// **'How is the situation developing right now?'**
+  /// **'If you\'re honest, where is this heading?'**
   String get crushSituationDirectionQuestion;
 
   /// No description provided for @crushSituationDirectionNotMoving.
   ///
   /// In en, this message translates to:
-  /// **'Not moving at all'**
+  /// **'Nowhere right now'**
   String get crushSituationDirectionNotMoving;
 
   /// No description provided for @crushSituationDirectionHardToRead.
   ///
   /// In en, this message translates to:
-  /// **'Hard to read'**
+  /// **'I really can\'t tell'**
   String get crushSituationDirectionHardToRead;
 
   /// No description provided for @crushSituationDirectionSlowlyMoving.
   ///
   /// In en, this message translates to:
-  /// **'Slowly moving'**
+  /// **'It\'s slowly moving'**
   String get crushSituationDirectionSlowlyMoving;
 
   /// No description provided for @talkingStageContactInitiativeQuestion.
   ///
   /// In en, this message translates to:
-  /// **'Who usually keeps the contact going?'**
+  /// **'Who is really keeping this going?'**
   String get talkingStageContactInitiativeQuestion;
 
   /// No description provided for @talkingStageContactInitiativeMostlyMe.
@@ -401,7 +401,7 @@ abstract class AppLocalizations {
   /// No description provided for @talkingStageContactInitiativeRoughlyEqual.
   ///
   /// In en, this message translates to:
-  /// **'Roughly equal'**
+  /// **'About equal'**
   String get talkingStageContactInitiativeRoughlyEqual;
 
   /// No description provided for @talkingStageContactInitiativeMostlyThem.
@@ -413,127 +413,127 @@ abstract class AppLocalizations {
   /// No description provided for @talkingStageInterestQualityQuestion.
   ///
   /// In en, this message translates to:
-  /// **'How does the interest feel right now?'**
+  /// **'How real does the interest feel to you right now?'**
   String get talkingStageInterestQualityQuestion;
 
   /// No description provided for @talkingStageInterestQualityReserved.
   ///
   /// In en, this message translates to:
-  /// **'Reserved'**
+  /// **'Held back'**
   String get talkingStageInterestQualityReserved;
 
   /// No description provided for @talkingStageInterestQualityHardToRead.
   ///
   /// In en, this message translates to:
-  /// **'Hard to read'**
+  /// **'I can\'t really read it'**
   String get talkingStageInterestQualityHardToRead;
 
   /// No description provided for @talkingStageInterestQualityFeelsGenuine.
   ///
   /// In en, this message translates to:
-  /// **'Feels genuine'**
+  /// **'It feels real'**
   String get talkingStageInterestQualityFeelsGenuine;
 
   /// No description provided for @talkingStageContactConsistencyQuestion.
   ///
   /// In en, this message translates to:
-  /// **'How consistent is the contact?'**
+  /// **'How steady is the contact really?'**
   String get talkingStageContactConsistencyQuestion;
 
   /// No description provided for @talkingStageContactConsistencyKeepsBreaking.
   ///
   /// In en, this message translates to:
-  /// **'It keeps breaking off'**
+  /// **'It keeps dropping off'**
   String get talkingStageContactConsistencyKeepsBreaking;
 
   /// No description provided for @talkingStageContactConsistencyComesInWaves.
   ///
   /// In en, this message translates to:
-  /// **'It comes in waves'**
+  /// **'It comes and goes'**
   String get talkingStageContactConsistencyComesInWaves;
 
   /// No description provided for @talkingStageContactConsistencyStable.
   ///
   /// In en, this message translates to:
-  /// **'It feels stable'**
+  /// **'It\'s fairly steady'**
   String get talkingStageContactConsistencyStable;
 
   /// No description provided for @talkingStageBlockadeQuestion.
   ///
   /// In en, this message translates to:
-  /// **'What is blocking this from feeling clearer?'**
+  /// **'Why does this still feel so unclear?'**
   String get talkingStageBlockadeQuestion;
 
   /// No description provided for @talkingStageBlockadeTooLittleKnowledge.
   ///
   /// In en, this message translates to:
-  /// **'We still know too little about each other'**
+  /// **'We still don\'t really know each other'**
   String get talkingStageBlockadeTooLittleKnowledge;
 
   /// No description provided for @talkingStageBlockadeOneKeepsDistance.
   ///
   /// In en, this message translates to:
-  /// **'One of us keeps a distance'**
+  /// **'One of us keeps holding back'**
   String get talkingStageBlockadeOneKeepsDistance;
 
   /// No description provided for @talkingStageBlockadeUnclearIfMutual.
   ///
   /// In en, this message translates to:
-  /// **'I cannot tell if it is mutual'**
+  /// **'I still can\'t tell if it\'s mutual'**
   String get talkingStageBlockadeUnclearIfMutual;
 
   /// No description provided for @talkingStageDirectionQuestion.
   ///
   /// In en, this message translates to:
-  /// **'Where is this heading right now?'**
+  /// **'Where does this honestly seem to be going?'**
   String get talkingStageDirectionQuestion;
 
   /// No description provided for @talkingStageDirectionStagnating.
   ///
   /// In en, this message translates to:
-  /// **'It is stagnating'**
+  /// **'It\'s stalling'**
   String get talkingStageDirectionStagnating;
 
   /// No description provided for @talkingStageDirectionHardToRead.
   ///
   /// In en, this message translates to:
-  /// **'Hard to read'**
+  /// **'I can\'t read it'**
   String get talkingStageDirectionHardToRead;
 
   /// No description provided for @talkingStageDirectionMovingForward.
   ///
   /// In en, this message translates to:
-  /// **'It is moving forward'**
+  /// **'It\'s moving forward'**
   String get talkingStageDirectionMovingForward;
 
   /// No description provided for @situationshipClarityQuestion.
   ///
   /// In en, this message translates to:
-  /// **'How clearly have you defined this connection?'**
+  /// **'How clearly have you actually defined this?'**
   String get situationshipClarityQuestion;
 
   /// No description provided for @situationshipClarityNeverSpoken.
   ///
   /// In en, this message translates to:
-  /// **'We never spoke about it'**
+  /// **'We\'ve never really talked about it'**
   String get situationshipClarityNeverSpoken;
 
   /// No description provided for @situationshipClarityHintedNotNamed.
   ///
   /// In en, this message translates to:
-  /// **'It has been hinted but never named'**
+  /// **'It\'s been hinted at, never named'**
   String get situationshipClarityHintedNotNamed;
 
   /// No description provided for @situationshipClarityBothKnow.
   ///
   /// In en, this message translates to:
-  /// **'We both know what it is'**
+  /// **'We both know what this is'**
   String get situationshipClarityBothKnow;
 
   /// No description provided for @situationshipCommitmentAvoidanceQuestion.
   ///
   /// In en, this message translates to:
-  /// **'Who is avoiding commitment more?'**
+  /// **'Who is really avoiding commitment here?'**
   String get situationshipCommitmentAvoidanceQuestion;
 
   /// No description provided for @situationshipCommitmentAvoidanceThemMore.
@@ -545,7 +545,7 @@ abstract class AppLocalizations {
   /// No description provided for @situationshipCommitmentAvoidanceBothAvoiding.
   ///
   /// In en, this message translates to:
-  /// **'Both of us'**
+  /// **'Honestly, both of us'**
   String get situationshipCommitmentAvoidanceBothAvoiding;
 
   /// No description provided for @situationshipCommitmentAvoidanceMeMore.
@@ -557,86 +557,80 @@ abstract class AppLocalizations {
   /// No description provided for @situationshipEmotionalBalanceQuestion.
   ///
   /// In en, this message translates to:
-  /// **'Who is investing more emotionally?'**
+  /// **'Who is more emotionally in this?'**
   String get situationshipEmotionalBalanceQuestion;
 
   /// No description provided for @situationshipEmotionalBalanceIInvestMore.
   ///
   /// In en, this message translates to:
-  /// **'I invest more'**
+  /// **'I am'**
   String get situationshipEmotionalBalanceIInvestMore;
 
   /// No description provided for @situationshipEmotionalBalanceRoughlyEqual.
   ///
   /// In en, this message translates to:
-  /// **'Roughly equal'**
+  /// **'It feels balanced'**
   String get situationshipEmotionalBalanceRoughlyEqual;
 
   /// No description provided for @situationshipEmotionalBalanceTheyInvestMore.
   ///
   /// In en, this message translates to:
-  /// **'They invest more'**
+  /// **'They are'**
   String get situationshipEmotionalBalanceTheyInvestMore;
 
   /// No description provided for @situationshipStayReasonQuestion.
   ///
   /// In en, this message translates to:
-  /// **'Why are you still staying in this?'**
+  /// **'Why are you still holding on to this?'**
   String get situationshipStayReasonQuestion;
 
   /// No description provided for @situationshipStayReasonConnectionFeelsReal.
   ///
   /// In en, this message translates to:
-  /// **'Because the connection feels real'**
+  /// **'Because it feels real to me'**
   String get situationshipStayReasonConnectionFeelsReal;
 
   /// No description provided for @situationshipStayReasonFearOfLosingIt.
   ///
   /// In en, this message translates to:
-  /// **'Because I am afraid of losing it'**
+  /// **'Because I\'m scared to lose it'**
   String get situationshipStayReasonFearOfLosingIt;
 
   /// No description provided for @situationshipStayReasonHopingItSelfResolves.
   ///
   /// In en, this message translates to:
-  /// **'Because I hope it will resolve itself'**
+  /// **'Because I keep hoping it will sort itself out'**
   String get situationshipStayReasonHopingItSelfResolves;
 
   /// No description provided for @situationshipDirectionQuestion.
   ///
   /// In en, this message translates to:
-  /// **'How is the situationship moving right now?'**
+  /// **'What is this actually doing right now?'**
   String get situationshipDirectionQuestion;
 
   /// No description provided for @situationshipDirectionGoingInCircles.
   ///
   /// In en, this message translates to:
-  /// **'It keeps going in circles'**
+  /// **'Going in circles'**
   String get situationshipDirectionGoingInCircles;
 
   /// No description provided for @situationshipDirectionHardToGrasp.
   ///
   /// In en, this message translates to:
-  /// **'It is hard to grasp'**
+  /// **'Staying hard to hold onto'**
   String get situationshipDirectionHardToGrasp;
 
   /// No description provided for @situationshipDirectionSlowlyMoving.
   ///
   /// In en, this message translates to:
-  /// **'It is slowly moving'**
+  /// **'Slowly moving somewhere'**
   String get situationshipDirectionSlowlyMoving;
 
   /// No description provided for @breakupInitiativeQuestion.
   ///
   /// In en, this message translates to:
-  /// **'Who ended the connection?'**
+  /// **'Who ended it?'**
   String get breakupInitiativeQuestion;
-
-  /// No description provided for @breakupInitiativeIEndedIt.
-  ///
-  /// In en, this message translates to:
-  /// **'I ended it'**
-  String get breakupInitiativeIEndedIt;
 
   /// No description provided for @breakupInitiativeMutual.
   ///
@@ -644,232 +638,106 @@ abstract class AppLocalizations {
   /// **'It was mutual'**
   String get breakupInitiativeMutual;
 
-  /// No description provided for @breakupInitiativeTheyEndedIt.
-  ///
-  /// In en, this message translates to:
-  /// **'They ended it'**
-  String get breakupInitiativeTheyEndedIt;
-
   /// No description provided for @breakupContactQuestion.
   ///
   /// In en, this message translates to:
-  /// **'How much contact is there now?'**
+  /// **'How much contact do you still have now?'**
   String get breakupContactQuestion;
 
   /// No description provided for @breakupContactNone.
   ///
   /// In en, this message translates to:
-  /// **'None'**
+  /// **'None at all'**
   String get breakupContactNone;
 
   /// No description provided for @breakupContactSporadic.
   ///
   /// In en, this message translates to:
-  /// **'Sporadic'**
+  /// **'Off and on'**
   String get breakupContactSporadic;
 
   /// No description provided for @breakupContactRegular.
   ///
   /// In en, this message translates to:
-  /// **'Regular'**
+  /// **'Still fairly regular'**
   String get breakupContactRegular;
 
   /// No description provided for @breakupUnresolvedQuestion.
   ///
   /// In en, this message translates to:
-  /// **'What still feels unresolved?'**
+  /// **'What still feels unfinished for you?'**
   String get breakupUnresolvedQuestion;
-
-  /// No description provided for @breakupUnresolvedNothingReally.
-  ///
-  /// In en, this message translates to:
-  /// **'Nothing really'**
-  String get breakupUnresolvedNothingReally;
-
-  /// No description provided for @breakupUnresolvedFeelingsStillThere.
-  ///
-  /// In en, this message translates to:
-  /// **'The feelings are still there'**
-  String get breakupUnresolvedFeelingsStillThere;
-
-  /// No description provided for @breakupUnresolvedConcreteConflict.
-  ///
-  /// In en, this message translates to:
-  /// **'There is a concrete conflict'**
-  String get breakupUnresolvedConcreteConflict;
 
   /// No description provided for @breakupEmotionalStandQuestion.
   ///
   /// In en, this message translates to:
-  /// **'Where do you stand emotionally right now?'**
+  /// **'Where are you emotionally right now?'**
   String get breakupEmotionalStandQuestion;
 
   /// No description provided for @breakupEmotionalStandMovingOn.
   ///
   /// In en, this message translates to:
-  /// **'I am moving on'**
+  /// **'I\'m moving on'**
   String get breakupEmotionalStandMovingOn;
 
   /// No description provided for @breakupEmotionalStandBackAndForth.
   ///
   /// In en, this message translates to:
-  /// **'Back and forth'**
+  /// **'I keep going back and forth'**
   String get breakupEmotionalStandBackAndForth;
 
   /// No description provided for @breakupEmotionalStandWantItBack.
   ///
   /// In en, this message translates to:
-  /// **'I want it back'**
+  /// **'I still want it back'**
   String get breakupEmotionalStandWantItBack;
 
   /// No description provided for @breakupDirectionQuestion.
   ///
   /// In en, this message translates to:
-  /// **'What direction is this taking now?'**
+  /// **'What is this doing to you right now?'**
   String get breakupDirectionQuestion;
-
-  /// No description provided for @breakupDirectionBecomingClearer.
-  ///
-  /// In en, this message translates to:
-  /// **'It is becoming clearer'**
-  String get breakupDirectionBecomingClearer;
-
-  /// No description provided for @breakupDirectionStaysUnclear.
-  ///
-  /// In en, this message translates to:
-  /// **'It stays unclear'**
-  String get breakupDirectionStaysUnclear;
-
-  /// No description provided for @breakupDirectionPullingMeBack.
-  ///
-  /// In en, this message translates to:
-  /// **'It keeps pulling me back'**
-  String get breakupDirectionPullingMeBack;
 
   /// No description provided for @relationshipChangeQuestion.
   ///
   /// In en, this message translates to:
-  /// **'How has the relationship changed lately?'**
+  /// **'What has changed most in the relationship lately?'**
   String get relationshipChangeQuestion;
 
   /// No description provided for @relationshipChangeStable.
   ///
   /// In en, this message translates to:
-  /// **'It feels stable'**
+  /// **'It still feels stable'**
   String get relationshipChangeStable;
 
   /// No description provided for @relationshipChangeDriftedApart.
   ///
   /// In en, this message translates to:
-  /// **'We drifted apart'**
+  /// **'We\'ve been drifting apart'**
   String get relationshipChangeDriftedApart;
-
-  /// No description provided for @relationshipChangeConcreteTensions.
-  ///
-  /// In en, this message translates to:
-  /// **'There are concrete tensions'**
-  String get relationshipChangeConcreteTensions;
-
-  /// No description provided for @relationshipConflictStyleQuestion.
-  ///
-  /// In en, this message translates to:
-  /// **'How do you handle conflict together?'**
-  String get relationshipConflictStyleQuestion;
-
-  /// No description provided for @relationshipConflictStyleWeAddressIt.
-  ///
-  /// In en, this message translates to:
-  /// **'We address it'**
-  String get relationshipConflictStyleWeAddressIt;
-
-  /// No description provided for @relationshipConflictStyleWeAvoidIt.
-  ///
-  /// In en, this message translates to:
-  /// **'We avoid it'**
-  String get relationshipConflictStyleWeAvoidIt;
-
-  /// No description provided for @relationshipConflictStyleEscalatesOrLingers.
-  ///
-  /// In en, this message translates to:
-  /// **'It escalates or lingers'**
-  String get relationshipConflictStyleEscalatesOrLingers;
-
-  /// No description provided for @relationshipEmotionalClosenessQuestion.
-  ///
-  /// In en, this message translates to:
-  /// **'How emotionally close do you feel?'**
-  String get relationshipEmotionalClosenessQuestion;
-
-  /// No description provided for @relationshipEmotionalClosenessCloseAndConnected.
-  ///
-  /// In en, this message translates to:
-  /// **'Close and connected'**
-  String get relationshipEmotionalClosenessCloseAndConnected;
-
-  /// No description provided for @relationshipEmotionalClosenessFluctuating.
-  ///
-  /// In en, this message translates to:
-  /// **'Fluctuating'**
-  String get relationshipEmotionalClosenessFluctuating;
-
-  /// No description provided for @relationshipEmotionalClosenessClearlyDistant.
-  ///
-  /// In en, this message translates to:
-  /// **'Clearly distant'**
-  String get relationshipEmotionalClosenessClearlyDistant;
 
   /// No description provided for @relationshipDoubtQuestion.
   ///
   /// In en, this message translates to:
-  /// **'What best describes your current doubt?'**
+  /// **'What is your real doubt about this relationship?'**
   String get relationshipDoubtQuestion;
-
-  /// No description provided for @relationshipDoubtSameDirection.
-  ///
-  /// In en, this message translates to:
-  /// **'We still want the same direction'**
-  String get relationshipDoubtSameDirection;
-
-  /// No description provided for @relationshipDoubtOneHasChanged.
-  ///
-  /// In en, this message translates to:
-  /// **'One of us has changed'**
-  String get relationshipDoubtOneHasChanged;
-
-  /// No description provided for @relationshipDoubtFoundationHolding.
-  ///
-  /// In en, this message translates to:
-  /// **'The foundation still holds'**
-  String get relationshipDoubtFoundationHolding;
 
   /// No description provided for @relationshipDirectionQuestion.
   ///
   /// In en, this message translates to:
-  /// **'Where is the relationship heading?'**
+  /// **'If nothing changes, where does this seem to be going?'**
   String get relationshipDirectionQuestion;
 
   /// No description provided for @relationshipDirectionWorkingOnIt.
   ///
   /// In en, this message translates to:
-  /// **'We are working on it'**
+  /// **'We\'re still working on it'**
   String get relationshipDirectionWorkingOnIt;
-
-  /// No description provided for @relationshipDirectionHardToRead.
-  ///
-  /// In en, this message translates to:
-  /// **'Hard to read'**
-  String get relationshipDirectionHardToRead;
-
-  /// No description provided for @relationshipDirectionSlowlyDrifting.
-  ///
-  /// In en, this message translates to:
-  /// **'It is slowly drifting'**
-  String get relationshipDirectionSlowlyDrifting;
 
   /// No description provided for @scanSubmitLabel.
   ///
   /// In en, this message translates to:
-  /// **'Generate insight'**
+  /// **'See it clearly'**
   String get scanSubmitLabel;
 
   /// No description provided for @scanRequiredNameError.
@@ -905,25 +773,25 @@ abstract class AppLocalizations {
   /// No description provided for @resultsHeadlineCardLabel.
   ///
   /// In en, this message translates to:
-  /// **'Current connection read'**
+  /// **'What’s going on here'**
   String get resultsHeadlineCardLabel;
 
   /// No description provided for @resultsTensionCardTitle.
   ///
   /// In en, this message translates to:
-  /// **'What feels tense'**
+  /// **'This is where it gets difficult'**
   String get resultsTensionCardTitle;
 
   /// No description provided for @resultsPotentialCardTitle.
   ///
   /// In en, this message translates to:
-  /// **'What still has pull'**
+  /// **'What still pulls you toward each other'**
   String get resultsPotentialCardTitle;
 
   /// No description provided for @resultsLockedPreviewTitle.
   ///
   /// In en, this message translates to:
-  /// **'What unlocks next'**
+  /// **'What you’re not seeing yet'**
   String get resultsLockedPreviewTitle;
 
   /// No description provided for @resultsPreviewItemCoreDynamic.
@@ -947,13 +815,13 @@ abstract class AppLocalizations {
   /// No description provided for @resultsUnlockCta.
   ///
   /// In en, this message translates to:
-  /// **'Unlock full insight'**
+  /// **'See the full picture'**
   String get resultsUnlockCta;
 
   /// No description provided for @premiumReportTitle.
   ///
   /// In en, this message translates to:
-  /// **'Premium insight'**
+  /// **'What’s really behind this'**
   String get premiumReportTitle;
 
   /// No description provided for @premiumReportMissingTitle.
@@ -971,19 +839,19 @@ abstract class AppLocalizations {
   /// No description provided for @paywallTitle.
   ///
   /// In en, this message translates to:
-  /// **'Unlock insight'**
+  /// **'Unlock reading'**
   String get paywallTitle;
 
   /// No description provided for @paywallHeadline.
   ///
   /// In en, this message translates to:
-  /// **'See where real attraction ends and emotional imbalance begins.'**
+  /// **'You can feel there’s more here.'**
   String get paywallHeadline;
 
   /// No description provided for @paywallBody.
   ///
   /// In en, this message translates to:
-  /// **'This shell keeps the paywall entry clean while billing stays out of scope for this block.'**
+  /// **'See what’s really behind this, what throws it off, and what matters next.'**
   String get paywallBody;
 
   /// No description provided for @paywallRelevanceText.
@@ -995,7 +863,7 @@ abstract class AppLocalizations {
   /// No description provided for @paywallSingleUnlockTitle.
   ///
   /// In en, this message translates to:
-  /// **'Single insight unlock'**
+  /// **'Unlock this reading'**
   String get paywallSingleUnlockTitle;
 
   /// No description provided for @paywallSingleUnlockSubtitle.
@@ -1007,13 +875,13 @@ abstract class AppLocalizations {
   /// No description provided for @paywallSingleUnlockLabel.
   ///
   /// In en, this message translates to:
-  /// **'Unlock this insight'**
+  /// **'See the full picture'**
   String get paywallSingleUnlockLabel;
 
   /// No description provided for @paywallSubscriptionTitle.
   ///
   /// In en, this message translates to:
-  /// **'Unlimited relationship insights'**
+  /// **'Unlimited readings'**
   String get paywallSubscriptionTitle;
 
   /// No description provided for @paywallSubscriptionSubtitle.
@@ -1031,7 +899,7 @@ abstract class AppLocalizations {
   /// No description provided for @paywallUnlimitedLabel.
   ///
   /// In en, this message translates to:
-  /// **'Get unlimited insights'**
+  /// **'Get clarity without limits'**
   String get paywallUnlimitedLabel;
 
   /// No description provided for @paywallRecommendedBadge.
@@ -1055,7 +923,7 @@ abstract class AppLocalizations {
   /// No description provided for @relationshipTypeTalkingStage.
   ///
   /// In en, this message translates to:
-  /// **'Talking stage'**
+  /// **'Getting to know each other'**
   String get relationshipTypeTalkingStage;
 
   /// No description provided for @relationshipTypeSituationship.
@@ -1097,55 +965,187 @@ abstract class AppLocalizations {
   /// No description provided for @concernTrust.
   ///
   /// In en, this message translates to:
-  /// **'Trust'**
+  /// **'I don\'t know if I can trust this'**
   String get concernTrust;
 
   /// No description provided for @concernMixedSignals.
   ///
   /// In en, this message translates to:
-  /// **'Mixed signals'**
+  /// **'The signals keep changing'**
   String get concernMixedSignals;
 
   /// No description provided for @concernFuturePotential.
   ///
   /// In en, this message translates to:
-  /// **'Future'**
+  /// **'I need to know if this has a future'**
   String get concernFuturePotential;
 
   /// No description provided for @concernCommitment.
   ///
   /// In en, this message translates to:
-  /// **'Commitment'**
+  /// **'I want clarity on commitment'**
   String get concernCommitment;
 
   /// No description provided for @concernEmotionalDistance.
   ///
   /// In en, this message translates to:
-  /// **'Emotional distance'**
+  /// **'Something feels emotionally off'**
   String get concernEmotionalDistance;
 
   /// No description provided for @concernReunion.
   ///
   /// In en, this message translates to:
-  /// **'Reunion'**
+  /// **'I can\'t let go / I want another chance'**
   String get concernReunion;
 
   /// No description provided for @concernRedFlags.
   ///
   /// In en, this message translates to:
-  /// **'Red flags'**
+  /// **'I\'m worried I\'m missing something'**
   String get concernRedFlags;
 
   /// No description provided for @concernGeneral.
   ///
   /// In en, this message translates to:
-  /// **'General'**
+  /// **'I just need clarity'**
   String get concernGeneral;
+
+  /// No description provided for @breakupInitiativeMe.
+  ///
+  /// In en, this message translates to:
+  /// **'I did'**
+  String get breakupInitiativeMe;
+
+  /// No description provided for @breakupInitiativeThem.
+  ///
+  /// In en, this message translates to:
+  /// **'They did'**
+  String get breakupInitiativeThem;
+
+  /// No description provided for @breakupUnresolvedNothing.
+  ///
+  /// In en, this message translates to:
+  /// **'Honestly, not much'**
+  String get breakupUnresolvedNothing;
+
+  /// No description provided for @breakupUnresolvedFeelings.
+  ///
+  /// In en, this message translates to:
+  /// **'The feelings are still there'**
+  String get breakupUnresolvedFeelings;
+
+  /// No description provided for @breakupUnresolvedConflict.
+  ///
+  /// In en, this message translates to:
+  /// **'There\'s still a real conflict'**
+  String get breakupUnresolvedConflict;
+
+  /// No description provided for @breakupDirectionClearing.
+  ///
+  /// In en, this message translates to:
+  /// **'It\'s becoming clearer'**
+  String get breakupDirectionClearing;
+
+  /// No description provided for @breakupDirectionUnclear.
+  ///
+  /// In en, this message translates to:
+  /// **'It\'s still unresolved'**
+  String get breakupDirectionUnclear;
+
+  /// No description provided for @breakupDirectionPulling.
+  ///
+  /// In en, this message translates to:
+  /// **'It keeps pulling me back in'**
+  String get breakupDirectionPulling;
+
+  /// No description provided for @relationshipChangeTensions.
+  ///
+  /// In en, this message translates to:
+  /// **'The tension feels real now'**
+  String get relationshipChangeTensions;
+
+  /// No description provided for @relationshipConflictQuestion.
+  ///
+  /// In en, this message translates to:
+  /// **'What usually happens when something is wrong?'**
+  String get relationshipConflictQuestion;
+
+  /// No description provided for @relationshipConflictAddress.
+  ///
+  /// In en, this message translates to:
+  /// **'We talk about it'**
+  String get relationshipConflictAddress;
+
+  /// No description provided for @relationshipConflictAvoid.
+  ///
+  /// In en, this message translates to:
+  /// **'We avoid it'**
+  String get relationshipConflictAvoid;
+
+  /// No description provided for @relationshipConflictEscalate.
+  ///
+  /// In en, this message translates to:
+  /// **'It escalates or never really goes away'**
+  String get relationshipConflictEscalate;
+
+  /// No description provided for @relationshipClosenessQuestion.
+  ///
+  /// In en, this message translates to:
+  /// **'How close do you actually feel right now?'**
+  String get relationshipClosenessQuestion;
+
+  /// No description provided for @relationshipClosenessClose.
+  ///
+  /// In en, this message translates to:
+  /// **'Close and connected'**
+  String get relationshipClosenessClose;
+
+  /// No description provided for @relationshipClosenessFluctuating.
+  ///
+  /// In en, this message translates to:
+  /// **'It keeps shifting'**
+  String get relationshipClosenessFluctuating;
+
+  /// No description provided for @relationshipClosenessDistant.
+  ///
+  /// In en, this message translates to:
+  /// **'Clearly distant'**
+  String get relationshipClosenessDistant;
+
+  /// No description provided for @relationshipDoubtAligned.
+  ///
+  /// In en, this message translates to:
+  /// **'I think we still want the same thing'**
+  String get relationshipDoubtAligned;
+
+  /// No description provided for @relationshipDoubtChanged.
+  ///
+  /// In en, this message translates to:
+  /// **'I feel like one of us has changed'**
+  String get relationshipDoubtChanged;
+
+  /// No description provided for @relationshipDoubtFoundation.
+  ///
+  /// In en, this message translates to:
+  /// **'I think the foundation is still there'**
+  String get relationshipDoubtFoundation;
+
+  /// No description provided for @relationshipDirectionUnclear.
+  ///
+  /// In en, this message translates to:
+  /// **'I really can\'t tell'**
+  String get relationshipDirectionUnclear;
+
+  /// No description provided for @relationshipDirectionDrifting.
+  ///
+  /// In en, this message translates to:
+  /// **'It feels like it\'s drifting'**
+  String get relationshipDirectionDrifting;
 
   /// No description provided for @placeholderLabel.
   ///
   /// In en, this message translates to:
-  /// **'Placeholder route'**
+  /// **'Not yet available'**
   String get placeholderLabel;
 
   /// No description provided for @onboardingStepOne.
@@ -1169,13 +1169,13 @@ abstract class AppLocalizations {
   /// No description provided for @onboardingIntroTitle.
   ///
   /// In en, this message translates to:
-  /// **'Relationship clarity, without the noise.'**
+  /// **'See faster where you really stand with this person.'**
   String get onboardingIntroTitle;
 
   /// No description provided for @onboardingIntroBody.
   ///
   /// In en, this message translates to:
-  /// **'Get a focused relationship reading that feels personal, emotionally sharp, and easy to revisit.'**
+  /// **'Understand faster why you keep thinking about this person and where things are getting difficult.'**
   String get onboardingIntroBody;
 
   /// No description provided for @onboardingIntroCardOneTitle.
@@ -1187,7 +1187,7 @@ abstract class AppLocalizations {
   /// No description provided for @onboardingIntroCardOneBody.
   ///
   /// In en, this message translates to:
-  /// **'Start with two names and get a clean, guided reading instead of a generic horoscope feed.'**
+  /// **'Start with two names and get a clear, guided reading instead of a generic horoscope feed.'**
   String get onboardingIntroCardOneBody;
 
   /// No description provided for @onboardingIntroCardTwoTitle.
@@ -1223,19 +1223,19 @@ abstract class AppLocalizations {
   /// No description provided for @disclaimerTitle.
   ///
   /// In en, this message translates to:
-  /// **'Entertainment and self-reflection'**
+  /// **'Clarity, not false certainty.'**
   String get disclaimerTitle;
 
   /// No description provided for @disclaimerBody.
   ///
   /// In en, this message translates to:
-  /// **'This app is intended for entertainment and self-reflection. It does not replace professional psychological, medical, or legal advice.'**
+  /// **'This app helps you make sense of your situation, but it does not replace professional psychological, medical, or legal advice.'**
   String get disclaimerBody;
 
   /// No description provided for @disclaimerCheckboxLabel.
   ///
   /// In en, this message translates to:
-  /// **'I understand that this app is for entertainment and self-reflection.'**
+  /// **'I understand that this app is for self-reflection and does not replace professional advice.'**
   String get disclaimerCheckboxLabel;
 
   /// No description provided for @disclaimerCheckboxHint.
@@ -1295,8 +1295,14 @@ abstract class AppLocalizations {
   /// No description provided for @settingsBody.
   ///
   /// In en, this message translates to:
-  /// **'Language switching is wired at app level in this baseline.'**
+  /// **'Choose the app language here.'**
   String get settingsBody;
+
+  /// No description provided for @settingsResetOnboardingLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Reset onboarding for testing'**
+  String get settingsResetOnboardingLabel;
 
   /// No description provided for @legalTitle.
   ///
@@ -1307,7 +1313,7 @@ abstract class AppLocalizations {
   /// No description provided for @legalBody.
   ///
   /// In en, this message translates to:
-  /// **'Legal, support, and restore placeholders will stay simple until later blocks.'**
+  /// **'Find legal information, support, and purchase restore here.'**
   String get legalBody;
 
   /// No description provided for @selectGerman.

@@ -63,6 +63,12 @@ class SettingsLocalStorage {
     );
   }
 
+  Future<void> resetOnboardingForTesting() async {
+    await _sharedPreferences.setBool(_disclaimerAcceptedKey, false);
+    await _sharedPreferences.remove(_disclaimerAcceptedAtKey);
+    await _sharedPreferences.setBool(_onboardingCompletedKey, false);
+  }
+
   bool loadOnboardingCompleted() {
     return _sharedPreferences.getBool(_onboardingCompletedKey) ?? false;
   }

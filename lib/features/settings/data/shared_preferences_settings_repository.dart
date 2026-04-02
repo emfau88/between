@@ -21,6 +21,11 @@ class SharedPreferencesSettingsRepository implements SettingsRepository {
   }
 
   @override
+  Future<void> resetOnboardingForTesting() {
+    return _storage.resetOnboardingForTesting();
+  }
+
+  @override
   bool loadOnboardingCompleted() {
     return _storage.loadOnboardingCompleted();
   }

@@ -68,15 +68,24 @@ void main() {
 
     expect(
       draft.insightTeaser.tensionLine,
-      contains('You have never clearly named what this is'),
+      anyOf(
+        contains('There is closeness between you, but nobody says clearly what it is supposed to mean.'),
+        contains('You are close, but at the point where it would have to be named, the other person pulls away.'),
+      ),
     );
     expect(
       draft.insightTeaser.potentialLine,
-      contains('The potential is real - but without a name it stays bound.'),
+      anyOf(
+        contains('The potential is there, but it is waiting for a moment of naming.'),
+        contains('What is possible here stays trapped as long as closeness is not translated into intention.'),
+      ),
     );
     expect(
       draft.insightTeaser.lockedHook,
-      contains('What stays locked is the deeper read on what is really'),
+      anyOf(
+        contains('What the lack of naming is protecting here'),
+        contains('Whether this openness is still potential'),
+      ),
     );
   });
 

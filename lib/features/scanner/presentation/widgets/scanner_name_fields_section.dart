@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import '../../../../app/theme/app_colors.dart';
+
 class ScannerNameFieldsSection extends StatelessWidget {
   const ScannerNameFieldsSection({
     super.key,
@@ -24,28 +26,40 @@ class ScannerNameFieldsSection extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Column(
-      children: [
-        TextField(
-          controller: personAController,
-          textInputAction: TextInputAction.next,
-          onChanged: onPersonAChanged,
-          decoration: InputDecoration(
-            labelText: personALabel,
-            errorText: personAErrorText,
-          ),
+    return Card(
+      color: Colors.transparent,
+      shadowColor: Colors.transparent,
+      elevation: 0,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(20),
+        side: const BorderSide(color: AppColors.cardBorder, width: 0.5),
+      ),
+      child: Padding(
+        padding: const EdgeInsets.all(18),
+        child: Column(
+          children: [
+            TextField(
+              controller: personAController,
+              textInputAction: TextInputAction.next,
+              onChanged: onPersonAChanged,
+              decoration: InputDecoration(
+                labelText: personALabel,
+                errorText: personAErrorText,
+              ),
+            ),
+            const SizedBox(height: 16),
+            TextField(
+              controller: personBController,
+              textInputAction: TextInputAction.next,
+              onChanged: onPersonBChanged,
+              decoration: InputDecoration(
+                labelText: personBLabel,
+                errorText: personBErrorText,
+              ),
+            ),
+          ],
         ),
-        const SizedBox(height: 16),
-        TextField(
-          controller: personBController,
-          textInputAction: TextInputAction.next,
-          onChanged: onPersonBChanged,
-          decoration: InputDecoration(
-            labelText: personBLabel,
-            errorText: personBErrorText,
-          ),
-        ),
-      ],
+      ),
     );
   }
 }

@@ -77,16 +77,23 @@ void main() {
 
     expect(
       draft.insightTeaser.tensionLine,
-      contains('This connection was not ended by you'),
+      anyOf(
+        contains('Outwardly it is over, but inside you it is not.'),
+        contains('The breakup happened, but your mind is not in the same place yet.'),
+      ),
     );
     expect(
       draft.insightTeaser.potentialLine,
-      contains('The potential here is not about returning.'),
+      anyOf(
+        contains('Relief is more likely to come from processing than from return.'),
+        contains('What moves this forward is not more replaying but a clearer internal cut.'),
+      ),
     );
     expect(
       draft.insightTeaser.lockedHook,
-      contains(
-        'What stays locked is the deeper read on whether what is holding you here',
+      anyOf(
+        contains('Whether you are attached to the person'),
+        contains('What is still active here'),
       ),
     );
   });

@@ -94,30 +94,6 @@ class _ScanInputScreenState extends ConsumerState<ScanInputScreen> {
               onPersonBChanged: controller.updatePersonBName,
             ),
             const SizedBox(height: 28),
-            ScannerDateField(
-              label: l10n.scanYourBirthdayLabel,
-              localeName: Localizations.localeOf(context).toLanguageTag(),
-              clearLabel: l10n.scanClearDateLabel,
-              value: input.personABirthday,
-              onSelectDate: () => _selectDate(
-                initialDate: input.personABirthday,
-                onSelected: controller.updatePersonABirthday,
-              ),
-              onClear: () => controller.updatePersonABirthday(null),
-            ),
-            const SizedBox(height: 18),
-            ScannerDateField(
-              label: l10n.scanOtherBirthdayLabel,
-              localeName: Localizations.localeOf(context).toLanguageTag(),
-              clearLabel: l10n.scanClearDateLabel,
-              value: input.personBBirthday,
-              onSelectDate: () => _selectDate(
-                initialDate: input.personBBirthday,
-                onSelected: controller.updatePersonBBirthday,
-              ),
-              onClear: () => controller.updatePersonBBirthday(null),
-            ),
-            const SizedBox(height: 28),
             CurrentConcernSelector(
               value: input.currentConcern,
               onChanged: controller.updateCurrentConcern,
@@ -268,6 +244,30 @@ class _ScanInputScreenState extends ConsumerState<ScanInputScreen> {
                     controller.updateRelationshipDirection,
               ),
             ],
+            const SizedBox(height: 28),
+            ScannerDateField(
+              label: l10n.scanYourBirthdayLabel,
+              localeName: Localizations.localeOf(context).toLanguageTag(),
+              clearLabel: l10n.scanClearDateLabel,
+              value: input.personABirthday,
+              onSelectDate: () => _selectDate(
+                initialDate: input.personABirthday,
+                onSelected: controller.updatePersonABirthday,
+              ),
+              onClear: () => controller.updatePersonABirthday(null),
+            ),
+            const SizedBox(height: 18),
+            ScannerDateField(
+              label: l10n.scanOtherBirthdayLabel,
+              localeName: Localizations.localeOf(context).toLanguageTag(),
+              clearLabel: l10n.scanClearDateLabel,
+              value: input.personBBirthday,
+              onSelectDate: () => _selectDate(
+                initialDate: input.personBBirthday,
+                onSelected: controller.updatePersonBBirthday,
+              ),
+              onClear: () => controller.updatePersonBBirthday(null),
+            ),
             const SizedBox(height: 32),
             PrimaryButton(
               label: l10n.scanSubmitLabel,

@@ -47,7 +47,7 @@ class RelationshipQuestionsSection extends StatelessWidget {
         ),
         const SizedBox(height: 24),
         ScanChipQuestion<ConflictStyle>(
-          label: l10n.relationshipConflictStyleQuestion,
+          label: l10n.relationshipConflictQuestion,
           options: ConflictStyle.values,
           selectedValue: conflictStyle,
           labelBuilder: (value) => value.localizedLabel(l10n),
@@ -55,7 +55,7 @@ class RelationshipQuestionsSection extends StatelessWidget {
         ),
         const SizedBox(height: 24),
         ScanChipQuestion<EmotionalCloseness>(
-          label: l10n.relationshipEmotionalClosenessQuestion,
+          label: l10n.relationshipClosenessQuestion,
           options: EmotionalCloseness.values,
           selectedValue: emotionalCloseness,
           labelBuilder: (value) => value.localizedLabel(l10n),

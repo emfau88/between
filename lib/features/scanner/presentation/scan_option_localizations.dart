@@ -227,11 +227,11 @@ extension BreakupInitiativeLocalization on BreakupInitiative {
   String localizedLabel(AppLocalizations l10n) {
     switch (this) {
       case BreakupInitiative.iEndedIt:
-        return l10n.breakupInitiativeIEndedIt;
+        return l10n.breakupInitiativeMe;
       case BreakupInitiative.mutual:
         return l10n.breakupInitiativeMutual;
       case BreakupInitiative.theyEndedIt:
-        return l10n.breakupInitiativeTheyEndedIt;
+        return l10n.breakupInitiativeThem;
     }
   }
 }
@@ -253,11 +253,11 @@ extension BreakupUnresolvedLocalization on BreakupUnresolved {
   String localizedLabel(AppLocalizations l10n) {
     switch (this) {
       case BreakupUnresolved.nothingReally:
-        return l10n.breakupUnresolvedNothingReally;
+        return l10n.breakupUnresolvedNothing;
       case BreakupUnresolved.feelingsStillThere:
-        return l10n.breakupUnresolvedFeelingsStillThere;
+        return l10n.breakupUnresolvedFeelings;
       case BreakupUnresolved.concreteConflict:
-        return l10n.breakupUnresolvedConcreteConflict;
+        return l10n.breakupUnresolvedConflict;
     }
   }
 }
@@ -279,11 +279,11 @@ extension BreakupDirectionLocalization on BreakupDirection {
   String localizedLabel(AppLocalizations l10n) {
     switch (this) {
       case BreakupDirection.becomingClearer:
-        return l10n.breakupDirectionBecomingClearer;
+        return l10n.breakupDirectionClearing;
       case BreakupDirection.staysUnclear:
-        return l10n.breakupDirectionStaysUnclear;
+        return l10n.breakupDirectionUnclear;
       case BreakupDirection.pullingMeBack:
-        return l10n.breakupDirectionPullingMeBack;
+        return l10n.breakupDirectionPulling;
     }
   }
 }
@@ -296,7 +296,7 @@ extension RelationshipChangeLocalization on RelationshipChange {
       case RelationshipChange.driftedApart:
         return l10n.relationshipChangeDriftedApart;
       case RelationshipChange.concreteTensions:
-        return l10n.relationshipChangeConcreteTensions;
+        return l10n.relationshipChangeTensions;
     }
   }
 }
@@ -305,11 +305,11 @@ extension ConflictStyleLocalization on ConflictStyle {
   String localizedLabel(AppLocalizations l10n) {
     switch (this) {
       case ConflictStyle.weAddressIt:
-        return l10n.relationshipConflictStyleWeAddressIt;
+        return l10n.relationshipConflictAddress;
       case ConflictStyle.weAvoidIt:
-        return l10n.relationshipConflictStyleWeAvoidIt;
+        return l10n.relationshipConflictAvoid;
       case ConflictStyle.escalatesOrLingers:
-        return l10n.relationshipConflictStyleEscalatesOrLingers;
+        return l10n.relationshipConflictEscalate;
     }
   }
 }
@@ -318,11 +318,11 @@ extension EmotionalClosenessLocalization on EmotionalCloseness {
   String localizedLabel(AppLocalizations l10n) {
     switch (this) {
       case EmotionalCloseness.closeAndConnected:
-        return l10n.relationshipEmotionalClosenessCloseAndConnected;
+        return l10n.relationshipClosenessClose;
       case EmotionalCloseness.fluctuating:
-        return l10n.relationshipEmotionalClosenessFluctuating;
+        return l10n.relationshipClosenessFluctuating;
       case EmotionalCloseness.clearlyDistant:
-        return l10n.relationshipEmotionalClosenessClearlyDistant;
+        return l10n.relationshipClosenessDistant;
     }
   }
 }
@@ -331,11 +331,11 @@ extension RelationshipDoubtLocalization on RelationshipDoubt {
   String localizedLabel(AppLocalizations l10n) {
     switch (this) {
       case RelationshipDoubt.sameDirection:
-        return l10n.relationshipDoubtSameDirection;
+        return l10n.relationshipDoubtAligned;
       case RelationshipDoubt.oneHasChanged:
-        return l10n.relationshipDoubtOneHasChanged;
+        return l10n.relationshipDoubtChanged;
       case RelationshipDoubt.foundationHolding:
-        return l10n.relationshipDoubtFoundationHolding;
+        return l10n.relationshipDoubtFoundation;
     }
   }
 }
@@ -346,9 +346,9 @@ extension RelationshipDirectionLocalization on RelationshipDirection {
       case RelationshipDirection.workingOnIt:
         return l10n.relationshipDirectionWorkingOnIt;
       case RelationshipDirection.hardToRead:
-        return l10n.relationshipDirectionHardToRead;
+        return l10n.relationshipDirectionUnclear;
       case RelationshipDirection.slowlyDrifting:
-        return l10n.relationshipDirectionSlowlyDrifting;
+        return l10n.relationshipDirectionDrifting;
     }
   }
 }
