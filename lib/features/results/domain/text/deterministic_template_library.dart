@@ -70,7 +70,7 @@ class DeterministicTemplateLibrary {
     },
     SubPattern.projection_bias: {
       AppLanguage.de: [
-        'Nach auÃen ist es vorbei, aber in dir nicht. Du gehst noch durch was gesagt wurde, was haette anders laufen koennen und an welchem Punkt es gekippt ist. Genau deshalb zieht es weiter, obwohl zwischen euch nichts Neues mehr passiert.',
+        'Nach auÃen ist es vorbei, aber in dir nicht. Du gehst noch durch was gesagt wurde, was h?tte anders laufen k?nnen und an welchem Punkt es gekippt ist. Genau deshalb zieht es weiter, obwohl zwischen euch nichts Neues mehr passiert.',
         'Die Trennung ist passiert, aber dein Kopf ist noch nicht an derselben Stelle. Was in dir weiterlÃ¤uft ist stÃ¤rker als das, was zwischen euch noch real existiert.',
       ],
       AppLanguage.en: [
@@ -91,7 +91,7 @@ class DeterministicTemplateLibrary {
     SubPattern.generic_misalignment: {
       AppLanguage.de: [
         'Eine Seite richtet sich bereits stÃ¤rker nach dem aus was hier passiert als die andere. Genau dadurch fÃ¼hlt sich dieselbe Sache fÃ¼r euch nicht gleich an. Wenn das so bleibt, wÃ¤chst auf einer Seite Bindung und auf der anderen nur Spielraum.',
-        'Ihr seid nicht an derselben Stelle, auch wenn es von auÃen noch offen wirkt. Eine Person wartet schon auf mehr, waehrend die andere noch nicht dieselbe Konsequenz daraus zieht.',
+        'Ihr seid nicht an derselben Stelle, auch wenn es von auÃen noch offen wirkt. Eine Person wartet schon auf mehr, w?hrend die andere noch nicht dieselbe Konsequenz daraus zieht.',
       ],
       AppLanguage.en: [
         'One side is already organizing itself around this more than the other. That is exactly why the same thing does not feel equal to both of you. If that continues, attachment grows on one side while freedom stays on the other.',
@@ -103,8 +103,8 @@ class DeterministicTemplateLibrary {
   static const Map<SubPattern, LanguagePool> teaserPotentialTemplates = {
     SubPattern.inconsistent_warmth: {
       AppLanguage.de: [
-        'Wenn hier Ã¼berhaupt etwas entsteht, dann nicht durch weiteres Nachdenken, sondern durch mehr echte BerÃ¼hrung mit der Realitaet. Mehr Kontakt wÃ¼rde mehr zeigen als jede weitere Deutung.',
-        'Das Potenzial liegt hier nicht in einem grossen Zeichen, sondern darin, ob aus Distanz erst Wiederholung werden kann. Mehr OberflÃ¤che wÃ¼rde schneller zeigen, woran du bist.',
+        'Wenn hier Ã¼berhaupt etwas entsteht, dann nicht durch weiteres Nachdenken, sondern durch mehr echte BerÃ¼hrung mit der Realit?t. Mehr Kontakt wÃ¼rde mehr zeigen als jede weitere Deutung.',
+        'Das Potenzial liegt hier nicht in einem gro?en Zeichen, sondern darin, ob aus Distanz erst Wiederholung werden kann. Mehr OberflÃ¤che wÃ¼rde schneller zeigen, woran du bist.',
       ],
       AppLanguage.en: [
         'If anything develops here, it will not come from more overthinking but from more contact with reality. More contact would reveal more than any further interpretation.',
@@ -134,7 +134,7 @@ class DeterministicTemplateLibrary {
     SubPattern.projection_bias: {
       AppLanguage.de: [
         'Das Potenzial liegt hier nicht in einer RÃ¼ckkehr, sondern darin, ob du den offenen Teil sauberer von der Person trennen kannst. Entlastung kommt eher aus Verarbeitung als aus WiederannÃ¤herung.',
-        'Was hier weiterf?hrt ist nicht mehr Rueckblick, sondern ein klarerer innerer Schnitt. Solange der ausbleibt, bleibt auch das Ende grÃ¶Ãer als es heute noch ist.',
+        'Was hier weiterf?hrt ist nicht mehr R?ckblick, sondern ein klarerer innerer Schnitt. Solange der ausbleibt, bleibt auch das Ende grÃ¶Ãer als es heute noch ist.',
       ],
       AppLanguage.en: [
         'The potential here is not in getting them back but in separating the open part more cleanly from the person. Relief is more likely to come from processing than from return.',
@@ -229,7 +229,7 @@ class DeterministicTemplateLibrary {
   static const Map<SubPattern, LanguagePool> coreDynamicTemplates = {
     SubPattern.inconsistent_warmth: {
       AppLanguage.de: [
-        'Die andere Person bestimmt durch ihr Verhalten, wann ueberhaupt etwas zwischen euch stattfindet. Du passt dich diesem Wechsel aus Naehe und Rueckzug laengst mit an. Das ist keine gemeinsame Bewegung, sondern ein Takt, den nur eine Seite setzt.',
+        'Die andere Person bestimmt durch ihr Verhalten, wann ?berhaupt etwas zwischen euch stattfindet. Du passt dich diesem Wechsel aus N?he und R?ckzug l?ngst mit an. Das ist keine gemeinsame Bewegung, sondern ein Takt, den nur eine Seite setzt.',
         'Mal kommt etwas von der anderen Person, dann wieder nichts. Du reagierst darauf und hoffst, dass sich daraus ein Muster ergibt. Genau so entsteht hier keine Gegenseitigkeit, sondern ein Ablauf, an dem du dich ausrichtest.',
       ],
       AppLanguage.en: [
@@ -239,8 +239,8 @@ class DeterministicTemplateLibrary {
     },
     SubPattern.reactive_interest: {
       AppLanguage.de: [
-        'Du haeltst den Kontakt eher am Laufen als die andere Person. Von dort kommt meist Reaktion, aber selten ein eigener Schritt. Dadurch traegst du die Bewegung, waehrend die andere Seite nur mitgeht, wenn du sie ausloest.',
-        'Die andere Person antwortet, wenn du etwas oeffnest, aber sie baut es kaum selbst auf. So entsteht kein gleichmaessiger Einsatz, sondern eine Sache, die von deinem Anschieben lebt.',
+        'Du h?ltst den Kontakt eher am Laufen als die andere Person. Von dort kommt meist Reaktion, aber selten ein eigener Schritt. Dadurch tr?gst du die Bewegung, w?hrend die andere Seite nur mitgeht, wenn du sie ausl?st.',
+        'Die andere Person antwortet, wenn du etwas ?ffnest, aber sie baut es kaum selbst auf. So entsteht kein gleichm??iger Einsatz, sondern eine Sache, die von deinem Anschieben lebt.',
       ],
       AppLanguage.en: [
         'You are keeping the contact going more than the other person is. What comes from them is usually response, but rarely a move of their own. That means you are carrying the motion while the other side joins in only when you trigger it.',
@@ -249,8 +249,8 @@ class DeterministicTemplateLibrary {
     },
     SubPattern.emotional_openness_no_action: {
       AppLanguage.de: [
-        'Zwischen euch passiert etwas Reales, aber es laeuft zu Bedingungen, die offen bleiben. Die andere Person nimmt Naehe an, ohne festzulegen, worauf sie hinauslaufen soll. Dadurch traegst du das Warten, waehrend fuer die andere Seite alles beweglich bleibt.',
-        'Ihr seid euch nah, aber niemand zieht eine klare Linie darum. Genau das gibt der anderen Person den Vorteil der Offenheit, waehrend du die Unsicherheit mittragen musst.',
+        'Zwischen euch passiert etwas Reales, aber es l?uft zu Bedingungen, die offen bleiben. Die andere Person nimmt N?he an, ohne festzulegen, worauf sie hinauslaufen soll. Dadurch tr?gst du das Warten, w?hrend f?r die andere Seite alles beweglich bleibt.',
+        'Ihr seid euch nah, aber niemand zieht eine klare Linie darum. Genau das gibt der anderen Person den Vorteil der Offenheit, w?hrend du die Unsicherheit mittragen musst.',
       ],
       AppLanguage.en: [
         'Something real is happening between you, but it is running on terms that stay open. The other person accepts closeness without deciding what it is supposed to lead to. That leaves you carrying the waiting while everything stays flexible for them.',
@@ -259,8 +259,8 @@ class DeterministicTemplateLibrary {
     },
     SubPattern.projection_bias: {
       AppLanguage.de: [
-        'Die Trennung ist passiert, aber in dir ist sie noch nicht zu Ende. Du gehst weiter durch, was war, was haette anders laufen koennen und wo es gekippt ist. So bleibt etwas aktiv, auch wenn zwischen euch kaum noch etwas geschieht.',
-        'Nach aussen ist es vorbei, aber innen laeuft es weiter. Nicht neuer Kontakt haelt das offen, sondern dass du innerlich noch an einem Ende arbeitest, das fuer dich nie sauber geschlossen wurde.',
+        'Die Trennung ist passiert, aber in dir ist sie noch nicht zu Ende. Du gehst weiter durch, was war, was h?tte anders laufen k?nnen und wo es gekippt ist. So bleibt etwas aktiv, auch wenn zwischen euch kaum noch etwas geschieht.',
+        'Nach au?en ist es vorbei, aber innen l?uft es weiter. Nicht neuer Kontakt h?lt das offen, sondern dass du innerlich noch an einem Ende arbeitest, das f?r dich nie sauber geschlossen wurde.',
       ],
       AppLanguage.en: [
         'The breakup happened, but inside you it has not ended yet. You keep going over what was, what could have gone differently, and where it broke. That is how something stays active even when very little is still happening between you.',
@@ -269,8 +269,8 @@ class DeterministicTemplateLibrary {
     },
     SubPattern.silent_drift: {
       AppLanguage.de: [
-        'Euer Alltag laeuft weiter, aber ihr steuert die Beziehung nicht mehr gemeinsam. Schwierige Punkte werden eher umgangen als geklaert. So waechst Abstand still, ohne dass jemand offen stoppt.',
-        'Ihr funktioniert noch miteinander, aber nicht mehr mit derselben Aufmerksamkeit. Was euch jetzt fuehrt ist nicht gemeinsame Entscheidung, sondern das, was ihr beide liegen lasst.',
+        'Euer Alltag l?uft weiter, aber ihr steuert die Beziehung nicht mehr gemeinsam. Schwierige Punkte werden eher umgangen als gekl?rt. So w?chst Abstand still, ohne dass jemand offen stoppt.',
+        'Ihr funktioniert noch miteinander, aber nicht mehr mit derselben Aufmerksamkeit. Was euch jetzt f?hrt ist nicht gemeinsame Entscheidung, sondern das, was ihr beide liegen lasst.',
       ],
       AppLanguage.en: [
         'Your daily life keeps going, but you are no longer steering the relationship together. Difficult points get worked around more than resolved. That is how distance grows quietly without anyone openly stopping it.',
@@ -279,8 +279,8 @@ class DeterministicTemplateLibrary {
     },
     SubPattern.generic_misalignment: {
       AppLanguage.de: [
-        'Eine Seite traegt hier schon mehr als die andere. Sie wartet mehr, denkt mehr darueber nach und richtet sich staerker danach aus. Genau so entsteht kein gemeinsamer Stand, sondern eine Sache mit ungleich verteiltem Gewicht.',
-        'Ihr seid nicht an derselben Stelle, auch wenn es nach aussen noch offen wirkt. Eine Person zieht innerlich schon mehr Konsequenzen, waehrend die andere beweglicher bleibt.',
+        'Eine Seite tr?gt hier schon mehr als die andere. Sie wartet mehr, denkt mehr dar?ber nach und richtet sich st?rker danach aus. Genau so entsteht kein gemeinsamer Stand, sondern eine Sache mit ungleich verteiltem Gewicht.',
+        'Ihr seid nicht an derselben Stelle, auch wenn es nach au?en noch offen wirkt. Eine Person zieht innerlich schon mehr Konsequenzen, w?hrend die andere beweglicher bleibt.',
       ],
       AppLanguage.en: [
         'One side is already carrying more here than the other. They are waiting more, thinking about it more, and organizing themselves around it more. That is how this stops being shared and starts carrying uneven weight.',
@@ -292,8 +292,8 @@ class DeterministicTemplateLibrary {
   static const Map<SubPattern, LanguagePool> attractionTemplates = {
     SubPattern.inconsistent_warmth: {
       AppLanguage.de: [
-        'Was dich haelt ist nicht nur die andere Person. Es sind die Momente, in denen ploetzlich mehr wirkt als sonst. Gerade weil diese Momente selten genug sind, fuehlen sie sich besonders an - und haeufig genug, um Hoffnung nicht sterben zu lassen.',
-        'Du haengst nicht an einem klaren Verlauf, sondern an den Ausnahmen darin. Weil es zwischendurch persoenlicher wirkt, kannst du dir weiter vorstellen, dass da doch mehr ist.',
+        'Was dich h?lt ist nicht nur die andere Person. Es sind die Momente, in denen pl?tzlich mehr wirkt als sonst. Gerade weil diese Momente selten genug sind, f?hlen sie sich besonders an - und h?ufig genug, um Hoffnung nicht sterben zu lassen.',
+        'Du h?ngst nicht an einem klaren Verlauf, sondern an den Ausnahmen darin. Weil es zwischendurch pers?nlicher wirkt, kannst du dir weiter vorstellen, dass da doch mehr ist.',
       ],
       AppLanguage.en: [
         'What keeps you attached is not only the other person. It is those moments when something suddenly feels more personal than usual. Because those moments are rare enough to feel special and frequent enough to keep hope alive.',
@@ -302,8 +302,8 @@ class DeterministicTemplateLibrary {
     },
     SubPattern.reactive_interest: {
       AppLanguage.de: [
-        'Was dich haelt ist nicht nur die andere Person, sondern auch das, was fruehere Naehe in dir ausgeloest hat. Du misst den jetzigen Stand immer wieder an Momenten, die einmal mehr versprochen haben. Genau dieser Kontrast haelt dich laenger drin, als die Gegenwart es alleine koennte.',
-        'Du bist nicht nur an die Person gebunden, sondern auch an das Gefuehl, dass es schon weiter war. Eigene Investition macht es schwerer loszulassen, selbst wenn von der anderen Seite nichts Gleichwertiges nachkommt.',
+        'Was dich h?lt ist nicht nur die andere Person, sondern auch das, was fr?here N?he in dir ausgel?st hat. Du misst den jetzigen Stand immer wieder an Momenten, die einmal mehr versprochen haben. Genau dieser Kontrast h?lt dich l?nger drin, als die Gegenwart es alleine k?nnte.',
+        'Du bist nicht nur an die Person gebunden, sondern auch an das Gef?hl, dass es schon weiter war. Eigene Investition macht es schwerer loszulassen, selbst wenn von der anderen Seite nichts Gleichwertiges nachkommt.',
       ],
       AppLanguage.en: [
         'What keeps you attached is not only the other person but also what earlier closeness set off in you. You keep measuring the present against moments that once seemed to promise more. That contrast keeps you in it longer than the present could on its own.',
@@ -312,8 +312,8 @@ class DeterministicTemplateLibrary {
     },
     SubPattern.emotional_openness_no_action: {
       AppLanguage.de: [
-        'Was dich haelt ist nicht nur die andere Person. Es ist die Moeglichkeit. Solange niemand benennt, was das hier ist, kann es noch werden, was du dir vorstellst. Genau diese Offenheit ist der eigentliche Haken.',
-        'Du bleibst nicht nur wegen der Naehe, sondern weil aus ihr noch etwas anderes werden koennte. Solange das offen bleibt, ist Hoffnung staerker als das, was tatsaechlich feststeht.',
+        'Was dich h?lt ist nicht nur die andere Person. Es ist die M?glichkeit. Solange niemand benennt, was das hier ist, kann es noch werden, was du dir vorstellst. Genau diese Offenheit ist der eigentliche Haken.',
+        'Du bleibst nicht nur wegen der N?he, sondern weil aus ihr noch etwas anderes werden k?nnte. Solange das offen bleibt, ist Hoffnung st?rker als das, was tats?chlich feststeht.',
       ],
       AppLanguage.en: [
         'What keeps you attached is not only the other person. It is the possibility. As long as nobody names what this is, it can still become what you imagine. That openness is the real hook.',
@@ -322,8 +322,8 @@ class DeterministicTemplateLibrary {
     },
     SubPattern.projection_bias: {
       AppLanguage.de: [
-        'Was dich haelt ist nicht nur die Person. Es ist das, was nie sauber zu Ende gegangen ist. Gerade weil das Ende nicht innerlich abgeschlossen wurde, bleibt es aktiver als vieles von dem, was zwischen euch heute noch real ist.',
-        'Du haengst nicht nur an dem Menschen, sondern auch an der Stelle, an der es offen geblieben ist. Dieses unfertige Ende zieht staerker nach als die gegenwaertige Realitaet.',
+        'Was dich h?lt ist nicht nur die Person. Es ist das, was nie sauber zu Ende gegangen ist. Gerade weil das Ende nicht innerlich abgeschlossen wurde, bleibt es aktiver als vieles von dem, was zwischen euch heute noch real ist.',
+        'Du h?ngst nicht nur an dem Menschen, sondern auch an der Stelle, an der es offen geblieben ist. Dieses unfertige Ende zieht st?rker nach als die gegenw?rtige Realit?t.',
       ],
       AppLanguage.en: [
         'What keeps you attached is not only the person. It is what never came to a clean end. Because the ending was never internally closed, it stays more active than much of what is still real between you today.',
@@ -332,8 +332,8 @@ class DeterministicTemplateLibrary {
     },
     SubPattern.silent_drift: {
       AppLanguage.de: [
-        'Was euch noch haelt ist nicht nur Naehe, sondern auch Geschichte. Vieles fuehlt sich vertraut an, weil ihr lange ineinander gelebt habt. Genau das kann etwas weitertragen, auch wenn die aktive Wahl fuereinander leiser geworden ist.',
-        'Ihr bleibt nicht nur wegen dem, was heute zwischen euch ist, sondern auch wegen dem, was ihr schon aufgebaut habt. Vertrautheit kann etwas laenger zusammenhalten als echte Bewegung.',
+        'Was euch noch h?lt ist nicht nur N?he, sondern auch Geschichte. Vieles f?hlt sich vertraut an, weil ihr lange ineinander gelebt habt. Genau das kann etwas weitertragen, auch wenn die aktive Wahl f?reinander leiser geworden ist.',
+        'Ihr bleibt nicht nur wegen dem, was heute zwischen euch ist, sondern auch wegen dem, was ihr schon aufgebaut habt. Vertrautheit kann etwas l?nger zusammenhalten als echte Bewegung.',
       ],
       AppLanguage.en: [
         'What is still holding you together is not only closeness but also history. A lot feels familiar because you have lived into each other for a long time. That can keep something going even when the active choice for each other has become quieter.',
@@ -342,8 +342,8 @@ class DeterministicTemplateLibrary {
     },
     SubPattern.generic_misalignment: {
       AppLanguage.de: [
-        'Was dich haelt ist nicht nur die andere Person, sondern auch das, was du noch daraus machen koenntest. Solange nichts sauber feststeht, bleibt Raum fuer die guenstigere Version. Genau dieser Raum bindet staerker als die Fakten.',
-        'Du haengst nicht nur an dem, was hier ist, sondern an dem, was es noch werden koennte. Unentschiedene Sachen wirken emotional oft groesser, weil sie nicht gegen die Realitaet verlieren muessen.',
+        'Was dich h?lt ist nicht nur die andere Person, sondern auch das, was du noch daraus machen k?nntest. Solange nichts sauber feststeht, bleibt Raum f?r die g?nstigere Version. Genau dieser Raum bindet st?rker als die Fakten.',
+        'Du h?ngst nicht nur an dem, was hier ist, sondern an dem, was es noch werden k?nnte. Unentschiedene Sachen wirken emotional oft gr??er, weil sie nicht gegen die Realit?t verlieren m?ssen.',
       ],
       AppLanguage.en: [
         'What keeps you attached is not only the other person but also what you could still make of this. As long as nothing is clearly fixed, there is room for the more hopeful version. That space holds more strongly than the facts do.',
@@ -355,8 +355,8 @@ class DeterministicTemplateLibrary {
   static const Map<SubPattern, LanguagePool> frictionTemplates = {
     SubPattern.inconsistent_warmth: {
       AppLanguage.de: [
-        'Immer dann, wenn du glaubst etwas greifen zu koennen, verschwindet es wieder. Die andere Person gibt kurz etwas frei und zieht sich dann zurueck. Genau dieses Muster haelt dich im Deuten statt im Wissen.',
-        'Es kommt etwas von der anderen Person, du reagierst darauf, dann bricht es wieder ab. Das ist nicht nur unklar, sondern ein Ablauf, der dich jedes Mal neu lesen laesst statt endlich zu verstehen.',
+        'Immer dann, wenn du glaubst etwas greifen zu k?nnen, verschwindet es wieder. Die andere Person gibt kurz etwas frei und zieht sich dann zur?ck. Genau dieses Muster h?lt dich im Deuten statt im Wissen.',
+        'Es kommt etwas von der anderen Person, du reagierst darauf, dann bricht es wieder ab. Das ist nicht nur unklar, sondern ein Ablauf, der dich jedes Mal neu lesen l?sst statt endlich zu verstehen.',
       ],
       AppLanguage.en: [
         'Each time you think you can finally grasp something, it disappears again. The other person opens something briefly and then pulls back. That is exactly what keeps you in interpretation instead of knowledge.',
@@ -365,8 +365,8 @@ class DeterministicTemplateLibrary {
     },
     SubPattern.reactive_interest: {
       AppLanguage.de: [
-        'Jedes Mal wenn du mehr gibst, muss von der anderen Seite nicht automatisch mehr kommen. Stattdessen bleibt es oft bei Antwort auf deinen Einsatz. Genau so veraendert sich wenig, obwohl viel in Bewegung wirkt.',
-        'Du machst einen Schritt, die andere Person reagiert darauf, aber sie baut kaum selbst weiter. Das klingt nach Beteiligung, laesst den eigentlichen Einsatz aber weiter bei dir.',
+        'Jedes Mal wenn du mehr gibst, muss von der anderen Seite nicht automatisch mehr kommen. Stattdessen bleibt es oft bei Antwort auf deinen Einsatz. Genau so ver?ndert sich wenig, obwohl viel in Bewegung wirkt.',
+        'Du machst einen Schritt, die andere Person reagiert darauf, aber sie baut kaum selbst weiter. Das klingt nach Beteiligung, l?sst den eigentlichen Einsatz aber weiter bei dir.',
       ],
       AppLanguage.en: [
         'Each time you give more, the other side does not automatically give more too. Instead, it often stays at a response to your effort. That is how little changes even while a lot seems to be moving.',
@@ -375,8 +375,8 @@ class DeterministicTemplateLibrary {
     },
     SubPattern.emotional_openness_no_action: {
       AppLanguage.de: [
-        'Jedes Mal wenn Klarheit moeglich waere, wird sie verschoben. Das ist kein Zufall. Nicht-Benennung hat eine Funktion - sie haelt die Situation offen fuer denjenigen der weniger festlegen will.',
-        'An dem Punkt, an dem man sagen muesste was das hier ist, weicht die andere Person aus oder verlangsamt alles wieder. So bleibt fuer sie alles offen, waehrend du in derselben Unklarheit weiterhaust.',
+        'Jedes Mal wenn Klarheit m?glich w?re, wird sie verschoben. Das ist kein Zufall. Nicht-Benennung hat eine Funktion - sie h?lt die Situation offen f?r denjenigen der weniger festlegen will.',
+        'An dem Punkt, an dem man sagen m?sste was das hier ist, weicht die andere Person aus oder verlangsamt alles wieder. So bleibt f?r sie alles offen, w?hrend du in derselben Unklarheit weiterhaust.',
       ],
       AppLanguage.en: [
         'Every time clarity becomes possible, it gets postponed. That is not random. Not naming it has a function: it keeps the situation open for the person who wants less commitment.',
@@ -385,8 +385,8 @@ class DeterministicTemplateLibrary {
     },
     SubPattern.projection_bias: {
       AppLanguage.de: [
-        'Du pruefst innerlich ob ein anderes Verhalten damals etwas geaendert haette. Diese Frage haelt das Ende offen - weil sie impliziert dass es noch nicht endgueltig ist. Aber die Antwort darauf aendert das Ergebnis nicht mehr.',
-        'Du pruefst innerlich ob ein anderes Verhalten damals etwas geaendert haette. Diese Frage haelt das Ende offen - weil sie impliziert dass es noch nicht endgueltig ist. Aber die Antwort darauf aendert das Ergebnis nicht mehr.',
+        'Du pr?fst innerlich ob ein anderes Verhalten damals etwas ge?ndert h?tte. Diese Frage h?lt das Ende offen - weil sie impliziert dass es noch nicht endg?ltig ist. Aber die Antwort darauf ?ndert das Ergebnis nicht mehr.',
+        'Du gehst innerlich immer wieder durch dasselbe Ende - nicht weil du Antworten findest, sondern weil du das Ende noch nicht als endgültig akzeptiert hast. Genau das hält die Frage offen, obwohl sie sich längst nicht mehr beantworten lässt.',
       ],
       AppLanguage.en: [
         'You keep internally testing whether different behavior back then would have changed things. That question keeps the ending open because it implies it is not final yet. But the answer no longer changes the outcome.',
@@ -395,7 +395,7 @@ class DeterministicTemplateLibrary {
     },
     SubPattern.silent_drift: {
       AppLanguage.de: [
-        'Schwierige Punkte werden nicht wirklich geloest, sondern stehen gelassen. Das haelt den Frieden kurzfristig, baut aber laenger Distanz auf. Genau deshalb fuehlt es sich ruhig an und gleichzeitig leerer.',
+        'Schwierige Punkte werden nicht wirklich gel?st, sondern stehen gelassen. Das h?lt den Frieden kurzfristig, baut aber l?nger Distanz auf. Genau deshalb f?hlt es sich ruhig an und gleichzeitig leerer.',
         'Wenn etwas nicht passt, wird eher ausgewichen als durchgegangen. So bleibt nach jedem Thema ein Rest zwischen euch stehen, der mit der Zeit normaler wirkt als er sein sollte.',
       ],
       AppLanguage.en: [
@@ -405,8 +405,8 @@ class DeterministicTemplateLibrary {
     },
     SubPattern.generic_misalignment: {
       AppLanguage.de: [
-        'Ihr zieht nicht dieselbe Konsequenz aus dem, was hier passiert. Eine Seite liest schon mehr hinein, waehrend die andere beweglicher bleibt. Genau dadurch entsteht Reibung, auch ohne offenen Konflikt.',
-        'Es wirkt offen, aber ihr benutzt diese Offenheit nicht gleich. Fuer eine Person bedeutet sie Hoffnung, fuer die andere nur Aufschub. Daraus entsteht das eigentliche Problem.',
+        'Ihr zieht nicht dieselbe Konsequenz aus dem, was hier passiert. Eine Seite liest schon mehr hinein, w?hrend die andere beweglicher bleibt. Genau dadurch entsteht Reibung, auch ohne offenen Konflikt.',
+        'Es wirkt offen, aber ihr benutzt diese Offenheit nicht gleich. F?r eine Person bedeutet sie Hoffnung, f?r die andere nur Aufschub. Daraus entsteht das eigentliche Problem.',
       ],
       AppLanguage.en: [
         'You are not drawing the same consequence from what is happening here. One side is already reading more into it while the other remains freer to move. That is exactly how friction appears even without open conflict.',
@@ -418,62 +418,62 @@ class DeterministicTemplateLibrary {
   static const Map<SubPattern, LanguagePool> imbalanceTemplates = {
     SubPattern.inconsistent_warmth: {
       AppLanguage.de: [
-        'Die emotionale Kostenlast liegt eher bei der Seite die beobachtet, interpretiert und wartet.',
-        'Mehr Aufmerksamkeit scheint hier auf einer Seite zu liegen als auf der anderen.',
+        'Du beobachtest, interpretierst und wartest — die andere Person tut das nicht. Sie gibt etwas frei wenn es ihr passt und zieht sich zurück ohne zu erklären warum. Das bedeutet: Du trägst die emotionale Arbeit dieser Verbindung fast alleine, während für die andere Seite nichts auf dem Spiel steht.',
+        'Einer von euch hat diese Verbindung zu etwas gemacht das Aufmerksamkeit kostet. Der andere nicht. Solange das so bleibt, wächst die Schieflage still weiter — nicht weil jemand böswillig ist, sondern weil Unklarheit immer der Seite nützt die weniger will.',
       ],
       AppLanguage.en: [
-        'The emotional cost seems to sit more with the side that watches, interprets, and waits.',
-        'More attention appears to be concentrated on one side than the other.',
+        'You are the one watching, interpreting, and waiting. The other person is not doing that. They open something when it suits them and pull back without explanation. That means you are carrying the emotional work of this connection almost alone while nothing is at stake for them.',
+        'One of you has turned this into something that costs attention. The other has not. As long as that stays true, the imbalance keeps growing quietly — not because anyone is acting badly, but because uncertainty always benefits the side that wants less.',
       ],
     },
     SubPattern.reactive_interest: {
       AppLanguage.de: [
-        'Mehr emotionale Arbeit liegt bei der Seite die anstoesst und offen haelt.',
-        'Die Schieflage entsteht dort wo Initiative und Geduld nicht gleich verteilt sind.',
+        'Du bist derjenige der Kontakt hält, öffnet und am Laufen lässt. Von der anderen Seite kommt Reaktion — aber kaum eigener Antrieb. Das hat einen Preis: Du investierst in etwas das sich nur bewegt wenn du es bewegst. Hörst du auf anzuschieben, zeigt sich was wirklich da ist.',
+        'Initiative liegt fast ausschließlich bei dir. Das bedeutet nicht dass die andere Person desinteressiert ist — aber es bedeutet dass du gerade mehr in diese Verbindung einzahlst als zurückkommt. Diese Schieflage ist unsichtbar solange du sie durch eigenen Einsatz ausgleichst.',
       ],
       AppLanguage.en: [
-        'More emotional work is sitting with the side that initiates and keeps things open.',
-        'The imbalance appears where initiative and patience are not distributed evenly.',
+        'You are the one keeping contact alive, opening things up, and keeping it moving. What comes from the other side is reaction — but almost no drive of their own. That has a cost: you are investing in something that only moves when you move it. If you stop pushing, you will see what is actually there.',
+        'Initiative sits almost entirely with you. That does not mean the other person is uninterested — but it does mean you are currently putting more into this connection than is coming back. That imbalance stays invisible as long as you keep compensating for it through your own effort.',
       ],
     },
     SubPattern.emotional_openness_no_action: {
       AppLanguage.de: [
-        'Die hoeheren Kosten traegt eher die Seite die Unsicherheit aushalten muss.',
-        'Mehr Risiko liegt bei der Seite die bei Benennung mehr verlieren wuerde.',
+        'Die Unsicherheit darüber was das hier ist trägst du. Die andere Person nicht — für sie bleibt alles offen und beweglich, ohne dass sie dafür einen Preis zahlt. Du hältst etwas aufrecht das für dich Kosten hat und für die andere Seite nur Vorteile bringt solange nichts benannt wird.',
+        'Nähe ohne Benennung funktioniert unterschiedlich für euch beide. Für dich bedeutet sie Fragen, Warten und emotionale Investition ohne Gewissheit. Für die andere Person bedeutet sie Verbindung ohne Verpflichtung. Diese Asymmetrie ist kein Zufall — sie ist die Struktur in der ihr gerade lebt.',
       ],
       AppLanguage.en: [
-        'The higher cost is being carried by the side that has to absorb the uncertainty.',
-        'More risk sits with the side that would lose more if this were named directly.',
+        'You are the one carrying the uncertainty about what this is. The other person is not — for them everything stays open and flexible without any cost. You are sustaining something that has a price for you and only brings advantages for the other side as long as nothing is named.',
+        'Closeness without naming works differently for each of you. For you it means questions, waiting, and emotional investment without certainty. For the other person it means connection without commitment. That asymmetry is not accidental — it is the structure you are currently living inside.',
       ],
     },
     SubPattern.projection_bias: {
       AppLanguage.de: [
-        'Die Restbindung scheint staerker auf deiner Seite zu liegen.',
-        'Mehr Verarbeitung und mehr offener Schmerz liegen eher auf einer Seite als auf beiden.',
+        'Die Verarbeitung dieses Endes liegt fast ausschließlich bei dir. Die andere Person hat ihren Abschluss bereits gefunden oder sucht ihn nicht mehr. Du trägst den offenen Rest — die Fragen, die Wiederholungen im Kopf, den Schmerz — während für die andere Seite dieses Kapitel längst weitergeblättert ist.',
+        'Was von dieser Verbindung noch aktiv ist lebt hauptsächlich in dir. Das bedeutet nicht dass das was ihr hattet nicht real war — aber es bedeutet dass du gerade alleine weitermachst was zwischen euch eigentlich zu zweit war. Diese Einsamkeit im Nachhinein ist die eigentliche Schieflage.',
       ],
       AppLanguage.en: [
-        'The residual attachment appears stronger on your side.',
-        'More processing and more open pain seem to be concentrated on one side rather than both.',
+        'The processing of this ending sits almost entirely with you. The other person has already found their closure or is no longer looking for it. You are carrying the open remainder — the questions, the replaying, the pain — while for them this chapter has long since moved on.',
+        'What is still active from this connection lives mainly inside you. That does not mean what you had was not real — but it does mean you are currently continuing alone what was once shared between two people. That loneliness after the fact is the real imbalance.',
       ],
     },
     SubPattern.silent_drift: {
       AppLanguage.de: [
-        'Mehr Beziehungsarbeit scheint gerade auf einer Seite zu liegen als auf der anderen.',
-        'Die Last verschiebt sich dorthin wo Probleme noch bemerkt, aber nicht gemeinsam getragen werden.',
+        'Einer von euch bemerkt was sich verändert hat — der andere weniger oder nicht. Derjenige der es bemerkt trägt mehr: mehr Sorge, mehr Anpassung, mehr stille Arbeit daran die Beziehung zusammenzuhalten. Das ist keine faire Verteilung, auch wenn niemand das offen ausspricht.',
+        'Beziehungsarbeit ist gerade ungleich verteilt. Wer mehr investiert damit es ruhig bleibt, zahlt einen Preis den die andere Seite nicht sieht. Dieser unsichtbare Einsatz erschöpft — nicht durch Streit, sondern durch das dauerhafte Auffangen von dem was nicht angesprochen wird.',
       ],
       AppLanguage.en: [
-        'More relationship work appears to be sitting on one side than the other.',
-        'The load shifts toward the side that still notices the problems without carrying them jointly.',
+        'One of you is noticing what has changed — the other less so or not at all. The one who notices carries more: more worry, more adjusting, more quiet work to hold the relationship together. That is not a fair distribution even if nobody says it out loud.',
+        'Relationship work is currently unevenly distributed. Whoever is investing more to keep things calm is paying a price the other side does not see. That invisible effort is exhausting — not through fighting, but through the constant absorbing of what is not being addressed.',
       ],
     },
     SubPattern.generic_misalignment: {
       AppLanguage.de: [
-        'Mehr Unsicherheit scheint eine Seite bereits staerker zu beschaeftigen.',
-        'Die Kosten sind nicht gleich verteilt, auch wenn das nach aussen noch ruhig wirkt.',
+        'Eine Seite hat aus dem was hier passiert bereits mehr gemacht als die andere. Sie denkt mehr darüber nach, richtet sich stärker danach aus und trägt mehr Unsicherheit. Das ist die eigentliche Schieflage — nicht was gesagt oder nicht gesagt wurde, sondern wer wie viel investiert hat ohne dass das je ausgeglichen wurde.',
+        'Wer mehr will trägt automatisch mehr. In dieser Situation gilt das gerade für dich. Du hast mehr von dir gegeben als zurückgekommen ist — und solange das nicht angesprochen wird, bleibt diese Ungleichheit der stille Rahmen in dem ihr euch bewegt.',
       ],
       AppLanguage.en: [
-        'More uncertainty already seems to be occupying one side more strongly.',
-        'The costs are not evenly distributed even if it still looks calm from the outside.',
+        'One side has already made more of what is happening here than the other. They think about it more, organize themselves around it more, and carry more uncertainty. That is the real imbalance — not what was or was not said, but who has invested how much without that ever being matched.',
+        'Whoever wants more automatically carries more. In this situation that is currently you. You have given more of yourself than has come back — and as long as that goes unaddressed, that inequality stays the quiet frame around everything you are doing together.',
       ],
     },
   };
@@ -481,8 +481,8 @@ class DeterministicTemplateLibrary {
   static const Map<SubPattern, LanguagePool> timingTemplates = {
     SubPattern.inconsistent_warmth: {
       AppLanguage.de: [
-        'Wenn das Verhalten so ungleichmaessig bleibt, bleibt auch dein Stand in einigen Wochen noch offen.',
-        'Ohne einen klaren Moment von Eindeutigkeit laeuft diese Situation eher weiter als dass sie sich selbst klaert.',
+        'Wenn das Verhalten so ungleichm??ig bleibt, bleibt auch dein Stand in einigen Wochen noch offen.',
+        'Ohne einen klaren Moment von Eindeutigkeit l?uft diese Situation eher weiter als dass sie sich selbst kl?rt.',
       ],
       AppLanguage.en: [
         'If the behavior stays this uneven, your position will still be open in a few weeks.',
@@ -502,7 +502,7 @@ class DeterministicTemplateLibrary {
     SubPattern.emotional_openness_no_action: {
       AppLanguage.de: [
         'Wenn Benennung weiter ausbleibt, bleibt diese Verbindung genau in dem Zwischenzustand in dem sie jetzt schon lebt.',
-        'Diese Verbindung kann lange weiterlaufen, aber ohne Benennung klaert sie sich nicht von selbst.',
+        'Diese Verbindung kann lange weiterlaufen, aber ohne Benennung kl?rt sie sich nicht von selbst.',
       ],
       AppLanguage.en: [
         'If naming keeps being avoided, this connection stays in the same in-between state it is already living in.',
@@ -511,8 +511,8 @@ class DeterministicTemplateLibrary {
     },
     SubPattern.projection_bias: {
       AppLanguage.de: [
-        'Ohne aktive Verarbeitung bleibt die Bindung innerlich aktiv, auch wenn nach aussen nichts mehr passiert.',
-        'Die Intensitaet kann nachlassen, aber ohne Verarbeitung dauert der Rest laenger als noetig.',
+        'Ohne aktive Verarbeitung bleibt die Bindung innerlich aktiv, auch wenn nach au?en nichts mehr passiert.',
+        'Die Intensit?t kann nachlassen, aber ohne Verarbeitung dauert der Rest l?nger als n?tig.',
       ],
       AppLanguage.en: [
         'Without active processing the bond stays internally active even if nothing is happening externally anymore.',
@@ -532,7 +532,7 @@ class DeterministicTemplateLibrary {
     SubPattern.generic_misalignment: {
       AppLanguage.de: [
         'Wenn Verhalten und Richtung weiter auseinanderlaufen, bleibt diese Situation offen ohne wirklich voranzugehen.',
-        'Ohne sichtbare Veraenderung in Initiative oder Klarheit bleibt hier eher Schwebezustand als Entwicklung.',
+        'Ohne sichtbare Ver?nderung in Initiative oder Klarheit bleibt hier eher Schwebezustand als Entwicklung.',
       ],
       AppLanguage.en: [
         'If behavior and direction keep drifting apart, this situation stays open without truly moving forward.',
@@ -545,7 +545,7 @@ class DeterministicTemplateLibrary {
     SubPattern.inconsistent_warmth: {
       AppLanguage.de: [
         'Es wirkt offen. Aber offen ist nicht dasselbe wie getragen.',
-        'Es fuehlt sich persoenlich an. Aber persoenlich ist nicht automatisch verbindlich.',
+        'Es f?hlt sich pers?nlich an. Aber pers?nlich ist nicht automatisch verbindlich.',
       ],
       AppLanguage.en: [
         'It looks open, but open is not the same as supported.',
@@ -564,8 +564,8 @@ class DeterministicTemplateLibrary {
     },
     SubPattern.emotional_openness_no_action: {
       AppLanguage.de: [
-        'Es fuehlt sich nach Naehe an. Aber Naehe ohne Benennung bleibt auf offenen Bedingungen.',
-        'Dauer wirkt stark. Aber Dauer ist kein Beweis fuer Absicht.',
+        'Es f?hlt sich nach N?he an. Aber N?he ohne Benennung bleibt auf offenen Bedingungen.',
+        'Dauer wirkt stark. Aber Dauer ist kein Beweis f?r Absicht.',
       ],
       AppLanguage.en: [
         'It feels like closeness, but closeness without naming stays on open terms.',
@@ -574,7 +574,7 @@ class DeterministicTemplateLibrary {
     },
     SubPattern.projection_bias: {
       AppLanguage.de: [
-        'Es fuehlt sich an wie Bindung an die Person. Aber aktiv bleibt vor allem das unfertige Ende.',
+        'Es f?hlt sich an wie Bindung an die Person. Aber aktiv bleibt vor allem das unfertige Ende.',
         'Zeit vergeht. Aber Zeit allein verarbeitet nichts.',
       ],
       AppLanguage.en: [
@@ -585,7 +585,7 @@ class DeterministicTemplateLibrary {
     SubPattern.silent_drift: {
       AppLanguage.de: [
         'Es gibt vielleicht keinen offenen Streit. Aber fehlender Streit ist nicht dasselbe wie fehlendes Problem.',
-        'Es fuehlt sich stabil an. Aber stabil und lebendig sind nicht dasselbe.',
+        'Es f?hlt sich stabil an. Aber stabil und lebendig sind nicht dasselbe.',
       ],
       AppLanguage.en: [
         'There may be no open fighting, but no fighting is not the same as no problem.',
@@ -595,7 +595,7 @@ class DeterministicTemplateLibrary {
     SubPattern.generic_misalignment: {
       AppLanguage.de: [
         'Es wirkt vielversprechend. Aber Offenheit ist noch keine Gegenseitigkeit.',
-        'Es fuehlt sich intensiv an. Aber Intensitaet ist noch keine Richtung.',
+        'Es f?hlt sich intensiv an. Aber Intensit?t ist noch keine Richtung.',
       ],
       AppLanguage.en: [
         'It looks promising, but openness is not mutuality yet.',
@@ -607,62 +607,62 @@ class DeterministicTemplateLibrary {
   static const Map<SubPattern, LanguagePool> guidanceTemplates = {
     SubPattern.inconsistent_warmth: {
       AppLanguage.de: [
-        'Was dich festhaelt ist die Deutung kleiner Unterschiede als belastbare Aussage.',
-        'Du bleibst eher an Momenten haengen als an einem klaren Muster.',
+        'Du liest die Momente in denen mehr kommt als Beweis dafür dass da etwas ist. Aber Ausnahmen sind kein Muster. Was du als Interesse deutest ist wahrscheinlich einfach die natürliche Schwankung von jemandem der noch nicht entschieden hat ob er wirklich investieren will. Das Gefühl dass da etwas ist kann stimmen — aber es sagt dir nichts darüber ob die andere Person bereit ist daraus etwas zu machen.',
+        'Du wartest darauf dass mehr Kontakt automatisch mehr Klarheit bringt. Das wird nicht passieren. Mehr Oberfläche zeigt dir nicht ob jemand wirklich will — es zeigt dir nur ob jemand verfügbar ist. Verfügbarkeit und Absicht sind nicht dasselbe, und gerade verwechselst du beides.',
       ],
       AppLanguage.en: [
-        'What keeps you stuck is reading small differences as reliable evidence.',
-        'You are staying attached more to moments than to a clear pattern.',
+        'You are reading the moments when more comes through as proof that something is there. But exceptions are not a pattern. What you are interpreting as interest is probably just the natural fluctuation of someone who has not yet decided whether they want to invest. The feeling that something is there may be accurate — but it tells you nothing about whether the other person is ready to do anything with it.',
+        'You are waiting for more contact to automatically bring more clarity. That will not happen. More surface does not show you whether someone truly wants this — it only shows you whether someone is available. Availability and intention are not the same thing, and right now you are confusing the two.',
       ],
     },
     SubPattern.reactive_interest: {
       AppLanguage.de: [
-        'Was dich festhaelt ist die Gleichsetzung von Rueckmeldung und Investition.',
-        'Du schuetzt gerade einen Rhythmus der dir Offenheit signalisiert ohne Richtung zu geben.',
+        'Du deutest Antworten als Interesse. Aber jemand der antwortet hat noch nicht entschieden ob er will — er hat nur entschieden dass er nicht abbricht. Das ist ein wichtiger Unterschied. Solange die Initiative fast ausschließlich bei dir liegt, weißt du nicht was da ist. Du weißt nur was du aufgebaut hast.',
+        'Du misst den Stand dieser Verbindung daran wie viel ihr euch schreibt. Aber Quantität zeigt dir nicht die Richtung. Die eigentliche Frage ist nicht wie viel Kontakt da ist, sondern von wem er ausgeht. Erst wenn du nicht mehr der Einzige bist der anschiebst, siehst du was diese Verbindung von sich aus trägt.',
       ],
       AppLanguage.en: [
-        'What keeps you stuck is treating response as investment.',
-        'You are currently protecting a rhythm that signals openness without giving direction.',
+        'You are reading replies as interest. But someone who replies has not yet decided whether they want this — they have only decided not to stop. That is an important difference. As long as initiative sits almost entirely with you, you do not know what is there. You only know what you have built.',
+        'You are measuring the level of this connection by how much you are in contact. But quantity does not show you direction. The real question is not how much contact there is but where it comes from. Only once you are no longer the only one pushing will you see what this connection carries on its own.',
       ],
     },
     SubPattern.emotional_openness_no_action: {
       AppLanguage.de: [
-        'Was dich festhaelt ist die Hoffnung dass echte Naehe irgendwann automatisch klare Absicht nachzieht.',
-        'Du liest Offenheit noch als Vorstufe zu Klarheit statt als moegliche Endform.',
+        'Du liest die Nähe die zwischen euch da ist als Vorstufe zu etwas Eindeutigem. Aber Nähe ohne Benennung ist keine Vorstufe — sie ist eine eigene stabile Form. Für die andere Person muss aus dieser Nähe nichts werden. Sie funktioniert für sie genau so wie sie ist. Was du als "noch nicht angekommen" erlebst ist für die andere Seite möglicherweise bereits das Ziel.',
+        'Du glaubst dass mehr Zeit automatisch mehr Klarheit bringt. Aber diese Verbindung besteht schon eine Weile und hat sich nicht von selbst geklärt. Dauer ist kein Beweis dafür dass etwas auf Klarheit zusteuert — manchmal ist Dauer genau das Gegenteil: der Beweis dass jemand kein Interesse daran hat etwas zu benennen.',
       ],
       AppLanguage.en: [
-        'What keeps you stuck is the hope that real closeness will eventually produce clear intention on its own.',
-        'You are still reading openness as a stage before clarity rather than as a possible final form.',
+        'You are reading the closeness between you as a precursor to something more defined. But closeness without naming is not a precursor — it is a stable form of its own. For the other person, nothing has to come from this closeness. It works for them exactly as it is. What you experience as something that has not arrived yet may already be the destination for the other side.',
+        'You believe that more time will automatically bring more clarity. But this connection has already existed for a while and has not clarified itself. Duration is not proof that something is moving toward definition — sometimes duration is exactly the opposite: proof that someone has no interest in naming anything.',
       ],
     },
     SubPattern.projection_bias: {
       AppLanguage.de: [
-        'Was dich festhaelt ist nicht nur die Person, sondern die fehlende innere Schliessung.',
-        'Du versuchst noch Sinn aus einem Ende zu ziehen das emotional nicht sauber verarbeitet wurde.',
+        'Du denkst du hängst an der Person. Aber was dich wirklich festhält ist das unfertige Ende — die Fragen die offen geblieben sind, die Momente die du immer wieder durchgehst, die Version von euch die es nie ganz gegeben hat. Die Person ist der Ankerpunkt für etwas das in dir selbst noch nicht abgeschlossen ist. Solange du das nicht trennst, bleibt sie größer als sie heute noch ist.',
+        'Du versuchst durch weiteres Nachdenken zu verstehen was schiefgelaufen ist. Aber dieses Verstehen wird dir keinen Abschluss geben — es hält das Ende nur länger offen. Was du suchst ist keine Erklärung. Was du brauchst ist ein innerer Schnitt, der unabhängig davon funktioniert ob du je eine Antwort bekommst.',
       ],
       AppLanguage.en: [
-        'What keeps you stuck is not only the person but the missing internal closure.',
-        'You are still trying to extract meaning from an ending that has not been processed cleanly.',
+        'You think you are attached to the person. But what is really holding you is the unfinished ending — the questions that stayed open, the moments you keep replaying, the version of you two that never fully existed. The person is the anchor point for something inside you that has not closed yet. As long as you do not separate those two things, they stay larger than they really are today.',
+        'You are trying to understand what went wrong by thinking about it more. But that understanding will not give you closure — it only keeps the ending open longer. What you are looking for is not an explanation. What you need is an internal cut that works regardless of whether you ever get an answer.',
       ],
     },
     SubPattern.silent_drift: {
       AppLanguage.de: [
-        'Was euch festhaelt ist die Deutung von Schweigen als Schonung der Beziehung.',
-        'Ihr schuetzt gerade Ruhe staerker als Klarheit.',
+        'Du liest das Ausbleiben von Streit als Zeichen dass es euch gut geht. Aber Schweigen über schwierige Dinge ist kein Zeichen von Stabilität — es ist ein Zeichen dass schwierige Dinge nicht mehr ausgesprochen werden. Was du als Ruhe erlebst ist möglicherweise bereits Distanz die sich als Normalzustand etabliert hat.',
+        'Du denkst dass ihr euch wieder annähern werdet wenn der richtige Moment kommt. Aber dieser Moment kommt nicht von alleine. Was zwischen euch liegt wird nicht kleiner wenn ihr es liegen lasst — es wird normaler. Und je normaler es wird, desto schwerer wird es anzusprechen.',
       ],
       AppLanguage.en: [
-        'What keeps you stuck is reading silence as protection of the relationship.',
-        'You are currently protecting calm more than clarity.',
+        'You are reading the absence of conflict as a sign that things are fine. But silence about difficult things is not a sign of stability — it is a sign that difficult things are no longer being spoken. What you experience as calm may already be distance that has established itself as the new normal.',
+        'You think you will reconnect when the right moment comes. But that moment does not arrive on its own. What sits between you does not get smaller when you leave it there — it becomes more normal. And the more normal it becomes, the harder it gets to bring up.',
       ],
     },
     SubPattern.generic_misalignment: {
       AppLanguage.de: [
-        'Was dich festhaelt ist die Deutung von Offenheit als spaetere Gewissheit.',
-        'Du liest noch Potenzial in etwas das bisher vor allem unentschieden bleibt.',
+        'Du liest die Offenheit dieser Situation als Zeichen dass noch alles möglich ist. Aber Offenheit bedeutet nicht Potenzial — sie bedeutet dass noch keine Entscheidung gefallen ist. Und solange keine Entscheidung fällt, trägst du die Kosten dieser Offenheit während die andere Seite ihre Optionen behält.',
+        'Du wartest darauf dass sich die Situation von selbst klärt. Aber unentschiedene Situationen klären sich nicht — sie verfestigen sich. Was heute noch offen wirkt wird in einigen Wochen einfach der Stand sein an dem ihr euch eingependelt habt. Ohne aktive Veränderung ist Schwebezustand kein Übergang sondern das Ergebnis.',
       ],
       AppLanguage.en: [
-        'What keeps you stuck is reading openness as future certainty.',
-        'You are still reading potential into something that mostly remains undecided.',
+        'You are reading the openness of this situation as a sign that everything is still possible. But openness does not mean potential — it means no decision has been made yet. And as long as no decision is made, you are carrying the cost of that openness while the other side keeps their options.',
+        'You are waiting for the situation to clarify itself. But undecided situations do not clarify — they solidify. What looks open today will in a few weeks simply be the level you have settled into. Without active change, being suspended is not a transition — it is the result.',
       ],
     },
   };
@@ -670,8 +670,8 @@ class DeterministicTemplateLibrary {
   static const Map<SubPattern, LanguagePool> summaryTemplates = {
     SubPattern.inconsistent_warmth: {
       AppLanguage.de: [
-        'Entscheidend ist hier nicht ob da etwas ist, sondern ob das Verhalten der anderen Person deutlich genug wird, um darauf etwas aufzubauen. Solange das nicht passiert, traegst du mehr Hoffnung als Gewissheit.',
-        'Die offene Frage ist nicht, ob du etwas spueren kannst. Die offene Frage ist, ob von der anderen Seite genug kommt, damit daraus wirklich etwas werden kann.',
+        'Entscheidend ist hier nicht ob da etwas ist, sondern ob das Verhalten der anderen Person deutlich genug wird, um darauf etwas aufzubauen. Solange das nicht passiert, tr?gst du mehr Hoffnung als Gewissheit.',
+        'Die offene Frage ist nicht, ob du etwas sp?ren kannst. Die offene Frage ist, ob von der anderen Seite genug kommt, damit daraus wirklich etwas werden kann.',
       ],
       AppLanguage.en: [
         'What matters here is not whether something is there, but whether the other person becomes clear enough in their behavior for anything to be built on it. Until that happens, you are carrying more hope than certainty.',
@@ -680,7 +680,7 @@ class DeterministicTemplateLibrary {
     },
     SubPattern.reactive_interest: {
       AppLanguage.de: [
-        'Diese Sache zeigt erst dann ihren wirklichen Stand, wenn du sie nicht weiter allein anschiebst. Was dann uebrig bleibt ist naeher an der Wahrheit als alles, was auf Reaktion aufgebaut ist.',
+        'Diese Sache zeigt erst dann ihren wirklichen Stand, wenn du sie nicht weiter allein anschiebst. Was dann ?brig bleibt ist n?her an der Wahrheit als alles, was auf Reaktion aufgebaut ist.',
         'Entscheidend ist hier nicht wie viel geschrieben wird, sondern wer von sich aus kommt. Erst daran zeigt sich, ob das hier wirklich auf zwei Seiten steht.',
       ],
       AppLanguage.en: [
@@ -690,8 +690,8 @@ class DeterministicTemplateLibrary {
     },
     SubPattern.emotional_openness_no_action: {
       AppLanguage.de: [
-        'Solange niemand benennt, was das hier ist, bleibt es genau das: Nahe genug, um dich zu halten, offen genug, um nichts entscheiden zu muessen. Erst Benennung trennt Hoffnung von Realitaet.',
-        'Die Schluesselfrage ist nicht, ob zwischen euch etwas da ist. Die Schluesselfrage ist, ob die andere Person bereit ist, daraus etwas Eindeutiges zu machen.',
+        'Solange niemand benennt, was das hier ist, bleibt es genau das: Nahe genug, um dich zu halten, offen genug, um nichts entscheiden zu m?ssen. Erst Benennung trennt Hoffnung von Realit?t.',
+        'Die Schl?sselfrage ist nicht, ob zwischen euch etwas da ist. Die Schl?sselfrage ist, ob die andere Person bereit ist, daraus etwas Eindeutiges zu machen.',
       ],
       AppLanguage.en: [
         'As long as nobody names what this is, it stays exactly that: close enough to hold you, open enough to avoid a decision. Naming is what separates hope from reality.',
@@ -700,8 +700,8 @@ class DeterministicTemplateLibrary {
     },
     SubPattern.projection_bias: {
       AppLanguage.de: [
-        'Der entscheidende Teil liegt nicht mehr zwischen euch, sondern in dem, was in dir noch weiterlaeuft. Solange das Ende innerlich nicht sauber schliesst, bleibt auch die Person groesser als sie heute noch ist.',
-        'Was jetzt geloest werden muss ist nicht dieselbe Beziehung wie frueher, sondern der offene Rest davon. Genau daran haengst du mehr als an der gegenwaertigen Realitaet.',
+        'Der entscheidende Teil liegt nicht mehr zwischen euch, sondern in dem, was in dir noch weiterl?uft. Solange das Ende innerlich nicht sauber schlie?t, bleibt auch die Person gr??er als sie heute noch ist.',
+        'Was jetzt gel?st werden muss ist nicht dieselbe Beziehung wie fr?her, sondern der offene Rest davon. Genau daran h?ngst du mehr als an der gegenw?rtigen Realit?t.',
       ],
       AppLanguage.en: [
         'The decisive part is no longer between you, but in what is still running inside you. As long as the ending does not close cleanly internally, the person stays larger than they really are today.',
@@ -710,8 +710,8 @@ class DeterministicTemplateLibrary {
     },
     SubPattern.silent_drift: {
       AppLanguage.de: [
-        'Diese Beziehung ist nicht vorbei - aber sie laeuft nicht mehr von selbst. Was sie jetzt braucht ist eine bewusste Entscheidung fuereinander, nicht noch mehr Routine.',
-        'Solange schwierige Dinge unausgesprochen bleiben, traegt euch eher Gewohnheit als Naehe. Entscheidend ist nicht Ruhe, sondern ob ihr wieder ehrlich aufeinander zugeht.',
+        'Diese Beziehung ist nicht vorbei - aber sie l?uft nicht mehr von selbst. Was sie jetzt braucht ist eine bewusste Entscheidung f?reinander, nicht noch mehr Routine.',
+        'Solange schwierige Dinge unausgesprochen bleiben, tr?gt euch eher Gewohnheit als N?he. Entscheidend ist nicht Ruhe, sondern ob ihr wieder ehrlich aufeinander zugeht.',
       ],
       AppLanguage.en: [
         'This relationship is not over, but it is no longer running on its own. What it needs now is a deliberate choice for each other, not more routine.',
@@ -720,7 +720,7 @@ class DeterministicTemplateLibrary {
     },
     SubPattern.generic_misalignment: {
       AppLanguage.de: [
-        'Solange eine Seite mehr wartet, mehr denkt und mehr daraus macht als die andere, bleibt das hier ungleich. Entscheidend ist nicht Intensitaet, sondern ob die andere Seite dieselbe Konsequenz zieht.',
+        'Solange eine Seite mehr wartet, mehr denkt und mehr daraus macht als die andere, bleibt das hier ungleich. Entscheidend ist nicht Intensit?t, sondern ob die andere Seite dieselbe Konsequenz zieht.',
         'Was hier fehlt ist nicht noch mehr Offenheit, sondern ein Verhalten, das eindeutig genug wird. Erst dann zeigt sich, ob ihr wirklich am selben Punkt steht.',
       ],
       AppLanguage.en: [

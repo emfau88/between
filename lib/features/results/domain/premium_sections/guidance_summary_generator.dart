@@ -26,7 +26,7 @@ class GuidanceSummaryGenerator {
   }) {
     final pattern = _detector.detect(input: input, profile: profile);
     final templates = DeterministicTemplateLibrary.guidanceTemplates[pattern]![language]!;
-    final variant = profile.imbalanceBand.index >= SignalScoreBand.active.index ? 0 : 1;
+    final variant = profile.tensionBand.index >= SignalScoreBand.active.index ? 0 : 1;
     final contradiction = _contradictionGenerator.generate(
       input: input,
       profile: profile,
@@ -38,7 +38,7 @@ class GuidanceSummaryGenerator {
     );
 
     return PremiumInsightSection(
-      title: language == AppLanguage.de ? 'Guidance' : 'Guidance',
+      title: language == AppLanguage.de ? 'Orientierung' : 'Guidance',
       body: '$contradiction $guidance',
     );
   }
