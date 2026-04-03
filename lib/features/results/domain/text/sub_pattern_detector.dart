@@ -31,128 +31,136 @@ class SubPatternDetector {
     }
   }
 
-  // CRUSH
-  // Primäre Frage: Ist das Verhalten konsistent oder unlesbar?
   SubPattern _detectCrush(ScanInput input) {
     final consistency = input.contactConsistency;
     final reaction = input.personReaction;
     final initiative = input.contactInitiative;
     final clarity = input.signalClarity;
 
-    // Unklare/wechselhafte Signale → inconsistent_warmth
-    if (consistency == ContactConsistency.keepsBreaking ||
-        reaction == PersonReaction.friendlyNeutral &&
-            clarity == SignalClarity.nothing) {
+    if (initiative == ContactInitiative.mostlyMe &&
+        consistency == ContactConsistency.comesInWaves) {
       return SubPattern.inconsistent_warmth;
     }
-
-    // Klare Einbahnstraße: User treibt alles → reactive_interest
+    if (reaction == PersonReaction.noReaction ||
+        clarity == SignalClarity.nothing) {
+      return SubPattern.inconsistent_warmth;
+    }
     if (initiative == ContactInitiative.mostlyMe &&
-        (reaction == PersonReaction.noReaction ||
-            reaction == PersonReaction.friendlyNeutral)) {
+        reaction == PersonReaction.friendlyNeutral) {
       return SubPattern.reactive_interest;
     }
-
-    // Wellenförmiger Kontakt, aber was kommt ist echt → inconsistent_warmth
     if (consistency == ContactConsistency.comesInWaves) {
       return SubPattern.inconsistent_warmth;
     }
-
-    // Fallback: wenig Kontakt, unklar → inconsistent_warmth
     return SubPattern.inconsistent_warmth;
   }
 
-  // TALKING STAGE
-  // Primäre Frage: Wer treibt an, und wie klar ist das Interesse?
   SubPattern _detectTalkingStage(ScanInput input) {
     final initiative = input.contactInitiative;
     final interest = input.interestQuality;
     final direction = input.talkingStageDirection;
 
-    // Eine Seite schiebt alles → reactive_interest
     if (initiative == ContactInitiative.mostlyMe &&
         interest != InterestQuality.feelsGenuine) {
       return SubPattern.reactive_interest;
     }
-
-    // Beide bewegen sich kaum / stagniert → reactive_interest
     if (direction == TalkingStageDirection.stagnating) {
       return SubPattern.reactive_interest;
     }
-
-    // Interesse unklar trotz Kontakt → inconsistent_warmth
     if (interest == InterestQuality.hardToRead &&
         initiative == ContactInitiative.roughlyEqual) {
       return SubPattern.inconsistent_warmth;
     }
-
-    // Fallback
     return SubPattern.reactive_interest;
   }
 
-  // SITUATIONSHIP
-  // Primäre Frage: Gibt es Klarheit, und wer trägt die Unsicherheit?
   SubPattern _detectSituationship(ScanInput input) {
     final clarity = input.situationshipClarity;
     final avoidance = input.commitmentAvoidance;
     final balance = input.emotionalBalance;
 
-    // Niemand hat je etwas benannt → emotional_openness_no_action
     if (clarity == SituationshipClarity.neverSpoken) {
       return SubPattern.emotional_openness_no_action;
     }
-
-    // Angedeutet aber nie ausgesprochen, eine Seite weicht aus → emotional_openness_no_action
     if (clarity == SituationshipClarity.hintedNotNamed &&
         avoidance == CommitmentAvoidance.themMore) {
       return SubPattern.emotional_openness_no_action;
     }
-
-    // User investiert mehr emotional → generic_misalignment
     if (balance == EmotionalBalance.iInvestMore &&
         clarity != SituationshipClarity.bothKnow) {
       return SubPattern.generic_misalignment;
     }
-
-    // Fallback
     return SubPattern.emotional_openness_no_action;
   }
 
-  // BREAKUP
-  // Primäre Frage: Was hält den User fest — Person oder offenes Ende?
   SubPattern _detectBreakup(ScanInput input) {
     final emotional = input.breakupEmotionalStand;
     final unresolved = input.breakupUnresolved;
     final direction = input.breakupDirection;
+    final initiative = input.breakupInitiative;
 
-    // Will es zurück, ungelöste Gefühle → projection_bias
+    // Selbst Schluss gemacht aber Zweifel danach → mutual_dissolution
+    if (initiative == BreakupInitiative.iEndedIt &&
+        (emotional == BreakupEmotionalStand.backAndForth ||
+            emotional == BreakupEmotionalStand.wantItBack)) {
+      return SubPattern.mutual_dissolution;
+    }
+
+    // Mutual aber Zweifel → mutual_dissolution
+    if (initiative == BreakupInitiative.mutual &&
+        emotional != BreakupEmotionalStand.movingOn) {
+      return SubPattern.mutual_dissolution;
+    }
+
+    // Verlassen worden, will zurück → abandoned
+    if (initiative == BreakupInitiative.theyEndedIt &&
+        (emotional == BreakupEmotionalStand.wantItBack ||
+            emotional == BreakupEmotionalStand.backAndForth)) {
+      return SubPattern.abandoned;
+    }
+
+    // Verlassen worden, ungelöste Gefühle → abandoned
+    if (initiative == BreakupInitiative.theyEndedIt &&
+        unresolved == BreakupUnresolved.feelingsStillThere) {
+      return SubPattern.abandoned;
+    }
+
+    // Ungelöste Gefühle ohne klare Initiative-Info → projection_bias
     if (emotional == BreakupEmotionalStand.wantItBack ||
         unresolved == BreakupUnresolved.feelingsStillThere) {
       return SubPattern.projection_bias;
     }
 
-    // Hin- und hergerissen, zieht ihn/sie zurück → projection_bias
+    // Hin- und hergerissen → projection_bias
     if (emotional == BreakupEmotionalStand.backAndForth &&
         direction == BreakupDirection.pullingMeBack) {
       return SubPattern.projection_bias;
     }
 
-    // Konkreter ungelöster Konflikt → generic_misalignment
+    // Konkreter Konflikt → generic_misalignment
     if (unresolved == BreakupUnresolved.concreteConflict) {
       return SubPattern.generic_misalignment;
     }
 
-    // Fallback
     return SubPattern.projection_bias;
   }
 
-  // RELATIONSHIP
-  // Primäre Frage: Driftet die Beziehung still oder gibt es aktive Spannung?
   SubPattern _detectRelationship(ScanInput input) {
     final conflict = input.conflictStyle;
     final closeness = input.emotionalCloseness;
     final direction = input.relationshipDirection;
     final change = input.relationshipChange;
+
+    // Aktive Spannungen, eskaliert → high_tension_relationship
+    if (conflict == ConflictStyle.escalatesOrLingers) {
+      return SubPattern.high_tension_relationship;
+    }
+
+    // Konkrete Spannungen + emotionale Distanz → high_tension_relationship
+    if (change == RelationshipChange.concreteTensions &&
+        closeness == EmotionalCloseness.clearlyDistant) {
+      return SubPattern.high_tension_relationship;
+    }
 
     // Alles wird vermieden, leise Distanz → silent_drift
     if (conflict == ConflictStyle.weAvoidIt &&
@@ -166,17 +174,11 @@ class SubPatternDetector {
       return SubPattern.silent_drift;
     }
 
-    // Aktive Spannungen, eskaliert → generic_misalignment
-    if (conflict == ConflictStyle.escalatesOrLingers) {
-      return SubPattern.generic_misalignment;
-    }
-
-    // Richtung unklar, aber kein offener Konflikt → silent_drift
+    // Richtung unklar → silent_drift
     if (direction == RelationshipDirection.slowlyDrifting) {
       return SubPattern.silent_drift;
     }
 
-    // Fallback
     return SubPattern.silent_drift;
   }
 

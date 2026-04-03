@@ -98,6 +98,38 @@ class DeterministicTemplateLibrary {
         'You are not in the same place, even if it still looks open from the outside. One person is already waiting for more while the other is not drawing the same consequence from it.',
       ],
     },
+
+    SubPattern.abandoned: {
+      AppLanguage.de: [
+        'Nach au?en ist es vorbei. Aber in dir l?uft noch etwas ? nicht weil du nicht loslassen kannst, sondern weil ein Ende das dir auferlegt wurde anders verarbeitet wird als eines das du selbst gew?hlt hast.',
+        'Die andere Person hat entschieden. Du tr?gst das Ergebnis. Solange das Ende innerlich nicht geschlossen ist, bleibt es aktiver als alles was zwischen euch noch real existiert.',
+      ],
+      AppLanguage.en: [
+        'Outwardly it is over. But something is still running inside you ? not because you cannot let go, but because an ending imposed on you is processed differently than one you chose yourself.',
+        'The other person decided. You are carrying the result. As long as the ending has not closed internally, it stays more active than anything that still exists between you in reality.',
+      ],
+    },
+    SubPattern.mutual_dissolution: {
+      AppLanguage.de: [
+        'Die Entscheidung war deine ? oder eure. Aber Entscheidungen die man selbst trifft k?nnen trotzdem offen bleiben. Was dich besch?ftigt ist nicht die Person so wie sie heute ist, sondern der Zweifel ob das Ende das richtige war.',
+        'Du hast Schluss gemacht, aber der Abschluss fehlt noch. Was weiterl?uft ist nicht Sehnsucht nach der Person ? es ist Unsicherheit dar?ber ob du das Richtige getan hast.',
+      ],
+      AppLanguage.en: [
+        'The decision was yours ? or both of yours. But decisions you make yourself can still stay open. What occupies you is not the person as they are today but the doubt about whether the ending was right.',
+        'You ended it, but closure is still missing. What keeps running is not longing for the person ? it is uncertainty about whether you did the right thing.',
+      ],
+    },
+    SubPattern.high_tension_relationship: {
+      AppLanguage.de: [
+        'Zwischen euch ist kein stiller Abstand ? es gibt aktive Reibung. Konflikte die sich wiederholen zeigen nicht dass ihr nicht zusammenpasst. Sie zeigen dass etwas Wichtiges noch nicht direkt angesprochen wurde.',
+        'Ihr streitet, aber es l?st sich nicht wirklich. Was immer wieder ausbricht ist kein Kommunikationsproblem ? es ist ein Thema das tiefer liegt als die einzelnen Streitpunkte.',
+      ],
+      AppLanguage.en: [
+        'There is no quiet distance between you ? there is active friction. Conflicts that repeat do not show that you are incompatible. They show that something important has not been addressed directly yet.',
+        'You argue, but it does not really resolve. What keeps breaking through is not a communication problem ? it is a topic that sits deeper than the individual arguments.',
+      ],
+    },
+
   };
 
   static const Map<SubPattern, LanguagePool> teaserPotentialTemplates = {
@@ -161,6 +193,38 @@ class DeterministicTemplateLibrary {
         'The potential here is not in staying suspended longer but in one side showing whether they are truly stepping forward too. That is when hope turns into something sturdier.',
       ],
     },
+
+    SubPattern.abandoned: {
+      AppLanguage.de: [
+        'Was hier weiterf?hrt ist nicht mehr Kontakt zur anderen Person, sondern ein innerer Abschluss der unabh?ngig davon funktioniert ob du je eine Erkl?rung bekommst.',
+        'Das Potenzial liegt nicht in einer R?ckkehr. Es liegt darin ob du lernst das Ende als Ende zu lesen ? nicht als Aussage ?ber deinen Wert.',
+      ],
+      AppLanguage.en: [
+        'What moves this forward is no longer contact with the other person but an internal closure that works regardless of whether you ever get an explanation.',
+        'The potential is not in a return. It is in whether you learn to read the ending as an ending ? not as a statement about your worth.',
+      ],
+    },
+    SubPattern.mutual_dissolution: {
+      AppLanguage.de: [
+        'Was hier weiterf?hrt ist nicht mehr Nachdenken ?ber die Entscheidung, sondern die Bereitschaft mit ihr zu leben ohne sie st?ndig neu zu bewerten.',
+        'Das Potenzial liegt darin ob aus einer Entscheidung eine Haltung werden kann. Zweifel brauchen irgendwann eine Grenze ? nicht weil die Antwort gefunden wurde, sondern weil sie nicht mehr gesucht wird.',
+      ],
+      AppLanguage.en: [
+        'What moves this forward is no longer thinking about the decision but the willingness to live with it without constantly re-evaluating it.',
+        'The potential lies in whether a decision can become a position. Doubt needs a limit at some point ? not because the answer was found, but because it is no longer being searched for.',
+      ],
+    },
+    SubPattern.high_tension_relationship: {
+      AppLanguage.de: [
+        'Etwas ?ndert sich hier nur wenn das Kernthema direkt benannt wird ? nicht der letzte Streit, sondern was ihn immer wieder ausl?st.',
+        'Das Potenzial liegt noch da. Aber es zeigt sich nicht durch weniger Konflikte, sondern durch andere ? solche die etwas bewegen statt sich zu wiederholen.',
+      ],
+      AppLanguage.en: [
+        'Something only changes here if the core topic is named directly ? not the last argument, but what keeps triggering it.',
+        'The potential is still there. But it does not show through fewer conflicts but through different ones ? ones that move something instead of repeating.',
+      ],
+    },
+
   };
 
   static const Map<SubPattern, LanguagePool> teaserLockedHookTemplates = {
@@ -224,6 +288,38 @@ class DeterministicTemplateLibrary {
         'Whether the openness is still development or only the absence of decision.',
       ],
     },
+
+    SubPattern.abandoned: {
+      AppLanguage.de: [
+        'Ob was dich festh?lt die Person ist ? oder die Frage die ihr Gehen hinterlassen hat.',
+        'Was das Ende ?ber dich aussagt ? und was es tats?chlich nicht aussagt.',
+      ],
+      AppLanguage.en: [
+        'Whether what holds you is the person ? or the question their leaving created.',
+        'What the ending says about you ? and what it actually does not.',
+      ],
+    },
+    SubPattern.mutual_dissolution: {
+      AppLanguage.de: [
+        'Ob dein Zweifel ein Signal zur R?ckkehr ist ? oder der normale Preis einer Entscheidung die etwas bedeutet hat.',
+        'Was der Unterschied ist zwischen Reue und Schmerz ? und warum das hier wichtig ist.',
+      ],
+      AppLanguage.en: [
+        'Whether your doubt is a signal to return ? or the normal price of a decision that meant something.',
+        'What the difference is between regret and pain ? and why that matters here.',
+      ],
+    },
+    SubPattern.high_tension_relationship: {
+      AppLanguage.de: [
+        'Was unter euren Konflikten liegt ? und warum es sich nie an dem entz?ndet worum es wirklich geht.',
+        'Ob eure Konflikte etwas bewegen oder nur dasselbe wiederholen.',
+      ],
+      AppLanguage.en: [
+        'What lies beneath your conflicts ? and why it never ignites around what it is actually about.',
+        'Whether your conflicts move something or only repeat the same thing.',
+      ],
+    },
+
   };
 
   static const Map<SubPattern, LanguagePool> coreDynamicTemplates = {
@@ -287,6 +383,38 @@ class DeterministicTemplateLibrary {
         'You are not in the same place, even if it still looks open from the outside. One person is already drawing more inner consequences from it while the other stays freer to move.',
       ],
     },
+
+    SubPattern.abandoned: {
+      AppLanguage.de: [
+        'Die andere Person hat eine Entscheidung getroffen ? und du tr?gst die Konsequenzen davon. Nicht weil du etwas falsch gemacht hast, sondern weil du derjenige bist der zur?ckgeblieben ist. Was das besonders schwer macht: Du hast keinen Einfluss auf das Ende gehabt, aber du tr?gst es alleine.',
+        'Das hier l?uft nicht mehr zwischen euch ? es l?uft in dir. Die andere Person hat ihren Stand gefunden oder sucht ihn nicht mehr. Was du gerade durchlebst ist ein Ende das dir auferlegt wurde, nicht eines das du gew?hlt hast. Genau das macht es schwerer loszulassen.',
+      ],
+      AppLanguage.en: [
+        'The other person made a decision ? and you are carrying the consequences of it. Not because you did something wrong, but because you are the one who was left behind. What makes this particularly hard: you had no influence over the ending, but you are carrying it alone.',
+        'This is no longer running between you ? it is running inside you. The other person has found their position or is no longer looking for one. What you are living through right now is an ending that was imposed on you, not one you chose. That is exactly what makes it harder to let go.',
+      ],
+    },
+    SubPattern.mutual_dissolution: {
+      AppLanguage.de: [
+        'Du hast eine Entscheidung getroffen ? oder ihr beide habt sie getroffen. Aber Entscheidungen die man selbst trifft k?nnen trotzdem wehtun, manchmal sogar mehr. Was jetzt l?uft ist nicht Zweifel an der Person, sondern Zweifel an dem Schritt. Und dieser Zweifel ist nicht dasselbe wie ein Fehler.',
+        'Das Ende war deine Wahl oder eure gemeinsame. Aber jetzt fragst du dich ob es die richtige war. Genau das ist der Mechanismus: Eine Entscheidung die sich richtig angef?hlt hat kann im Nachhinein trotzdem offen bleiben ? nicht weil sie falsch war, sondern weil Enden selten sauber sind.',
+      ],
+      AppLanguage.en: [
+        'You made a decision ? or you both did. But decisions you make yourself can still hurt, sometimes even more. What is running now is not doubt about the person but doubt about the step. And that doubt is not the same as having made a mistake.',
+        'The ending was your choice or a shared one. But now you are asking yourself whether it was the right one. That is exactly the mechanism: a decision that felt right can still stay open afterwards ? not because it was wrong, but because endings are rarely clean.',
+      ],
+    },
+    SubPattern.high_tension_relationship: {
+      AppLanguage.de: [
+        'Zwischen euch gibt es keinen stillen Abstand ? es gibt aktive Reibung. Konflikte l?sen sich nicht, sie wiederholen sich oder eskalieren. Das bedeutet dass etwas Grundlegendes zwischen euch ungekl?rt ist, und der Alltag bringt es immer wieder an die Oberfl?che.',
+        'Ihr funktioniert noch miteinander, aber nicht reibungslos. Was zwischen euch liegt ist nicht Schweigen, sondern etwas das immer wieder ausbricht. Genau das ist das Signal: Wiederholende Konflikte zeigen nicht dass ihr schlecht miteinander auskommt ? sie zeigen dass etwas Wichtiges noch nicht wirklich gel?st wurde.',
+      ],
+      AppLanguage.en: [
+        'There is no quiet distance between you ? there is active friction. Conflicts do not resolve; they repeat or escalate. That means something fundamental between you is unresolved, and daily life keeps bringing it back to the surface.',
+        'You are still functioning together, but not smoothly. What lies between you is not silence but something that keeps breaking through. That is exactly the signal: repeating conflicts do not show that you are bad together ? they show that something important has not actually been resolved yet.',
+      ],
+    },
+
   };
 
   static const Map<SubPattern, LanguagePool> attractionTemplates = {
@@ -350,6 +478,38 @@ class DeterministicTemplateLibrary {
         'You are attached not only to what this is but also to what it could still become. Undecided situations often feel emotionally bigger because they do not yet have to lose against reality.',
       ],
     },
+
+    SubPattern.abandoned: {
+      AppLanguage.de: [
+        'Was dich h?lt ist nicht nur die Person. Es ist das Gef?hl dass du nicht genug warst ? oder nicht das Richtige zum richtigen Zeitpunkt. Dieses Gef?hl ist st?rker als die Erinnerung an das was gut war, weil es eine offene Frage hinterl?sst die du nicht selbst beantworten kannst.',
+        'Du h?ngst nicht nur an dem Menschen, sondern an der Frage die sein Gehen hinterlassen hat. Warum nicht ich. Warum nicht genug. Solange diese Frage offen bleibt, bleibt auch die Person gr??er als sie heute noch ist.',
+      ],
+      AppLanguage.en: [
+        'What keeps you attached is not only the person. It is the feeling that you were not enough ? or not the right thing at the right time. That feeling is stronger than the memory of what was good, because it leaves an open question you cannot answer yourself.',
+        'You are attached not only to the person but to the question their leaving created. Why not me. Why not enough. As long as that question stays open, the person stays larger than they really are today.',
+      ],
+    },
+    SubPattern.mutual_dissolution: {
+      AppLanguage.de: [
+        'Was dich h?lt ist nicht die Person so wie sie heute ist ? es ist die Version von euch die es h?tte geben k?nnen wenn es anders gelaufen w?re. Du h?ngst an einer M?glichkeit die du selbst geschlossen hast, und genau das macht den Zweifel so hartn?ckig.',
+        'Du bleibst nicht wegen dem was war, sondern wegen dem was du aufgegeben hast. Eigene Entscheidungen die wehtun sind schwerer loszulassen als Dinge die einem passieren ? weil sie das Gef?hl hinterlassen dass man es h?tte anders machen k?nnen.',
+      ],
+      AppLanguage.en: [
+        'What keeps you attached is not the person as they are today ? it is the version of you two that could have existed if things had gone differently. You are attached to a possibility you closed yourself, and that is exactly what makes the doubt so persistent.',
+        'You are not staying because of what was, but because of what you gave up. Your own decisions that hurt are harder to release than things that happen to you ? because they leave the feeling that you could have done it differently.',
+      ],
+    },
+    SubPattern.high_tension_relationship: {
+      AppLanguage.de: [
+        'Was euch zusammenh?lt ist nicht nur Zuneigung ? es ist auch die Intensit?t. Starke Konflikte und starke Verbindung kommen oft aus derselben Quelle. Genau das macht es so schwer zu wissen ob das hier etwas ist das sich lohnt zu reparieren oder etwas das sich ersch?pft hat.',
+        'Ihr bleibt nicht trotz der Reibung zusammen ? teilweise auch wegen ihr. Intensit?t kann sich wie Verbindung anf?hlen, auch wenn sie eigentlich Ersch?pfung produziert. Das ist keine Schw?che, das ist ein Muster das viele Paare kennen.',
+      ],
+      AppLanguage.en: [
+        'What holds you together is not only affection ? it is also the intensity. Strong conflict and strong connection often come from the same source. That is exactly what makes it so hard to know whether this is something worth repairing or something that has exhausted itself.',
+        'You are not staying together despite the friction ? partly because of it. Intensity can feel like connection even when it is actually producing exhaustion. That is not a weakness; it is a pattern many couples know.',
+      ],
+    },
+
   };
 
   static const Map<SubPattern, LanguagePool> frictionTemplates = {
@@ -413,6 +573,38 @@ class DeterministicTemplateLibrary {
         'It looks open, but you are not using that openness in the same way. For one person it means hope; for the other it means delay. That is where the real problem starts.',
       ],
     },
+
+    SubPattern.abandoned: {
+      AppLanguage.de: [
+        'Die Reibung liegt nicht mehr zwischen euch ? sie liegt in dir. Du gehst innerlich durch was h?tte anders sein k?nnen, was du h?ttest sagen oder tun sollen. Aber diese Fragen haben keine Antworten die etwas ?ndern. Sie halten nur das Ende offen.',
+        'Du suchst nach dem Moment der alles erkl?rt. Dem Satz, der Entscheidung, dem Tag an dem es gekippt ist. Aber Enden haben selten einen einzigen Grund. Was du als Erkl?rung suchst ist meistens Kontrolle ?ber etwas das du nicht kontrollieren konntest.',
+      ],
+      AppLanguage.en: [
+        'The friction is no longer between you ? it is inside you. You keep going through what could have been different, what you should have said or done. But those questions have no answers that change anything. They only keep the ending open.',
+        'You are looking for the moment that explains everything. The sentence, the decision, the day it tipped. But endings rarely have a single reason. What you are searching for as explanation is usually control over something you could not control.',
+      ],
+    },
+    SubPattern.mutual_dissolution: {
+      AppLanguage.de: [
+        'Die Reibung entsteht nicht durch das was die andere Person getan hat, sondern durch das was du selbst entschieden hast. Zweifel an eigenen Entscheidungen sind schwerer aufzul?sen als Zweifel an anderen ? weil du der Einzige bist der sie beantworten m?sste.',
+        'Du fragst dich ob du zu fr?h aufgegeben hast. Ob mehr Zeit, mehr Geduld, ein anderes Gespr?ch etwas ver?ndert h?tte. Diese Frage h?lt dich fest ? nicht weil sie eine Antwort hat, sondern weil sie keine hat.',
+      ],
+      AppLanguage.en: [
+        'The friction does not come from what the other person did but from what you yourself decided. Doubt about your own decisions is harder to dissolve than doubt about others ? because you are the only one who would have to answer it.',
+        'You are wondering whether you gave up too soon. Whether more time, more patience, a different conversation would have changed something. That question holds you ? not because it has an answer, but because it does not.',
+      ],
+    },
+    SubPattern.high_tension_relationship: {
+      AppLanguage.de: [
+        'Konflikte bei euch l?sen sich nicht wirklich ? sie werden unterbrochen. Eine Vers?hnung f?hlt sich gut an, aber das eigentliche Thema bleibt liegen. Beim n?chsten Ausl?ser kommt es wieder. Das ist kein Zeichen dass ihr schlecht kommuniziert, sondern dass etwas Grundlegendes noch nicht angesprochen wurde.',
+        'Was immer wieder bricht ist kein Zufall. Wiederholende Konflikte haben meistens ein Kernthema das nie direkt benannt wird. Stattdessen entz?ndet es sich an Kleinigkeiten. Die eigentliche Reibung liegt tiefer als das was beim letzten Streit gesagt wurde.',
+      ],
+      AppLanguage.en: [
+        'Conflicts between you do not really resolve ? they get interrupted. A reconciliation feels good, but the actual issue stays sitting there. At the next trigger it comes back. That is not a sign that you communicate badly; it is a sign that something fundamental has not been addressed yet.',
+        'Whatever keeps breaking is not random. Repeating conflicts usually have a core theme that is never named directly. Instead it ignites over small things. The real friction sits deeper than what was said in the last argument.',
+      ],
+    },
+
   };
 
   static const Map<SubPattern, LanguagePool> imbalanceTemplates = {
@@ -476,6 +668,38 @@ class DeterministicTemplateLibrary {
         'Whoever wants more automatically carries more. In this situation that is currently you. You have given more of yourself than has come back — and as long as that goes unaddressed, that inequality stays the quiet frame around everything you are doing together.',
       ],
     },
+
+    SubPattern.abandoned: {
+      AppLanguage.de: [
+        'Du tr?gst dieses Ende alleine. Die andere Person hat eine Entscheidung getroffen und lebt mit ihr weiter ? du tr?gst die Konsequenzen ohne sie mitentschieden zu haben. Das ist eine reale Asymmetrie, keine Einbildung. Und sie macht Verarbeitung schwerer als wenn ihr beide am selben Punkt w?rt.',
+        'Die emotionale Last liegt vollst?ndig bei dir. Nicht weil du schw?cher bist, sondern weil du derjenige bist der zur?ckgeblieben ist. Das Ende hat eine Seite mehr gekostet als die andere. Dieser Unterschied ist real und er darf benannt werden.',
+      ],
+      AppLanguage.en: [
+        'You are carrying this ending alone. The other person made a decision and is living with it ? you are carrying the consequences without having had a say in it. That is a real asymmetry, not an imagined one. And it makes processing harder than if you were both at the same point.',
+        'The emotional weight sits entirely with you. Not because you are weaker, but because you are the one who was left. The ending cost one side more than the other. That difference is real and it is allowed to be named.',
+      ],
+    },
+    SubPattern.mutual_dissolution: {
+      AppLanguage.de: [
+        'Du hast eine Entscheidung getroffen ? aber die emotionale Last danach ist gr??er als erwartet. Wer mehr gehofft hatte oder mehr investiert hatte tr?gt mehr, auch wenn die Entscheidung die eigene war. Das ist kein Widerspruch ? es ist der normale Preis f?r ein Ende das etwas bedeutet hat.',
+        'Selbst getroffene Entscheidungen k?nnen eine Seite mehr kosten als die andere. Du tr?gst gerade nicht nur das Ende, sondern auch den Zweifel ob es richtig war. Das ist eine doppelte Last die oft ?bersehen wird wenn man selbst Schluss gemacht hat.',
+      ],
+      AppLanguage.en: [
+        'You made a decision ? but the emotional weight afterwards is larger than expected. Whoever had hoped more or invested more carries more, even when the decision was their own. That is not a contradiction ? it is the normal price of an ending that meant something.',
+        'Even self-made decisions can cost one side more than the other. Right now you are carrying not only the ending but also the doubt about whether it was right. That is a double weight that is often overlooked when you were the one who ended it.',
+      ],
+    },
+    SubPattern.high_tension_relationship: {
+      AppLanguage.de: [
+        'Wiederholende Konflikte verteilen sich selten gleich. Einer tr?gt mehr Frustration, einer gibt mehr nach, einer zieht sich ?fter zur?ck. Diese Asymmetrie ist oft der eigentliche Kern des Problems ? nicht die einzelnen Streitpunkte, sondern wer wie viel von sich gibt um den Frieden wiederherzustellen.',
+        'Die Last liegt bei demjenigen der nach Konflikten mehr repariert, mehr erkl?rt, mehr auf den anderen zugeht. Wenn das immer dieselbe Person ist, entsteht mit der Zeit Ersch?pfung ? nicht durch einen einzelnen Streit, sondern durch das Muster.',
+      ],
+      AppLanguage.en: [
+        'Repeating conflicts rarely distribute evenly. One person carries more frustration, one gives in more, one withdraws more often. That asymmetry is often the real core of the problem ? not the individual arguments, but who gives how much of themselves to restore peace.',
+        'The weight sits with whoever repairs more after conflicts, explains more, makes more moves toward the other person. When that is always the same person, exhaustion builds over time ? not from a single argument, but from the pattern.',
+      ],
+    },
+
   };
 
   static const Map<SubPattern, LanguagePool> timingTemplates = {
@@ -501,32 +725,32 @@ class DeterministicTemplateLibrary {
     },
     SubPattern.emotional_openness_no_action: {
       AppLanguage.de: [
-        'Wenn Benennung weiter ausbleibt, bleibt diese Verbindung genau in dem Zwischenzustand in dem sie jetzt schon lebt.',
-        'Diese Verbindung kann lange weiterlaufen, aber ohne Benennung klärt sie sich nicht von selbst.',
+        'Wenn Benennung weiter ausbleibt, bleibt diese Verbindung genau in dem Zwischenzustand in dem sie jetzt schon lebt. Das ist kein vorübergehender Zustand — es ist die Standardform dieser Verbindung solange niemand etwas daran ändert. Für dich bedeutet das: mehr Warten, mehr Interpretieren, mehr Investition ohne Gewissheit worauf sie hinausläuft.',
+        'Diese Verbindung kann lange so weiterlaufen. Aber nicht weil sie sich entwickelt — sondern weil Offenheit für die andere Person keinen Nachteil hat. Was sich nicht von selbst klärt wird mit der Zeit normaler. Und je normaler es wird, desto unwahrscheinlicher wird der Moment in dem jemand es benennt.',
       ],
       AppLanguage.en: [
-        'If naming keeps being avoided, this connection stays in the same in-between state it is already living in.',
-        'This connection can continue for a long time, but without naming it does not clarify itself.',
+        'If naming keeps being avoided, this connection stays in the same in-between state it is already living in. That is not a temporary condition — it is the default form of this connection as long as nobody changes anything. For you that means more waiting, more interpreting, more investment without knowing what it is leading to.',
+        'This connection can continue like this for a long time. But not because it is developing — because openness has no downside for the other person. What does not clarify itself becomes more normal over time. And the more normal it becomes, the less likely the moment where someone names it.',
       ],
     },
     SubPattern.projection_bias: {
       AppLanguage.de: [
-        'Ohne aktive Verarbeitung bleibt die Bindung innerlich aktiv, auch wenn nach außen nichts mehr passiert.',
-        'Die Intensität kann nachlassen, aber ohne Verarbeitung dauert der Rest länger als nötig.',
+        'Ohne aktive Verarbeitung bleibt die Bindung innerlich aktiv, auch wenn nach außen nichts mehr passiert. Das bedeutet nicht dass du schwach bist — es bedeutet dass ein Ende das nie sauber geschlossen wurde weiterläuft wie ein Prozess dem niemand gesagt hat dass er aufhören soll. Mit der Zeit wird das nicht automatisch weniger. Es wird nur vertrauter.',
+        'Die Intensität kann nachlassen, aber ohne Verarbeitung dauert der Rest länger als nötig. Was du gerade durchmachst ist nicht Trauer um die Person — es ist Trauer um ein Ende das sich nie wie ein Ende angefühlt hat. Dieser Unterschied ist wichtig weil er zeigt wo die eigentliche Arbeit liegt.',
       ],
       AppLanguage.en: [
-        'Without active processing the bond stays internally active even if nothing is happening externally anymore.',
-        'The intensity can ease, but without processing the remainder lasts longer than it has to.',
+        'Without active processing the bond stays internally active even if nothing is happening externally anymore. That does not mean you are weak — it means an ending that never closed cleanly keeps running like a process nobody told to stop. Over time that does not automatically become less. It just becomes more familiar.',
+        'The intensity can ease, but without processing the remainder lasts longer than it has to. What you are going through right now is not grief for the person — it is grief for an ending that never felt like an ending. That distinction matters because it shows where the real work is.',
       ],
     },
     SubPattern.silent_drift: {
       AppLanguage.de: [
-        'Wenn Schweigen weiter Konflikte ersetzt, driftet die Beziehung nicht durch Streit sondern durch unterlassene Entscheidung.',
-        'Die Beziehung kann so weiterlaufen, aber ohne mehr Klarheit wird sie eher stabil bleiben als lebendig werden.',
+        'Wenn Schweigen weiter Konflikte ersetzt, driftet die Beziehung nicht durch Streit sondern durch unterlassene Entscheidung. In einem Jahr sieht das nicht nach einer Krise aus — es sieht nach dem normalen Stand einer Beziehung aus die sich nie wirklich entschieden hat weiterzumachen. Das ist die eigentliche Gefahr des stillen Driftens.',
+        'Die Beziehung kann so weiterlaufen, aber ohne mehr Klarheit wird sie eher stabil bleiben als lebendig werden. Stabilität und Nähe sind nicht dasselbe. Was ihr gerade habt ist das erste — die Frage ist ob das auf Dauer reicht.',
       ],
       AppLanguage.en: [
-        'If silence keeps replacing conflict, the relationship drifts not through fighting but through avoided decisions.',
-        'The relationship can continue like this, but without more clarity it is more likely to stay stable than to become alive.',
+        'If silence keeps replacing conflict, the relationship drifts not through fighting but through avoided decisions. In a year that does not look like a crisis — it looks like the normal state of a relationship that never quite decided to keep going. That is the real danger of quiet drifting.',
+        'The relationship can continue like this, but without more clarity it is more likely to stay stable than to become alive. Stability and closeness are not the same thing. What you have right now is the first — the question is whether that is enough over time.',
       ],
     },
     SubPattern.generic_misalignment: {
@@ -539,6 +763,38 @@ class DeterministicTemplateLibrary {
         'Without a visible change in initiative or clarity this is more likely to remain suspended than to develop.',
       ],
     },
+
+    SubPattern.abandoned: {
+      AppLanguage.de: [
+        'Ohne aktive Verarbeitung bleibt das Ende innerlich gr??er als es nach au?en wirkt. Der Zeitpunkt an dem es leichter wird kommt nicht automatisch ? er entsteht durch bewusste Arbeit an dem was offen geblieben ist. Wer darauf wartet dass die Zeit es erledigt wartet meistens l?nger als n?tig.',
+        'Was jetzt passiert wenn nichts sich ?ndert: Das hier wird vertrauter, aber nicht kleiner. Du gew?hnst dich an das Gewicht ? das ist nicht dasselbe wie es loszulassen. Echter Fortschritt sieht anders aus als Gew?hnung.',
+      ],
+      AppLanguage.en: [
+        'Without active processing the ending stays internally larger than it looks from the outside. The point where it gets lighter does not come automatically ? it comes through deliberate work on what stayed open. Whoever waits for time to handle it usually waits longer than necessary.',
+        'What happens now if nothing changes: this becomes more familiar, but not smaller. You get used to the weight ? that is not the same as releasing it. Real progress looks different from habituation.',
+      ],
+    },
+    SubPattern.mutual_dissolution: {
+      AppLanguage.de: [
+        'Zweifel an eigenen Entscheidungen l?sen sich nicht durch Warten. Sie brauchen entweder einen klaren inneren Schnitt oder eine bewusste Entscheidung das Ende als richtig anzunehmen ? auch ohne Gewissheit. Solange das ausbleibt, dreht sich der Zweifel weiter.',
+        'Was passiert wenn der Zweifel bleibt: Er wird mit der Zeit nicht logischer, er wird nur vertrauter. Das Fenster in dem eine R?ckkehr m?glich w?re schlie?t sich ? und zur?ck bleibt die Frage ob es das war. Diese Frage braucht eine Antwort die du dir selbst gibst, nicht eine die von au?en kommt.',
+      ],
+      AppLanguage.en: [
+        'Doubt about your own decisions does not resolve through waiting. It needs either a clear internal cut or a deliberate choice to accept the ending as right ? even without certainty. As long as that is missing, the doubt keeps circling.',
+        'What happens if the doubt stays: it does not become more logical over time, it just becomes more familiar. The window where return might be possible closes ? and what remains is the question of whether that was it. That question needs an answer you give yourself, not one that comes from outside.',
+      ],
+    },
+    SubPattern.high_tension_relationship: {
+      AppLanguage.de: [
+        'Wenn das Kernthema weiter nicht direkt benannt wird, werden die Konflikte nicht seltener ? sie werden normaler. Beide Seiten gew?hnen sich an das Muster. Und je normaler es wird, desto schwerer wird es den eigentlichen Grund anzusprechen.',
+        'Diese Beziehung hat noch Energie ? aber sie flie?t gerade in Konflikte statt in Verbindung. Was passiert wenn sich das nicht ?ndert: Die Ersch?pfung w?chst schneller als die N?he. Irgendwann ist die Frage nicht mehr wie ihr den letzten Streit l?st, sondern ob ihr noch wollt.',
+      ],
+      AppLanguage.en: [
+        'If the core issue keeps not being named directly, conflicts do not become less frequent ? they become more normal. Both sides get used to the pattern. And the more normal it becomes, the harder it gets to address the actual reason.',
+        'This relationship still has energy ? but right now it is flowing into conflict instead of connection. What happens if that does not change: exhaustion grows faster than closeness. At some point the question is no longer how you resolve the last argument but whether you still want to.',
+      ],
+    },
+
   };
 
   static const Map<SubPattern, LanguagePool> contradictionTemplates = {
@@ -564,7 +820,7 @@ class DeterministicTemplateLibrary {
     },
     SubPattern.emotional_openness_no_action: {
       AppLanguage.de: [
-        'Es fühlt sich nach Nähe an. Aber Nähe ohne Benennung bleibt auf offenen Bedingungen.',
+        'Es fühlt sich nach Nähe an. Aber Nähe ist noch keine Absicht.',
         'Dauer wirkt stark. Aber Dauer ist kein Beweis für Absicht.',
       ],
       AppLanguage.en: [
@@ -574,7 +830,7 @@ class DeterministicTemplateLibrary {
     },
     SubPattern.projection_bias: {
       AppLanguage.de: [
-        'Es fühlt sich an wie Bindung an die Person. Aber aktiv bleibt vor allem das unfertige Ende.',
+        'Es fühlt sich an wie Sehnsucht. Aber was dich festhält ist nicht die Person — es ist das Ende das nie sauber geschlossen wurde.',
         'Zeit vergeht. Aber Zeit allein verarbeitet nichts.',
       ],
       AppLanguage.en: [
@@ -602,6 +858,38 @@ class DeterministicTemplateLibrary {
         'It feels intense, but intensity is not direction yet.',
       ],
     },
+
+    SubPattern.abandoned: {
+      AppLanguage.de: [
+        'Es f?hlt sich an wie dein Versagen. Aber ein Ende das jemand anderes entschieden hat sagt nichts dar?ber aus was du wert bist.',
+        'Es f?hlt sich an wie Sehnsucht nach der Person. Aber was dich wirklich festh?lt ist die Frage die ihr Gehen hinterlassen hat.',
+      ],
+      AppLanguage.en: [
+        'It feels like your failure. But an ending someone else decided says nothing about what you are worth.',
+        'It feels like longing for the person. But what is really holding you is the question their leaving created.',
+      ],
+    },
+    SubPattern.mutual_dissolution: {
+      AppLanguage.de: [
+        'Es f?hlt sich an wie ein Fehler. Aber Zweifel nach einer Entscheidung sind kein Beweis dass die Entscheidung falsch war.',
+        'Es f?hlt sich an wie Sehnsucht nach der Person. Aber meistens ist es Sehnsucht nach der M?glichkeit ? nicht nach dem was wirklich war.',
+      ],
+      AppLanguage.en: [
+        'It feels like a mistake. But doubt after a decision is not proof that the decision was wrong.',
+        'It feels like longing for the person. But most of the time it is longing for the possibility ? not for what actually was.',
+      ],
+    },
+    SubPattern.high_tension_relationship: {
+      AppLanguage.de: [
+        'Es f?hlt sich an wie Kommunikationsproblem. Aber meistens ist es ein Thema das noch nie direkt benannt wurde.',
+        'Es f?hlt sich intensiv an. Aber Intensit?t ist nicht dasselbe wie Verbindung ? manchmal ist sie das Gegenteil.',
+      ],
+      AppLanguage.en: [
+        'It feels like a communication problem. But most of the time it is a topic that has never been named directly.',
+        'It feels intense. But intensity is not the same as connection ? sometimes it is the opposite.',
+      ],
+    },
+
   };
 
   static const Map<SubPattern, LanguagePool> guidanceTemplates = {
@@ -665,6 +953,38 @@ class DeterministicTemplateLibrary {
         'You are waiting for the situation to clarify itself. But undecided situations do not clarify — they solidify. What looks open today will in a few weeks simply be the level you have settled into. Without active change, being suspended is not a transition — it is the result.',
       ],
     },
+
+    SubPattern.abandoned: {
+      AppLanguage.de: [
+        'Du versuchst zu verstehen warum du nicht gereicht hast. Aber das ist die falsche Frage ? weil sie davon ausgeht dass das Ende etwas ?ber deinen Wert aussagt. Die andere Person hat eine Entscheidung getroffen die mit ihrer eigenen Situation zu tun hatte. Diese Entscheidung r?ckwirkend als Urteil ?ber dich zu lesen h?lt dich fest ohne dir etwas zu geben.',
+        'Du wartest auf eine Erkl?rung die das Ende sinnvoll macht. Aber diese Erkl?rung wird wahrscheinlich nicht kommen ? und selbst wenn sie k?me w?rde sie nichts schlie?en. Was du brauchst ist kein Verst?ndnis des Endes, sondern ein Leben das ohne diese Antwort funktioniert.',
+      ],
+      AppLanguage.en: [
+        'You are trying to understand why you were not enough. But that is the wrong question ? because it assumes the ending says something about your worth. The other person made a decision that had to do with their own situation. Reading that decision retroactively as a verdict about you keeps you stuck without giving you anything.',
+        'You are waiting for an explanation that makes the ending make sense. But that explanation probably will not come ? and even if it did, it would not close anything. What you need is not understanding of the ending but a life that works without that answer.',
+      ],
+    },
+    SubPattern.mutual_dissolution: {
+      AppLanguage.de: [
+        'Du liest den Zweifel als Beweis dass die Entscheidung falsch war. Aber Zweifel nach einem Ende sind normal ? sie sind kein Signal dass du zur?ck solltest. Sie sind ein Signal dass Enden selten sauber sind, auch wenn sie richtig sind. Der Unterschied zwischen "ich bereue es" und "es tut weh" ist wichtig und du verwechselst gerade beides.',
+        'Du denkst wenn du nur genug nachdenkst findest du die Antwort ob es richtig war. Aber diese Antwort gibt es nicht ? zumindest nicht in der Form die du suchst. Was du wirklich entscheiden musst ist nicht ob die Entscheidung richtig war, sondern ob du bereit bist mit ihr weiterzuleben.',
+      ],
+      AppLanguage.en: [
+        'You are reading the doubt as proof that the decision was wrong. But doubt after an ending is normal ? it is not a signal that you should go back. It is a signal that endings are rarely clean, even when they are right. The difference between regret and pain is important and right now you are confusing the two.',
+        'You think that if you think about it enough you will find the answer to whether it was right. But that answer does not exist ? at least not in the form you are looking for. What you actually have to decide is not whether the decision was right but whether you are ready to keep living with it.',
+      ],
+    },
+    SubPattern.high_tension_relationship: {
+      AppLanguage.de: [
+        'Du liest die Konflikte als Zeichen dass ihr nicht kompatibel seid. Aber Konflikte allein sagen das nicht. Was sie sagen ist dass etwas Wichtiges noch nicht direkt angesprochen wurde. Die eigentliche Frage ist nicht ob ihr streitet, sondern ob eure Konflikte etwas bewegen oder nur dasselbe wiederholen.',
+        'Du denkst das Problem ist wie ihr miteinander redet. Aber meistens ist das nicht der Kern. Wiederholende Konflikte entstehen fast immer aus einem Thema das tiefer liegt als die einzelnen Streitpunkte. Solange dieses Thema nicht direkt benannt wird ?ndert sich an der Kommunikation selbst wenig.',
+      ],
+      AppLanguage.en: [
+        'You are reading the conflicts as a sign that you are incompatible. But conflict alone does not say that. What it says is that something important has not been addressed directly yet. The real question is not whether you fight but whether your conflicts move something or only repeat the same thing.',
+        'You think the problem is how you talk to each other. But most of the time that is not the core. Repeating conflicts almost always come from a topic that sits deeper than the individual arguments. As long as that topic is not named directly, the communication itself changes little.',
+      ],
+    },
+
   };
 
   static const Map<SubPattern, LanguagePool> summaryTemplates = {
@@ -728,5 +1048,37 @@ class DeterministicTemplateLibrary {
         'What is missing here is not more openness but behavior that becomes clear enough. Only then does it become visible whether you are actually standing in the same place.',
       ],
     },
+
+    SubPattern.abandoned: {
+      AppLanguage.de: [
+        'Was jetzt gel?st werden muss liegt nicht zwischen euch ? es liegt in dir. Nicht weil du schuld bist, sondern weil du derjenige bist der weiterarbeiten muss. Das Ende war nicht deine Wahl. Aber wie du damit weiterlebst ist es.',
+        'Die offene Frage ist nicht ob die andere Person zur?ckkommt. Die offene Frage ist wann du aufh?rst dein Wohlbefinden davon abh?ngig zu machen. Das ist der einzige Teil dieser Situation den du wirklich kontrollieren kannst.',
+      ],
+      AppLanguage.en: [
+        'What now has to be resolved does not lie between you ? it lies inside you. Not because you are at fault, but because you are the one who has to keep working. The ending was not your choice. But how you live with it is.',
+        'The open question is not whether the other person comes back. The open question is when you stop making your wellbeing dependent on that. That is the only part of this situation you can actually control.',
+      ],
+    },
+    SubPattern.mutual_dissolution: {
+      AppLanguage.de: [
+        'Du hast eine Entscheidung getroffen. Jetzt kommt der schwerere Teil: mit ihr zu leben ohne sie st?ndig neu zu bewerten. Zweifel sind kein Auftrag zur R?ckkehr ? sie sind der normale Preis f?r eine Entscheidung die etwas bedeutet hat.',
+        'Die Schl?sselfrage ist nicht ob die Entscheidung richtig war. Die Schl?sselfrage ist ob du bereit bist ihr zu vertrauen ? auch ohne die Gewissheit die du dir w?nschst. Irgendwann muss aus einer Entscheidung eine Haltung werden.',
+      ],
+      AppLanguage.en: [
+        'You made a decision. Now comes the harder part: living with it without constantly re-evaluating it. Doubt is not an instruction to return ? it is the normal price of a decision that meant something.',
+        'The key question is not whether the decision was right. The key question is whether you are ready to trust it ? even without the certainty you wish you had. At some point a decision has to become a position.',
+      ],
+    },
+    SubPattern.high_tension_relationship: {
+      AppLanguage.de: [
+        'Diese Beziehung ist nicht vorbei ? aber sie braucht mehr als guten Willen. Was sie braucht ist ein direktes Gespr?ch ?ber das Thema das unter den Konflikten liegt. Nicht ?ber den letzten Streit, sondern ?ber das was ihn immer wieder ausl?st.',
+        'Entscheidend ist nicht ob ihr euch liebt oder ob ihr gut zusammenpasst. Entscheidend ist ob ihr bereit seid das Kernthema anzusprechen ? auch wenn es unbequem ist. Ohne diesen Schritt bleibt alles andere Symptombehandlung.',
+      ],
+      AppLanguage.en: [
+        'This relationship is not over ? but it needs more than goodwill. What it needs is a direct conversation about the topic that lies beneath the conflicts. Not about the last argument, but about what keeps triggering it.',
+        'What matters is not whether you love each other or whether you are well matched. What matters is whether you are willing to address the core topic ? even when it is uncomfortable. Without that step everything else is treating symptoms.',
+      ],
+    },
+
   };
 }

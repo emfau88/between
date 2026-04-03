@@ -7,4 +7,7 @@ enum SubPattern {
   projection_bias,
   silent_drift,
   generic_misalignment,
+  abandoned,
+  mutual_dissolution,
+  high_tension_relationship,
 }
