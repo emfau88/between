@@ -1,21 +1,21 @@
-enum PaywallOfferKind { singleUnlock, subscription }
-
 class PaywallOffer {
   const PaywallOffer({
     required this.id,
     required this.kind,
     required this.title,
+    required this.subtitle,
     required this.priceLabel,
     required this.isRecommended,
-    this.subtitle,
-    this.billingPeriodLabel,
+    required this.isHighlighted,
   });
 
   final String id;
   final PaywallOfferKind kind;
   final String title;
+  final String subtitle;
   final String priceLabel;
   final bool isRecommended;
-  final String? subtitle;
-  final String? billingPeriodLabel;
+  final bool isHighlighted;
 }
+
+enum PaywallOfferKind { singleUnlock, subscription }

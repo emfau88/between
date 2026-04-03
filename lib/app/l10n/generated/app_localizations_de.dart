@@ -56,11 +56,11 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get homeHistoryErrorTitle =>
-      'Deine Auswertungen sind gerade nicht verfuegbar';
+      'Deine Auswertungen sind gerade nicht verfügbar';
 
   @override
   String get homeHistoryErrorBody =>
-      'Deine letzten Auswertungen sind gerade nicht verfuegbar. Versuch es gleich noch einmal.';
+      'Deine letzten Auswertungen sind gerade nicht verfügbar. Versuch es gleich noch einmal.';
 
   @override
   String get scanPlaceholderTitle => 'Neuer Scan';
@@ -111,14 +111,14 @@ class AppLocalizationsDe extends AppLocalizations {
   String get crushContactFrequencyOccasional => 'Hin und wieder';
 
   @override
-  String get crushContactFrequencyRegular => 'Regelmaessig';
+  String get crushContactFrequencyRegular => 'Regelmäßig';
 
   @override
   String get crushPersonReactionQuestion =>
       'Wie reagiert die Person, wenn ihr euch seht?';
 
   @override
-  String get crushPersonReactionNoReaction => 'Nichts faellt wirklich auf';
+  String get crushPersonReactionNoReaction => 'Nichts fällt wirklich auf';
 
   @override
   String get crushPersonReactionFriendlyNeutral =>
@@ -150,10 +150,10 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get crushBlockadeTypeUnclearStanding =>
-      'Ich weiss immer noch nicht, wo ich stehe';
+      'Ich weiß immer noch nicht, wo ich stehe';
 
   @override
-  String get crushBlockadeTypeSelfHesitation => 'Ich halte mich selbst zurueck';
+  String get crushBlockadeTypeSelfHesitation => 'Ich halte mich selbst zurück';
 
   @override
   String get crushSituationDirectionQuestion =>
@@ -164,7 +164,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get crushSituationDirectionHardToRead =>
-      'Ich kann es wirklich nicht einschaetzen';
+      'Ich kann es wirklich nicht einschätzen';
 
   @override
   String get crushSituationDirectionSlowlyMoving => 'Es bewegt sich langsam';
@@ -177,7 +177,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get talkingStageContactInitiativeMostlyMe => 'Meistens ich';
 
   @override
-  String get talkingStageContactInitiativeRoughlyEqual => 'Ungefaehr gleich';
+  String get talkingStageContactInitiativeRoughlyEqual => 'Ungefähr gleich';
 
   @override
   String get talkingStageContactInitiativeMostlyThem => 'Meistens sie/er';
@@ -187,15 +187,14 @@ class AppLocalizationsDe extends AppLocalizations {
       'Wie echt fühlt sich das Interesse gerade an?';
 
   @override
-  String get talkingStageInterestQualityReserved => 'Eher zurueckgehalten';
+  String get talkingStageInterestQualityReserved => 'Eher zurückgehalten';
 
   @override
   String get talkingStageInterestQualityHardToRead =>
       'Ich kann es nicht wirklich lesen';
 
   @override
-  String get talkingStageInterestQualityFeelsGenuine =>
-      'Es fuehlt sich echt an';
+  String get talkingStageInterestQualityFeelsGenuine => 'Es fühlt sich echt an';
 
   @override
   String get talkingStageContactConsistencyQuestion =>
@@ -221,11 +220,11 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get talkingStageBlockadeOneKeepsDistance =>
-      'Einer von uns haelt Abstand';
+      'Einer von uns hält Abstand';
 
   @override
   String get talkingStageBlockadeUnclearIfMutual =>
-      'Ich weiss immer noch nicht, ob es gegenseitig ist';
+      'Ich weiß immer noch nicht, ob es gegenseitig ist';
 
   @override
   String get talkingStageDirectionQuestion =>
@@ -235,11 +234,10 @@ class AppLocalizationsDe extends AppLocalizations {
   String get talkingStageDirectionStagnating => 'Es stagniert';
 
   @override
-  String get talkingStageDirectionHardToRead =>
-      'Ich kann es nicht einschaetzen';
+  String get talkingStageDirectionHardToRead => 'Ich kann es nicht einschätzen';
 
   @override
-  String get talkingStageDirectionMovingForward => 'Es geht vorwaerts';
+  String get talkingStageDirectionMovingForward => 'Es geht vorwärts';
 
   @override
   String get situationshipClarityQuestion =>
@@ -247,7 +245,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get situationshipClarityNeverSpoken =>
-      'Wir haben nie wirklich darueber geredet';
+      'Wir haben nie wirklich darüber geredet';
 
   @override
   String get situationshipClarityHintedNotNamed =>
@@ -279,7 +277,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get situationshipEmotionalBalanceRoughlyEqual =>
-      'Es fuehlt sich ausgeglichen an';
+      'Es fühlt sich ausgeglichen an';
 
   @override
   String get situationshipEmotionalBalanceTheyInvestMore => 'Sie/er';
@@ -290,7 +288,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get situationshipStayReasonConnectionFeelsReal =>
-      'Weil es sich echt anfuehlt';
+      'Weil es sich echt anfühlt';
 
   @override
   String get situationshipStayReasonFearOfLosingIt =>
@@ -298,7 +296,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get situationshipStayReasonHopingItSelfResolves =>
-      'Weil ich hoffe, dass es sich von selbst klaert';
+      'Weil ich hoffe, dass es sich von selbst klärt';
 
   @override
   String get situationshipDirectionQuestion =>
@@ -330,7 +328,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get breakupContactSporadic => 'Ab und zu';
 
   @override
-  String get breakupContactRegular => 'Noch regelmaessig';
+  String get breakupContactRegular => 'Noch regelmäßig';
 
   @override
   String get breakupUnresolvedQuestion => 'Was fühlt sich noch unfertig an?';
@@ -346,7 +344,7 @@ class AppLocalizationsDe extends AppLocalizations {
       'Ich gehe immer wieder hin und her';
 
   @override
-  String get breakupEmotionalStandWantItBack => 'Ich will es zurueck';
+  String get breakupEmotionalStandWantItBack => 'Ich will es zurück';
 
   @override
   String get breakupDirectionQuestion => 'Was macht das gerade mit dir?';
@@ -356,7 +354,7 @@ class AppLocalizationsDe extends AppLocalizations {
       'Was hat sich in letzter Zeit am meisten verändert?';
 
   @override
-  String get relationshipChangeStable => 'Es fuehlt sich noch stabil an';
+  String get relationshipChangeStable => 'Es fühlt sich noch stabil an';
 
   @override
   String get relationshipChangeDriftedApart =>
@@ -423,11 +421,11 @@ class AppLocalizationsDe extends AppLocalizations {
   String get premiumReportTitle => 'Was wirklich dahintersteckt';
 
   @override
-  String get premiumReportMissingTitle => 'Noch kein Premium-Report verfuegbar';
+  String get premiumReportMissingTitle => 'Noch kein Premium-Report verfügbar';
 
   @override
   String get premiumReportMissingBody =>
-      'Schliesse zuerst den Unlock-Flow ab, damit der Premium-Report Inhalte anzeigen kann.';
+      'Schließe zuerst den Unlock-Flow ab, damit der Premium-Report Inhalte anzeigen kann.';
 
   @override
   String get paywallTitle => 'Sieh was wirklich passiert';
@@ -500,29 +498,28 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get concernTrust =>
-      'Ich weiss nicht, ob ich dieser Person vertrauen kann';
+      'Ich weiß nicht, ob ich dieser Person vertrauen kann';
 
   @override
-  String get concernMixedSignals => 'Die Signale wechseln staendig';
+  String get concernMixedSignals => 'Die Signale wechseln ständig';
 
   @override
   String get concernFuturePotential =>
       'Ich muss wissen, ob das eine Zukunft hat';
 
   @override
-  String get concernCommitment => 'Ich brauche Klarheit ueber Commitment';
+  String get concernCommitment => 'Ich brauche Klarheit über Commitment';
 
   @override
   String get concernEmotionalDistance =>
-      'Irgendetwas fuehlt sich emotional falsch an';
+      'Irgendetwas fühlt sich emotional falsch an';
 
   @override
   String get concernReunion =>
       'Ich komme nicht los / Ich will eine zweite Chance';
 
   @override
-  String get concernRedFlags =>
-      'Ich mache mir Sorgen, dass ich etwas uebersehe';
+  String get concernRedFlags => 'Ich mache mir Sorgen, dass ich etwas übersehe';
 
   @override
   String get concernGeneral => 'Ich brauche einfach Klarheit';
@@ -537,7 +534,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get breakupUnresolvedNothing => 'Ehrlich gesagt nicht viel';
 
   @override
-  String get breakupUnresolvedFeelings => 'Die Gefuehle sind noch da';
+  String get breakupUnresolvedFeelings => 'Die Gefühle sind noch da';
 
   @override
   String get breakupUnresolvedConflict => 'Es gibt noch einen echten Konflikt';
@@ -546,7 +543,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get breakupDirectionClearing => 'Es wird klarer';
 
   @override
-  String get breakupDirectionUnclear => 'Es ist noch ungeloest';
+  String get breakupDirectionUnclear => 'Es ist noch ungelöst';
 
   @override
   String get breakupDirectionPulling => 'Es zieht mich immer wieder rein';
@@ -559,7 +556,7 @@ class AppLocalizationsDe extends AppLocalizations {
       'Was passiert normalerweise, wenn etwas nicht stimmt?';
 
   @override
-  String get relationshipConflictAddress => 'Wir reden darueber';
+  String get relationshipConflictAddress => 'Wir reden darüber';
 
   @override
   String get relationshipConflictAvoid => 'Wir gehen ihm aus dem Weg';
@@ -587,7 +584,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get relationshipDoubtChanged =>
-      'Ich glaube, einer von uns hat sich veraendert';
+      'Ich glaube, einer von uns hat sich verändert';
 
   @override
   String get relationshipDoubtFoundation =>
@@ -598,7 +595,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get relationshipDirectionDrifting =>
-      'Es fuehlt sich an, als wuerde es langsam wegrutschen';
+      'Es fühlt sich an, als würde es langsam wegrutschen';
 
   @override
   String get placeholderLabel => 'Noch nicht verfügbar';
@@ -682,7 +679,7 @@ class AppLocalizationsDe extends AppLocalizations {
       'Wähle eine Sprache, um das Onboarding abzuschließen.';
 
   @override
-  String get finishOnboardingLabel => 'Setup abschliessen';
+  String get finishOnboardingLabel => 'Setup abschließen';
 
   @override
   String get settingsTitle => 'Einstellungen';
