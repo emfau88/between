@@ -389,3 +389,251 @@ Current limitation:
 Impact:
 - the next Play Store upload can use the newer app icon and incremented build number
 - Windows icon parity is the remaining packaging-side cleanup item
+
+## 11. Additional changes after this changelog's previous update
+
+This section captures everything that happened after the changelog itself was last updated in commit `7eb13db` on `2026-04-02`.
+
+These items are newer than section 10 and reflect the current implementation reality as of `2026-04-04`.
+
+### 11.1 Locked teaser preview and paywall presentation polish
+Main changes:
+- refined the locked premium preview card UI again after the earlier teaser/paywall work
+- improved spacing, card rhythm, and interaction polish in the locked preview section
+- fixed layout issues and animation stability problems in the teaser preview card flow
+- adjusted teaser/paywall-facing copy in both localization files and generated localization outputs
+
+Relevant areas:
+- `lib/features/results/presentation/widgets/locked_premium_preview_section.dart`
+- `lib/app/l10n/arb/app_de.arb`
+- `lib/app/l10n/arb/app_en.arb`
+- generated localization files under `lib/app/l10n/generated/`
+
+Impact:
+- teaser preview interactions are more stable and visually cleaner
+- the teaser-to-paywall transition feels less brittle and more intentional
+- copy in preview/paywall-adjacent surfaces is more conversion-oriented and less placeholder-like
+
+### 11.2 Further German copy cleanup and release increment
+Main changes:
+- performed another German wording cleanup pass across UI localization and results-related strings
+- refined copy in locked teaser items and deterministic text pools
+- aligned teaser result presentation copy with the updated wording direction
+- increased the release version again at that stage
+
+Relevant areas:
+- `lib/app/l10n/arb/app_de.arb`
+- `lib/app/l10n/generated/app_localizations_de.dart`
+- `lib/features/results/domain/locked_teaser_items_generator.dart`
+- `lib/features/results/domain/text/deterministic_template_library.dart`
+- `lib/features/results/presentation/teaser_result_screen.dart`
+- `lib/features/results/presentation/widgets/teaser_headline_card.dart`
+
+Impact:
+- German output became more coherent and less awkward
+- the project continued moving from raw MVP phrasing toward cleaner product copy
+
+### 11.3 Subpattern detector rewrite
+Main changes:
+- replaced the earlier subpattern detector behavior with more explicit relationship-type-specific decision logic
+- expanded detection logic for:
+  - crush
+  - talking stage / dating
+  - situationship
+  - breakup / ex
+  - relationship
+- made the mapping between scan inputs and subpatterns much easier to inspect in one place
+
+Relevant area:
+- `lib/features/results/domain/text/sub_pattern_detector.dart`
+
+Impact:
+- subpattern assignment is now clearer and more deliberate
+- result generation is easier to reason about because pattern selection is less implicit
+- future adjustments to relationship-type-specific output logic are easier to localize in code
+
+### 11.4 Encoding and UTF-8 correction work
+Main changes:
+- multiple follow-up commits focused on repairing text encoding problems in German template content
+- corrected malformed UTF/encoding artifacts in deterministic template content and related guidance text
+- additional cleanup touched pricing/paywall-related content and some German localized copy
+
+Relevant areas:
+- `lib/features/results/domain/text/deterministic_template_library.dart`
+- `lib/features/results/domain/premium_sections/guidance_summary_generator.dart`
+- `lib/app/l10n/arb/app_de.arb`
+- `lib/app/l10n/generated/app_localizations_de.dart`
+- `lib/core/config/pricing_config.dart`
+- `lib/features/paywall/domain/paywall_offer.dart`
+- `lib/features/paywall/presentation/paywall_offers_provider.dart`
+- `lib/features/paywall/presentation/paywall_screen.dart`
+
+Impact:
+- text rendering became more reliable across German output surfaces
+- the codebase is less likely to regress into mixed-encoding content during further copy edits
+
+### 11.5 Expanded subpatterns, template coverage, and validation
+Main changes:
+- expanded the supported `SubPattern` set further beyond the earlier handover baseline
+- significantly increased template coverage in `deterministic_template_library.dart`
+- introduced a validator that checks pattern/language/template presence and minimum variant counts
+- updated detector logic and coverage to match the larger subpattern/template surface
+
+Relevant areas:
+- `lib/features/results/domain/text/sub_pattern.dart`
+- `lib/features/results/domain/text/deterministic_template_library.dart`
+- `lib/features/results/domain/text/sub_pattern_detector.dart`
+- `lib/features/results/domain/signal_profile_validator.dart`
+
+Impact:
+- output coverage became more complete and auditable
+- missing-template drift is easier to detect proactively
+- the results system gained a stronger internal consistency check layer
+
+### 11.6 Template system migration from Dart constants to JSON assets
+This is the biggest architectural change since the previous changelog update.
+
+Main changes:
+- moved the main bilingual result-copy corpus out of one giant Dart constant library into asset-backed JSON files:
+  - `assets/templates_de.json`
+  - `assets/templates_en.json`
+- registered both template files in `pubspec.yaml` as Flutter assets
+- added a repository-based loading layer:
+  - `lib/features/results/domain/text/template_repository.dart`
+  - `lib/features/results/domain/text/template_keys.dart`
+- converted `deterministic_template_library.dart` into a legacy compatibility/delegation layer instead of the primary storage location
+- introduced explicit key-based access for:
+  - teaser headlines
+  - crush teaser headlines
+  - breakup teaser headlines
+  - teaser tension
+  - teaser potential
+  - teaser locked hook
+  - core dynamic
+  - attraction
+  - friction
+  - imbalance
+  - timing
+  - contradiction
+  - guidance
+  - summary
+
+Impact:
+- the text system is no longer tied to one very large source file
+- bilingual content is easier to externalize, inspect, diff, and validate
+- future editing workflows for large text pools are much cleaner than editing giant inline Dart maps
+- the old library API can still be used by the rest of the codebase during migration because it now delegates to the repository
+
+### 11.7 Generator migration to the repository-backed template system
+Main changes:
+- updated teaser generators and premium section generators to read through the compatibility layer backed by `TemplateRepository`
+- preserved the existing section responsibilities while switching content access away from raw static maps
+- updated or replaced generator content in:
+  - `core_dynamic_generator.dart`
+  - `attraction_glue_generator.dart`
+  - `friction_generator.dart`
+  - `hidden_imbalance_generator.dart`
+  - `timing_outlook_generator.dart`
+  - `contradiction_generator.dart`
+  - `guidance_summary_generator.dart`
+  - `teaser_line_generators.dart`
+  - `insight_teaser_assembler.dart`
+- corrected follow-up issues in:
+  - import paths for scanner-domain types
+  - `signal_profile_validator.dart`
+  - compatibility API surface in `deterministic_template_library.dart`
+
+Relevant areas:
+- `lib/features/results/domain/premium_sections/`
+- `lib/features/results/domain/teaser_line_generators.dart`
+- `lib/features/results/domain/insight_teaser_assembler.dart`
+- `lib/features/results/domain/signal_profile_validator.dart`
+- `lib/features/results/domain/text/deterministic_template_library.dart`
+
+Impact:
+- premium and teaser generation now sit on top of the new repository-backed text source
+- the migration kept the higher-level generation architecture intact while changing the storage source underneath
+- this reduces future pressure to keep expanding one monolithic template Dart file
+
+### 11.8 App startup now preloads template assets
+Main changes:
+- updated `lib/main.dart` so template assets are loaded before app startup via:
+  - `await TemplateRepository.instance.load();`
+- kept existing shared preferences bootstrapping intact
+
+Impact:
+- the result generation system can safely rely on template assets being available at runtime
+- template loading errors are surfaced earlier in app startup instead of at first result-generation use
+
+### 11.9 Current signal/teaser output verification
+Main changes:
+- verified the current teaser pipeline end-to-end for a concrete situationship input case after the migration:
+  - `relationshipType: situationship`
+  - `situationshipClarity: neverSpoken`
+  - `commitmentAvoidance: themMore`
+  - `emotionalBalance: iInvestMore`
+- confirmed the teaser output is being generated from the new repository-backed system and still resolves correctly
+
+Observed German teaser output at verification time:
+- headline: `Etwas hält diese Verbindung offen, ohne sie klar zu machen.`
+- tensionLine: `Zwischen euch ist Nähe da, aber niemand sagt klar, was sie bedeuten soll. Genau dadurch kann es sich echt anfühlen, ohne irgendwohin zu führen. Du bleibst in etwas drin, das nie ganz bei dir ankommt.`
+- potentialLine: `Das Potenzial ist da, aber es wartet auf einen Moment der Benennung. Sobald einer von euch ausspricht was längst zwischen euch steht, verändert sich die Lage — in die eine oder die andere Richtung.`
+- lockedHook: `Für wen das Offenlassen hier gerade funktioniert — und wer den Preis dafür zahlt.`
+
+Impact:
+- this gives the next contributor a concrete known-good reference output after the template migration
+
+### 11.10 Paywall unlock flow now routes directly to premium report
+Main changes:
+- updated the paywall unlock behavior so successful unlock attempts route directly into the premium report route
+- integrated `go_router` usage in the paywall screen for this flow
+- current behavior intentionally catches unlock/billing errors temporarily and still continues to the report because billing is not yet fully implemented
+- resolved route naming against the existing router enum:
+  - correct route name is `AppRoute.premiumReport`
+
+Relevant area:
+- `lib/features/paywall/presentation/paywall_screen.dart`
+
+Impact:
+- current UX no longer stops at the paywall after unlock intent
+- routing behavior is now aligned with the existing router source of truth
+
+Important limitation:
+- this is currently a pragmatic temporary unlock/report continuation path, not final billing logic
+- once real billing is implemented, this flow should be revisited so entitlement state and navigation are handled intentionally rather than permissively
+
+### 11.11 Current app version and release state
+Main changes:
+- `pubspec.yaml` was incremented again and is now:
+  - `1.0.0+6`
+- this is newer than the version documented earlier in this changelog
+
+Impact:
+- the changelog's earlier release notes are now outdated if read in isolation
+- the current source tree should be treated as the release-version source of truth
+
+### 11.12 Current validation status
+At the current documented state:
+- `flutter analyze` has been rerun successfully after the repository migration, router corrections, paywall routing update, and startup preload change
+- latest known status:
+  - `No issues found!`
+
+Impact:
+- the current working implementation is analyzer-clean after the latest migration and routing fixes
+
+## 12. Updated source-of-truth note
+
+Because the project has continued evolving after this changelog was first introduced, contributors should now treat the following as the most reliable order of truth:
+
+1. current code in `lib/`, `assets/`, and platform folders
+2. uncommitted workspace changes if actively being prepared for release
+3. latest commits after `7eb13db`
+4. this changelog
+5. older handover docs
+
+Especially important now:
+- route names should be verified in `lib/app/router/app_router.dart` before using them
+- text source of truth is no longer only the Dart template library; it now also includes:
+  - `assets/templates_de.json`
+  - `assets/templates_en.json`
+- release version should always be checked in `pubspec.yaml`, not inferred from older documentation

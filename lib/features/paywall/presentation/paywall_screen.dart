@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 
+import '../../../app/router/app_router.dart';
 import '../../../shared/widgets/app_scaffold.dart';
 import '../../../shared/widgets/primary_button.dart';
 import '../../results/presentation/current_scan_draft_provider.dart';
@@ -130,8 +132,13 @@ class _PaywallScreenState extends ConsumerState<PaywallScreen> {
       await ref
           .read(premiumUnlockControllerProvider)
           .unlockCurrentDraft(offerId: offerId, locale: locale);
+    } catch (_) {
+      // billing not yet implemented — continue to report
     } finally {
-      if (mounted) setState(() => _isLoading = false);
+      if (mounted) {
+        setState(() => _isLoading = false);
+        context.goNamed(AppRoute.premiumReport.name);
+      }
     }
   }
 
