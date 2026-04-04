@@ -20,7 +20,7 @@ class HiddenImbalanceGenerator {
     required AppLanguage language,
   }) {
     final pattern = _detector.detect(input: input, profile: profile);
-    final templates = DeterministicTemplateLibrary.imbalanceTemplates[pattern]![language]!;
+    final templates = DeterministicTemplateLibrary.imbalance(pattern, language);
     final variant = profile.imbalanceBand.index >= SignalScoreBand.active.index ? 0 : 1;
 
     return PremiumInsightSection(

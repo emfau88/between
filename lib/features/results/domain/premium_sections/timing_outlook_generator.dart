@@ -20,7 +20,7 @@ class TimingOutlookGenerator {
     required AppLanguage language,
   }) {
     final pattern = _detector.detect(input: input, profile: profile);
-    final templates = DeterministicTemplateLibrary.timingTemplates[pattern]![language]!;
+    final templates = DeterministicTemplateLibrary.timing(pattern, language);
     final variant = profile.futurePullBand.index >= SignalScoreBand.active.index ? 0 : 1;
 
     return PremiumInsightSection(

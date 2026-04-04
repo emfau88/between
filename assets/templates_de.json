@@ -1,0 +1,420 @@
+{
+  "teaserHeadlines": [
+    "Zwischen euch ist echte Zugkraft, aber sie bewegt sich nicht in eine ruhige Richtung.",
+    "Etwas hält diese Verbindung offen, ohne sie klar zu machen.",
+    "Die Situation wirkt nah genug um zu ziehen — und offen genug um unsicher zu bleiben."
+  ],
+  "crushTeaserHeadlines": [
+    "Da ist Interesse — aber es läuft nach einem Rhythmus den du nicht kontrollierst."
+  ],
+  "breakupTeaserHeadlines": [
+    "Nach außen ist es vorbei. In dir noch nicht."
+  ],
+
+  "teaserTension_inconsistent_warmth": [
+    "Diese Verbindung existiert noch fast nur in dir. Was von der anderen Person zurückkommt ist zu wenig, um daraus etwas zu lesen. Solange das so bleibt, bleibst du im Warten statt in etwas Echtem.",
+    "Mal kommt etwas auf dich zu, dann wieder gar nichts. Genau dieses Auftauchen und Verschwinden gibt dir keinen Boden, auf dem du erkennen kannst, woran du bist."
+  ],
+  "teaserTension_reactive_interest": [
+    "Du hältst den Kontakt eher am Laufen als die andere Person. Was von dort kommt ist meist Antwort, nicht eigener Schritt. Solange das so bleibt, fühlt sich jeder Fortschritt größer an als er ist.",
+    "Ihr schreibt miteinander, aber nicht aus demselben Antrieb. Eine Seite stößt an, die andere macht mit. Genau dadurch bleibt offen, ob hier wirklich etwas von selbst tragen würde."
+  ],
+  "teaserTension_emotional_openness_no_action": [
+    "Zwischen euch ist Nähe da, aber niemand sagt klar, was sie bedeuten soll. Genau dadurch kann es sich echt anfühlen, ohne irgendwohin zu führen. Du bleibst in etwas drin, das nie ganz bei dir ankommt.",
+    "Ihr seid euch nah, aber an dem Punkt an dem man etwas benennen müsste, weicht die andere Person aus. So bleibt alles offen genug, um Hoffnung zu halten, und offen genug, um nichts entscheiden zu müssen."
+  ],
+  "teaserTension_projection_bias": [
+    "Nach außen ist es vorbei, aber in dir nicht. Du gehst noch durch was gesagt wurde, was hätte anders laufen können und an welchem Punkt es gekippt ist. Genau deshalb zieht es weiter, obwohl zwischen euch nichts Neues mehr passiert.",
+    "Die Trennung ist passiert, aber dein Kopf ist noch nicht an derselben Stelle. Was in dir weiterläuft ist stärker als das, was zwischen euch noch real existiert."
+  ],
+  "teaserTension_silent_drift": [
+    "Ihr verliert euch nicht laut, sondern leise. Schwierige Themen werden eher umgangen als geklärt, und genau dadurch wächst Abstand ohne einen offenen Bruch. Wenn das so bleibt, wird das Schweigen wichtiger als die Nähe.",
+    "Nach außen wirkt es ruhig, aber innen bleibt zu viel liegen. Was nicht besprochen wird, verschwindet nicht. Es setzt sich zwischen euch fest."
+  ],
+  "teaserTension_generic_misalignment": [
+    "Eine Seite richtet sich bereits stärker nach dem aus was hier passiert als die andere. Genau dadurch fühlt sich dieselbe Sache für euch nicht gleich an. Wenn das so bleibt, wächst auf einer Seite Bindung und auf der anderen nur Spielraum.",
+    "Ihr seid nicht an derselben Stelle, auch wenn es von außen noch offen wirkt. Eine Person wartet schon auf mehr, während die andere noch nicht dieselbe Konsequenz daraus zieht."
+  ],
+  "teaserTension_abandoned": [
+    "Nach außen ist es vorbei. Aber in dir läuft noch etwas — nicht weil du nicht loslassen kannst, sondern weil ein Ende das dir auferlegt wurde anders verarbeitet wird als eines das du selbst gewählt hast.",
+    "Die andere Person hat entschieden. Du trägst das Ergebnis. Solange das Ende innerlich nicht geschlossen ist, bleibt es aktiver als alles was zwischen euch noch real existiert."
+  ],
+  "teaserTension_mutual_dissolution": [
+    "Die Entscheidung war deine — oder eure. Aber Entscheidungen die man selbst trifft können trotzdem offen bleiben. Was dich beschäftigt ist nicht die Person so wie sie heute ist, sondern der Zweifel ob das Ende das richtige war.",
+    "Du hast Schluss gemacht, aber der Abschluss fehlt noch. Was weiterläuft ist nicht Sehnsucht nach der Person — es ist Unsicherheit darüber ob du das Richtige getan hast."
+  ],
+  "teaserTension_high_tension_relationship": [
+    "Zwischen euch ist kein stiller Abstand — es gibt aktive Reibung. Konflikte die sich wiederholen zeigen nicht dass ihr nicht zusammenpasst. Sie zeigen dass etwas Wichtiges noch nicht direkt angesprochen wurde.",
+    "Ihr streitet, aber es löst sich nicht wirklich. Was immer wieder ausbricht ist kein Kommunikationsproblem — es ist ein Thema das tiefer liegt als die einzelnen Streitpunkte."
+  ],
+
+  "teaserPotential_inconsistent_warmth": [
+    "Das Potenzial liegt nicht in einem großen Zeichen — es liegt darin ob aus dem Wechsel zwischen Nähe und Rückzug irgendwann ein eindeutiges Muster wird. Das zeigt sich nicht durch Nachdenken, sondern durch das was die andere Person von sich aus tut.",
+    "Was hier noch möglich ist hängt daran, ob die andere Person beginnt ohne dass du anschiebst. Solange das nicht passiert, bleibt alles was du siehst vor allem eine Reaktion auf dich."
+  ],
+  "teaserPotential_reactive_interest": [
+    "Was hier noch möglich ist zeigt sich nicht in Antworten — es zeigt sich darin ob von der anderen Seite eigener Zug entsteht. Erst dann wird sichtbar was diese Verbindung von sich aus trägt.",
+    "Das Potenzial liegt nicht in mehr Kontakt, sondern in anderem Kontakt. Was passiert wenn du nicht mehr der Einzige bist der anschiebst — das ist die eigentliche offene Frage."
+  ],
+  "teaserPotential_emotional_openness_no_action": [
+    "Das Potenzial ist da, aber es wartet auf einen Moment der Benennung. Sobald einer von euch ausspricht was längst zwischen euch steht, verändert sich die Lage — in die eine oder die andere Richtung.",
+    "Was hier möglich ist bleibt gebunden solange niemand eine klare Linie zieht. Der Moment der Benennung ist der einzige der zeigen kann ob das hier wirklich trägt."
+  ],
+  "teaserPotential_projection_bias": [
+    "Das Potenzial liegt hier nicht in einer Rückkehr, sondern darin ob du den offenen Teil sauberer von der Person trennen kannst. Was dann übrig bleibt zeigt dir worum es wirklich geht.",
+    "Was hier weiterführt ist nicht mehr Rückblick, sondern ein klarerer innerer Schnitt. Solange der ausbleibt, bleibt auch das Ende größer als es heute noch ist."
+  ],
+  "teaserPotential_silent_drift": [
+    "Etwas ändert sich hier nur wenn das was zwischen euch liegt ausgesprochen wird — nicht irgendwann, sondern bewusst. Mehr Alltag dreht das nicht.",
+    "Das Potenzial liegt noch da, aber es zeigt sich nicht von selbst. Was ihr beide nicht ansprechen wird mit der Zeit normaler — und damit unsichtbarer."
+  ],
+  "teaserPotential_generic_misalignment": [
+    "Wenn hier etwas tragfähig werden soll, reicht Offenheit nicht. Es braucht einen Moment in dem Verhalten und Erwartung endlich zusammenfallen — und der kommt nicht von selbst.",
+    "Das Potenzial liegt nicht in weiterem Schweben, sondern darin dass eine Seite zeigt ob sie wirklich mitgeht. Erst dann wird aus Hoffnung etwas Belastbares."
+  ],
+  "teaserPotential_abandoned": [
+    "Was hier weiterführt ist nicht mehr Kontakt zur anderen Person, sondern ein innerer Abschluss der unabhängig davon funktioniert ob du je eine Erklärung bekommst.",
+    "Das Potenzial liegt nicht in einer Rückkehr. Es liegt darin ob du lernst das Ende als Ende zu lesen — nicht als Aussage über deinen Wert."
+  ],
+  "teaserPotential_mutual_dissolution": [
+    "Was hier weiterführt ist nicht mehr Nachdenken über die Entscheidung, sondern die Bereitschaft mit ihr zu leben ohne sie ständig neu zu bewerten.",
+    "Das Potenzial liegt darin ob aus einer Entscheidung eine Haltung werden kann. Zweifel brauchen irgendwann eine Grenze — nicht weil die Antwort gefunden wurde, sondern weil sie nicht mehr gesucht wird."
+  ],
+  "teaserPotential_high_tension_relationship": [
+    "Etwas ändert sich hier nur wenn das Kernthema direkt benannt wird — nicht der letzte Streit, sondern was ihn immer wieder auslöst.",
+    "Das Potenzial liegt noch da. Aber es zeigt sich nicht durch weniger Konflikte, sondern durch andere — solche die etwas bewegen statt sich zu wiederholen."
+  ],
+
+  "teaserLockedHook_inconsistent_warmth": [
+    "Ob diese Signale wirklich auf dich gerichtet sind — oder nur offen genug um Hoffnung am Leben zu halten.",
+    "Was an diesem Verhalten echte Gegenseitigkeit ist — und was davon nur Spielraum bleibt."
+  ],
+  "teaserLockedHook_reactive_interest": [
+    "Ob Antworten hier das Maximum sind — oder ob echte Initiative noch komplett fehlt.",
+    "Was übrig bleibt wenn du aufhörst diese Verbindung von einer Seite zu tragen."
+  ],
+  "teaserLockedHook_emotional_openness_no_action": [
+    "Für wen das Offenlassen hier gerade funktioniert — und wer den Preis dafür zahlt.",
+    "Ob diese Offenheit noch Potenzial ist — oder bereits die endgültige Form dieser Verbindung."
+  ],
+  "teaserLockedHook_projection_bias": [
+    "Ob du an der Person hängst — oder an dem Teil der nie sauber abgeschlossen wurde.",
+    "Was hier noch aktiv ist — und ob es wirklich noch zwischen euch liegt oder längst nur in dir."
+  ],
+  "teaserLockedHook_silent_drift": [
+    "Was ihr beide nicht ansprecht — und was genau dadurch weiter zwischen euch wächst.",
+    "Ob diese Ruhe noch Stabilität ist — oder bereits vermiedene Klärung die sich festgesetzt hat."
+  ],
+  "teaserLockedHook_generic_misalignment": [
+    "Was hier wirklich unausgeglichen bleibt — und wer den emotionalen Preis dafür trägt.",
+    "Ob die Offenheit noch Entwicklung ist — oder nur das Fehlen einer Entscheidung die niemand trifft."
+  ],
+  "teaserLockedHook_abandoned": [
+    "Ob was dich festhält die Person ist — oder die Frage die ihr Gehen hinterlassen hat.",
+    "Was das Ende über dich aussagt — und was es tatsächlich nicht aussagt."
+  ],
+  "teaserLockedHook_mutual_dissolution": [
+    "Ob dein Zweifel ein Signal zur Rückkehr ist — oder der normale Preis einer Entscheidung die etwas bedeutet hat.",
+    "Was der Unterschied ist zwischen Reue und Schmerz — und warum das hier entscheidend ist."
+  ],
+  "teaserLockedHook_high_tension_relationship": [
+    "Was unter euren Konflikten liegt — und warum es sich nie direkt daran entzündet.",
+    "Ob eure Konflikte etwas bewegen — oder nur dasselbe Muster wiederholen."
+  ],
+
+  "coreDynamic_inconsistent_warmth": [
+    "Die andere Person bestimmt durch ihr Verhalten, wann überhaupt etwas zwischen euch stattfindet. Du passt dich diesem Wechsel aus Nähe und Rückzug längst mit an. Das ist keine gemeinsame Bewegung, sondern ein Takt, den nur eine Seite setzt.",
+    "Mal kommt etwas von der anderen Person, dann wieder nichts. Du reagierst darauf und hoffst, dass sich daraus ein Muster ergibt. Genau so entsteht hier keine Gegenseitigkeit, sondern ein Ablauf, an dem du dich ausrichtest."
+  ],
+  "coreDynamic_reactive_interest": [
+    "Du hältst den Kontakt eher am Laufen als die andere Person. Von dort kommt meist Reaktion, aber selten ein eigener Schritt. Dadurch trägst du die Bewegung, während die andere Seite nur mitgeht, wenn du sie auslöst.",
+    "Die andere Person antwortet, wenn du etwas öffnest, aber sie baut es kaum selbst auf. So entsteht kein gleichmäßiger Einsatz, sondern eine Sache, die von deinem Anschieben lebt."
+  ],
+  "coreDynamic_emotional_openness_no_action": [
+    "Zwischen euch passiert etwas Reales, aber es läuft zu Bedingungen, die offen bleiben. Die andere Person nimmt Nähe an, ohne festzulegen, worauf sie hinauslaufen soll. Dadurch trägst du das Warten, während für die andere Seite alles beweglich bleibt.",
+    "Ihr seid euch nah, aber niemand zieht eine klare Linie darum. Genau das gibt der anderen Person den Vorteil der Offenheit, während du die Unsicherheit mittragen musst."
+  ],
+  "coreDynamic_projection_bias": [
+    "Die Trennung ist passiert, aber in dir ist sie noch nicht zu Ende. Du gehst weiter durch, was war, was hätte anders laufen können und wo es gekippt ist. So bleibt etwas aktiv, auch wenn zwischen euch kaum noch etwas geschieht.",
+    "Nach außen ist es vorbei, aber innen läuft es weiter. Nicht neuer Kontakt hält das offen, sondern dass du innerlich noch an einem Ende arbeitest, das für dich nie sauber geschlossen wurde."
+  ],
+  "coreDynamic_silent_drift": [
+    "Euer Alltag läuft weiter, aber ihr steuert die Beziehung nicht mehr gemeinsam. Schwierige Punkte werden eher umgangen als geklärt. So wächst Abstand still, ohne dass jemand offen stoppt.",
+    "Ihr funktioniert noch miteinander, aber nicht mehr mit derselben Aufmerksamkeit. Was euch jetzt führt ist nicht gemeinsame Entscheidung, sondern das, was ihr beide liegen lasst."
+  ],
+  "coreDynamic_generic_misalignment": [
+    "Eine Seite trägt hier schon mehr als die andere. Sie wartet mehr, denkt mehr darüber nach und richtet sich stärker danach aus. Genau so entsteht kein gemeinsamer Stand, sondern eine Sache mit ungleich verteiltem Gewicht.",
+    "Ihr seid nicht an derselben Stelle, auch wenn es nach außen noch offen wirkt. Eine Person zieht innerlich schon mehr Konsequenzen, während die andere beweglicher bleibt."
+  ],
+  "coreDynamic_abandoned": [
+    "Die andere Person hat eine Entscheidung getroffen — und du trägst die Konsequenzen davon. Nicht weil du etwas falsch gemacht hast, sondern weil du derjenige bist der zurückgeblieben ist. Was das besonders schwer macht: Du hast keinen Einfluss auf das Ende gehabt, aber du trägst es alleine.",
+    "Das hier läuft nicht mehr zwischen euch — es läuft in dir. Die andere Person hat ihren Stand gefunden oder sucht ihn nicht mehr. Was du gerade durchlebst ist ein Ende das dir auferlegt wurde, nicht eines das du gewählt hast. Genau das macht es schwerer loszulassen."
+  ],
+  "coreDynamic_mutual_dissolution": [
+    "Du hast eine Entscheidung getroffen — oder ihr beide habt sie getroffen. Aber Entscheidungen die man selbst trifft können trotzdem wehtun, manchmal sogar mehr. Was jetzt läuft ist nicht Zweifel an der Person, sondern Zweifel an dem Schritt. Und dieser Zweifel ist nicht dasselbe wie ein Fehler.",
+    "Das Ende war deine Wahl oder eure gemeinsame. Aber jetzt fragst du dich ob es die richtige war. Genau das ist der Mechanismus: Eine Entscheidung die sich richtig angefühlt hat kann im Nachhinein trotzdem offen bleiben — nicht weil sie falsch war, sondern weil Enden selten sauber sind."
+  ],
+  "coreDynamic_high_tension_relationship": [
+    "Zwischen euch gibt es keinen stillen Abstand — es gibt aktive Reibung. Konflikte lösen sich nicht, sie wiederholen sich oder eskalieren. Das bedeutet dass etwas Grundlegendes zwischen euch ungeklärt ist, und der Alltag bringt es immer wieder an die Oberfläche.",
+    "Ihr funktioniert noch miteinander, aber nicht reibungslos. Was zwischen euch liegt ist nicht Schweigen, sondern etwas das immer wieder ausbricht. Genau das ist das Signal: Wiederholende Konflikte zeigen nicht dass ihr schlecht miteinander auskommt — sie zeigen dass etwas Wichtiges noch nicht wirklich gelöst wurde."
+  ],
+
+  "attraction_inconsistent_warmth": [
+    "Was dich hält ist nicht nur die andere Person. Es sind die Momente, in denen plötzlich mehr wirkt als sonst. Gerade weil diese Momente selten genug sind, fühlen sie sich besonders an — und häufig genug, um Hoffnung nicht sterben zu lassen.",
+    "Du hängst nicht an einem klaren Verlauf, sondern an den Ausnahmen darin. Weil es zwischendurch persönlicher wirkt, kannst du dir weiter vorstellen, dass da doch mehr ist."
+  ],
+  "attraction_reactive_interest": [
+    "Was dich hält ist nicht nur die andere Person, sondern auch das, was frühere Nähe in dir ausgelöst hat. Du misst den jetzigen Stand immer wieder an Momenten, die einmal mehr versprochen haben. Genau dieser Kontrast hält dich länger drin, als die Gegenwart es alleine könnte.",
+    "Du bist nicht nur an die Person gebunden, sondern auch an das Gefühl, dass es schon weiter war. Eigene Investition macht es schwerer loszulassen, selbst wenn von der anderen Seite nichts Gleichwertiges nachkommt."
+  ],
+  "attraction_emotional_openness_no_action": [
+    "Was dich hält ist nicht nur die andere Person. Es ist die Möglichkeit. Solange niemand benennt, was das hier ist, kann es noch werden, was du dir vorstellst. Genau diese Offenheit ist der eigentliche Haken.",
+    "Du bleibst nicht nur wegen der Nähe, sondern weil aus ihr noch etwas anderes werden könnte. Solange das offen bleibt, ist Hoffnung stärker als das, was tatsächlich feststeht."
+  ],
+  "attraction_projection_bias": [
+    "Was dich hält ist nicht nur die Person. Es ist das, was nie sauber zu Ende gegangen ist. Gerade weil das Ende nicht innerlich abgeschlossen wurde, bleibt es aktiver als vieles von dem, was zwischen euch heute noch real ist.",
+    "Du hängst nicht nur an dem Menschen, sondern auch an der Stelle, an der es offen geblieben ist. Dieses unfertige Ende zieht stärker nach als die gegenwärtige Realität."
+  ],
+  "attraction_silent_drift": [
+    "Was euch noch hält ist nicht nur Nähe, sondern auch Geschichte. Vieles fühlt sich vertraut an, weil ihr lange ineinander gelebt habt. Genau das kann etwas weitertragen, auch wenn die aktive Wahl füreinander leiser geworden ist.",
+    "Ihr bleibt nicht nur wegen dem, was heute zwischen euch ist, sondern auch wegen dem, was ihr schon aufgebaut habt. Vertrautheit kann etwas länger zusammenhalten als echte Bewegung."
+  ],
+  "attraction_generic_misalignment": [
+    "Was dich hält ist nicht nur die andere Person, sondern auch das, was du noch daraus machen könntest. Solange nichts sauber feststeht, bleibt Raum für die günstigere Version. Genau dieser Raum bindet stärker als die Fakten.",
+    "Du hängst nicht nur an dem, was hier ist, sondern an dem, was es noch werden könnte. Unentschiedene Sachen wirken emotional oft größer, weil sie nicht gegen die Realität verlieren müssen."
+  ],
+  "attraction_abandoned": [
+    "Was dich hält ist nicht nur die Person. Es ist das Gefühl dass du nicht genug warst — oder nicht das Richtige zum richtigen Zeitpunkt. Dieses Gefühl ist stärker als die Erinnerung an das was gut war, weil es eine offene Frage hinterlässt die du nicht selbst beantworten kannst.",
+    "Du hängst nicht nur an dem Menschen, sondern an der Frage die sein Gehen hinterlassen hat. Warum nicht ich. Warum nicht genug. Solange diese Frage offen bleibt, bleibt auch die Person größer als sie heute noch ist."
+  ],
+  "attraction_mutual_dissolution": [
+    "Was dich hält ist nicht die Person so wie sie heute ist — es ist die Version von euch die es hätte geben können wenn es anders gelaufen wäre. Du hängst an einer Möglichkeit die du selbst geschlossen hast, und genau das macht den Zweifel so hartnäckig.",
+    "Du bleibst nicht wegen dem was war, sondern wegen dem was du aufgegeben hast. Eigene Entscheidungen die wehtun sind schwerer loszulassen als Dinge die einem passieren — weil sie das Gefühl hinterlassen dass man es hätte anders machen können."
+  ],
+  "attraction_high_tension_relationship": [
+    "Was euch zusammenhält ist nicht nur Zuneigung — es ist auch die Intensität. Starke Konflikte und starke Verbindung kommen oft aus derselben Quelle. Genau das macht es so schwer zu wissen ob das hier etwas ist das sich lohnt zu reparieren oder etwas das sich erschöpft hat.",
+    "Ihr bleibt nicht trotz der Reibung zusammen — teilweise auch wegen ihr. Intensität kann sich wie Verbindung anfühlen, auch wenn sie eigentlich Erschöpfung produziert. Das ist keine Schwäche, das ist ein Muster das viele Paare kennen."
+  ],
+
+  "friction_inconsistent_warmth": [
+    "Immer dann, wenn du glaubst etwas greifen zu können, verschwindet es wieder. Die andere Person gibt kurz etwas frei und zieht sich dann zurück. Genau dieses Muster hält dich im Deuten statt im Wissen.",
+    "Es kommt etwas von der anderen Person, du reagierst darauf, dann bricht es wieder ab. Das ist nicht nur unklar, sondern ein Ablauf, der dich jedes Mal neu lesen lässt statt endlich zu verstehen."
+  ],
+  "friction_reactive_interest": [
+    "Jedes Mal wenn du mehr gibst, muss von der anderen Seite nicht automatisch mehr kommen. Stattdessen bleibt es oft bei Antwort auf deinen Einsatz. Genau so verändert sich wenig, obwohl viel in Bewegung wirkt.",
+    "Du machst einen Schritt, die andere Person reagiert darauf, aber sie baut kaum selbst weiter. Das klingt nach Beteiligung, lässt den eigentlichen Einsatz aber weiter bei dir."
+  ],
+  "friction_emotional_openness_no_action": [
+    "Jedes Mal wenn Klarheit möglich wäre, wird sie verschoben. Das ist kein Zufall. Nicht-Benennung hat eine Funktion — sie hält die Situation offen für denjenigen der weniger festlegen will.",
+    "An dem Punkt, an dem man sagen müsste was das hier ist, weicht die andere Person aus oder verlangsamt alles wieder. So bleibt für sie alles offen, während du in derselben Unklarheit weitermachst."
+  ],
+  "friction_projection_bias": [
+    "Du prüfst innerlich ob ein anderes Verhalten damals etwas geändert hätte. Diese Frage hält das Ende offen — weil sie impliziert dass es noch nicht endgültig ist. Aber die Antwort darauf ändert das Ergebnis nicht mehr.",
+    "Du gehst innerlich immer wieder durch dasselbe Ende — nicht weil du Antworten findest, sondern weil du das Ende noch nicht als endgültig akzeptiert hast. Genau das hält die Frage offen, obwohl sie sich längst nicht mehr beantworten lässt."
+  ],
+  "friction_silent_drift": [
+    "Schwierige Punkte werden nicht wirklich gelöst, sondern stehen gelassen. Das hält den Frieden kurzfristig, baut aber länger Distanz auf. Genau deshalb fühlt es sich ruhig an und gleichzeitig leerer.",
+    "Wenn etwas nicht passt, wird eher ausgewichen als durchgegangen. So bleibt nach jedem Thema ein Rest zwischen euch stehen, der mit der Zeit normaler wirkt als er sein sollte."
+  ],
+  "friction_generic_misalignment": [
+    "Ihr zieht nicht dieselbe Konsequenz aus dem, was hier passiert. Eine Seite liest schon mehr hinein, während die andere beweglicher bleibt. Genau dadurch entsteht Reibung, auch ohne offenen Konflikt.",
+    "Es wirkt offen, aber ihr benutzt diese Offenheit nicht gleich. Für eine Person bedeutet sie Hoffnung, für die andere nur Aufschub. Daraus entsteht das eigentliche Problem."
+  ],
+  "friction_abandoned": [
+    "Die Reibung liegt nicht mehr zwischen euch — sie liegt in dir. Du gehst innerlich durch was hätte anders sein können, was du hättest sagen oder tun sollen. Aber diese Fragen haben keine Antworten die etwas ändern. Sie halten nur das Ende offen.",
+    "Du suchst nach dem Moment der alles erklärt. Dem Satz, der Entscheidung, dem Tag an dem es gekippt ist. Aber Enden haben selten einen einzigen Grund. Was du als Erklärung suchst ist meistens Kontrolle über etwas das du nicht kontrollieren konntest."
+  ],
+  "friction_mutual_dissolution": [
+    "Die Reibung entsteht nicht durch das was die andere Person getan hat, sondern durch das was du selbst entschieden hast. Zweifel an eigenen Entscheidungen sind schwerer aufzulösen als Zweifel an anderen — weil du der Einzige bist der sie beantworten müsste.",
+    "Du fragst dich ob du zu früh aufgegeben hast. Ob mehr Zeit, mehr Geduld, ein anderes Gespräch etwas verändert hätte. Diese Frage hält dich fest — nicht weil sie eine Antwort hat, sondern weil sie keine hat."
+  ],
+  "friction_high_tension_relationship": [
+    "Konflikte bei euch lösen sich nicht wirklich — sie werden unterbrochen. Eine Versöhnung fühlt sich gut an, aber das eigentliche Thema bleibt liegen. Beim nächsten Auslöser kommt es wieder. Das ist kein Zeichen dass ihr schlecht kommuniziert, sondern dass etwas Grundlegendes noch nicht angesprochen wurde.",
+    "Was immer wieder bricht ist kein Zufall. Wiederholende Konflikte haben meistens ein Kernthema das nie direkt benannt wird. Stattdessen entzündet es sich an Kleinigkeiten. Die eigentliche Reibung liegt tiefer als das was beim letzten Streit gesagt wurde."
+  ],
+
+  "imbalance_inconsistent_warmth": [
+    "Du beobachtest, interpretierst und wartest — die andere Person tut das nicht. Sie gibt etwas frei wenn es ihr passt und zieht sich zurück ohne zu erklären warum. Das bedeutet: Du trägst die emotionale Arbeit dieser Verbindung fast alleine, während für die andere Seite nichts auf dem Spiel steht.",
+    "Einer von euch hat diese Verbindung zu etwas gemacht das Aufmerksamkeit kostet. Der andere nicht. Solange das so bleibt, wächst die Schieflage still weiter — nicht weil jemand böswillig ist, sondern weil Unklarheit immer der Seite nützt die weniger will."
+  ],
+  "imbalance_reactive_interest": [
+    "Du bist derjenige der Kontakt hält, öffnet und am Laufen lässt. Von der anderen Seite kommt Reaktion — aber kaum eigener Antrieb. Das hat einen Preis: Du investierst in etwas das sich nur bewegt wenn du es bewegst. Hörst du auf anzuschieben, zeigt sich was wirklich da ist.",
+    "Initiative liegt fast ausschließlich bei dir. Das bedeutet nicht dass die andere Person desinteressiert ist — aber es bedeutet dass du gerade mehr in diese Verbindung einzahlst als zurückkommt. Diese Schieflage ist unsichtbar solange du sie durch eigenen Einsatz ausgleichst."
+  ],
+  "imbalance_emotional_openness_no_action": [
+    "Die Unsicherheit darüber was das hier ist trägst du. Die andere Person nicht — für sie bleibt alles offen und beweglich, ohne dass sie dafür einen Preis zahlt. Du hältst etwas aufrecht das für dich Kosten hat und für die andere Seite nur Vorteile bringt solange nichts benannt wird.",
+    "Nähe ohne Benennung funktioniert unterschiedlich für euch beide. Für dich bedeutet sie Fragen, Warten und emotionale Investition ohne Gewissheit. Für die andere Person bedeutet sie Verbindung ohne Verpflichtung. Diese Asymmetrie ist kein Zufall — sie ist die Struktur in der ihr gerade lebt."
+  ],
+  "imbalance_projection_bias": [
+    "Die Verarbeitung dieses Endes liegt fast ausschließlich bei dir. Die andere Person hat ihren Abschluss bereits gefunden oder sucht ihn nicht mehr. Du trägst den offenen Rest — die Fragen, die Wiederholungen im Kopf, den Schmerz — während für die andere Seite dieses Kapitel längst weitergeblättert ist.",
+    "Was von dieser Verbindung noch aktiv ist lebt hauptsächlich in dir. Das bedeutet nicht dass das was ihr hattet nicht real war — aber es bedeutet dass du gerade alleine weitermachst was zwischen euch eigentlich zu zweit war. Diese Einsamkeit im Nachhinein ist die eigentliche Schieflage."
+  ],
+  "imbalance_silent_drift": [
+    "Einer von euch bemerkt was sich verändert hat — der andere weniger oder nicht. Derjenige der es bemerkt trägt mehr: mehr Sorge, mehr Anpassung, mehr stille Arbeit daran die Beziehung zusammenzuhalten. Das ist keine faire Verteilung, auch wenn niemand das offen ausspricht.",
+    "Beziehungsarbeit ist gerade ungleich verteilt. Wer mehr investiert damit es ruhig bleibt, zahlt einen Preis den die andere Seite nicht sieht. Dieser unsichtbare Einsatz erschöpft — nicht durch Streit, sondern durch das dauerhafte Auffangen von dem was nicht angesprochen wird."
+  ],
+  "imbalance_generic_misalignment": [
+    "Eine Seite hat aus dem was hier passiert bereits mehr gemacht als die andere. Sie denkt mehr darüber nach, richtet sich stärker danach aus und trägt mehr Unsicherheit. Das ist die eigentliche Schieflage — nicht was gesagt oder nicht gesagt wurde, sondern wer wie viel investiert hat ohne dass das je ausgeglichen wurde.",
+    "Wer mehr will trägt automatisch mehr. In dieser Situation gilt das gerade für dich. Du hast mehr von dir gegeben als zurückgekommen ist — und solange das nicht angesprochen wird, bleibt diese Ungleichheit der stille Rahmen in dem ihr euch bewegt."
+  ],
+  "imbalance_abandoned": [
+    "Du trägst dieses Ende alleine. Die andere Person hat eine Entscheidung getroffen und lebt mit ihr weiter — du trägst die Konsequenzen ohne sie mitentschieden zu haben. Das ist eine reale Asymmetrie, keine Einbildung. Und sie macht Verarbeitung schwerer als wenn ihr beide am selben Punkt wärt.",
+    "Die emotionale Last liegt vollständig bei dir. Nicht weil du schwächer bist, sondern weil du derjenige bist der zurückgeblieben ist. Das Ende hat eine Seite mehr gekostet als die andere. Dieser Unterschied ist real und er darf benannt werden."
+  ],
+  "imbalance_mutual_dissolution": [
+    "Du hast eine Entscheidung getroffen — aber die emotionale Last danach ist größer als erwartet. Wer mehr gehofft hatte oder mehr investiert hatte trägt mehr, auch wenn die Entscheidung die eigene war. Das ist kein Widerspruch — es ist der normale Preis für ein Ende das etwas bedeutet hat.",
+    "Selbst getroffene Entscheidungen können eine Seite mehr kosten als die andere. Du trägst gerade nicht nur das Ende, sondern auch den Zweifel ob es richtig war. Das ist eine doppelte Last die oft übersehen wird wenn man selbst Schluss gemacht hat."
+  ],
+  "imbalance_high_tension_relationship": [
+    "Wiederholende Konflikte verteilen sich selten gleich. Einer trägt mehr Frustration, einer gibt mehr nach, einer zieht sich öfter zurück. Diese Asymmetrie ist oft der eigentliche Kern des Problems — nicht die einzelnen Streitpunkte, sondern wer wie viel von sich gibt um den Frieden wiederherzustellen.",
+    "Die Last liegt bei demjenigen der nach Konflikten mehr repariert, mehr erklärt, mehr auf den anderen zugeht. Wenn das immer dieselbe Person ist, entsteht mit der Zeit Erschöpfung — nicht durch einen einzelnen Streit, sondern durch das Muster."
+  ],
+
+  "timing_inconsistent_warmth": [
+    "Wenn das Verhalten so ungleichmäßig bleibt, bleibt auch dein Stand in einigen Wochen noch offen.",
+    "Ohne einen klaren Moment von Eindeutigkeit läuft diese Situation eher weiter als dass sie sich selbst klärt."
+  ],
+  "timing_reactive_interest": [
+    "Wenn Initiative weiter ungleich verteilt bleibt, wird irgendwann sichtbar dass dieses Niveau bereits das aktuelle Maximum ist.",
+    "Ohne einen Rhythmuswechsel kann diese Sache offen bleiben oder leise auslaufen, aber sie wird nicht klarer."
+  ],
+  "timing_emotional_openness_no_action": [
+    "Wenn Benennung weiter ausbleibt, bleibt diese Verbindung genau in dem Zwischenzustand in dem sie jetzt schon lebt. Das ist kein vorübergehender Zustand — es ist die Standardform dieser Verbindung solange niemand etwas daran ändert. Für dich bedeutet das: mehr Warten, mehr Interpretieren, mehr Investition ohne Gewissheit worauf sie hinausläuft.",
+    "Diese Verbindung kann lange so weiterlaufen. Aber nicht weil sie sich entwickelt — sondern weil Offenheit für die andere Person keinen Nachteil hat. Was sich nicht von selbst klärt wird mit der Zeit normaler. Und je normaler es wird, desto unwahrscheinlicher wird der Moment in dem jemand es benennt."
+  ],
+  "timing_projection_bias": [
+    "Ohne aktive Verarbeitung bleibt die Bindung innerlich aktiv, auch wenn nach außen nichts mehr passiert. Das bedeutet nicht dass du schwach bist — es bedeutet dass ein Ende das nie sauber geschlossen wurde weiterläuft wie ein Prozess dem niemand gesagt hat dass er aufhören soll. Mit der Zeit wird das nicht automatisch weniger. Es wird nur vertrauter.",
+    "Die Intensität kann nachlassen, aber ohne Verarbeitung dauert der Rest länger als nötig. Was du gerade durchmachst ist nicht Trauer um die Person — es ist Trauer um ein Ende das sich nie wie ein Ende angefühlt hat. Dieser Unterschied ist wichtig weil er zeigt wo die eigentliche Arbeit liegt."
+  ],
+  "timing_silent_drift": [
+    "Wenn Schweigen weiter Konflikte ersetzt, driftet die Beziehung nicht durch Streit sondern durch unterlassene Entscheidung. In einem Jahr sieht das nicht nach einer Krise aus — es sieht nach dem normalen Stand einer Beziehung aus die sich nie wirklich entschieden hat weiterzumachen. Das ist die eigentliche Gefahr des stillen Driftens.",
+    "Die Beziehung kann so weiterlaufen, aber ohne mehr Klarheit wird sie eher stabil bleiben als lebendig werden. Stabilität und Nähe sind nicht dasselbe. Was ihr gerade habt ist das erste — die Frage ist ob das auf Dauer reicht."
+  ],
+  "timing_generic_misalignment": [
+    "Wenn Verhalten und Richtung weiter auseinanderlaufen, bleibt diese Situation offen ohne wirklich voranzugehen.",
+    "Ohne sichtbare Veränderung in Initiative oder Klarheit bleibt hier eher Schwebezustand als Entwicklung."
+  ],
+  "timing_abandoned": [
+    "Ohne aktive Verarbeitung bleibt das Ende innerlich größer als es nach außen wirkt. Der Zeitpunkt an dem es leichter wird kommt nicht automatisch — er entsteht durch bewusste Arbeit an dem was offen geblieben ist. Wer darauf wartet dass die Zeit es erledigt wartet meistens länger als nötig.",
+    "Was jetzt passiert wenn nichts sich ändert: Das hier wird vertrauter, aber nicht kleiner. Du gewöhnst dich an das Gewicht — das ist nicht dasselbe wie es loszulassen. Echter Fortschritt sieht anders aus als Gewöhnung."
+  ],
+  "timing_mutual_dissolution": [
+    "Zweifel an eigenen Entscheidungen lösen sich nicht durch Warten. Sie brauchen entweder einen klaren inneren Schnitt oder eine bewusste Entscheidung das Ende als richtig anzunehmen — auch ohne Gewissheit. Solange das ausbleibt, dreht sich der Zweifel weiter.",
+    "Was passiert wenn der Zweifel bleibt: Er wird mit der Zeit nicht logischer, er wird nur vertrauter. Das Fenster in dem eine Rückkehr möglich wäre schließt sich — und zurück bleibt die Frage ob es das war. Diese Frage braucht eine Antwort die du dir selbst gibst, nicht eine die von außen kommt."
+  ],
+  "timing_high_tension_relationship": [
+    "Wenn das Kernthema weiter nicht direkt benannt wird, werden die Konflikte nicht seltener — sie werden normaler. Beide Seiten gewöhnen sich an das Muster. Und je normaler es wird, desto schwerer wird es den eigentlichen Grund anzusprechen.",
+    "Diese Beziehung hat noch Energie — aber sie fließt gerade in Konflikte statt in Verbindung. Was passiert wenn sich das nicht ändert: Die Erschöpfung wächst schneller als die Nähe. Irgendwann ist die Frage nicht mehr wie ihr den letzten Streit löst, sondern ob ihr noch wollt."
+  ],
+
+  "contradiction_inconsistent_warmth": [
+    "Es wirkt offen. Aber offen ist nicht dasselbe wie getragen.",
+    "Es fühlt sich persönlich an. Aber persönlich ist nicht automatisch verbindlich."
+  ],
+  "contradiction_reactive_interest": [
+    "Kontakt ist da. Aber Kontakt ist nicht dasselbe wie Richtung.",
+    "Antworten sehen nach Interesse aus. Aber Antworten sind nicht dasselbe wie Initiative."
+  ],
+  "contradiction_emotional_openness_no_action": [
+    "Es fühlt sich nach Nähe an. Aber Nähe ist noch keine Absicht.",
+    "Dauer wirkt stark. Aber Dauer ist kein Beweis für Absicht."
+  ],
+  "contradiction_projection_bias": [
+    "Es fühlt sich an wie Sehnsucht. Aber was dich festhält ist nicht die Person — es ist das Ende das nie sauber geschlossen wurde.",
+    "Zeit vergeht. Aber Zeit allein verarbeitet nichts."
+  ],
+  "contradiction_silent_drift": [
+    "Es gibt vielleicht keinen offenen Streit. Aber fehlender Streit ist nicht dasselbe wie fehlendes Problem.",
+    "Es fühlt sich stabil an. Aber stabil und lebendig sind nicht dasselbe."
+  ],
+  "contradiction_generic_misalignment": [
+    "Es wirkt vielversprechend. Aber Offenheit ist noch keine Gegenseitigkeit.",
+    "Es fühlt sich intensiv an. Aber Intensität ist noch keine Richtung."
+  ],
+  "contradiction_abandoned": [
+    "Es fühlt sich an wie dein Versagen. Aber ein Ende das jemand anderes entschieden hat sagt nichts darüber aus was du wert bist.",
+    "Es fühlt sich an wie Sehnsucht nach der Person. Aber was dich wirklich festhält ist die Frage die ihr Gehen hinterlassen hat."
+  ],
+  "contradiction_mutual_dissolution": [
+    "Es fühlt sich an wie ein Fehler. Aber Zweifel nach einer Entscheidung sind kein Beweis dass die Entscheidung falsch war.",
+    "Es fühlt sich an wie Sehnsucht nach der Person. Aber meistens ist es Sehnsucht nach der Möglichkeit — nicht nach dem was wirklich war."
+  ],
+  "contradiction_high_tension_relationship": [
+    "Es fühlt sich an wie ein Kommunikationsproblem. Aber meistens ist es ein Thema das noch nie direkt benannt wurde.",
+    "Es fühlt sich intensiv an. Aber Intensität ist nicht dasselbe wie Verbindung — manchmal ist sie das Gegenteil."
+  ],
+
+  "guidance_inconsistent_warmth": [
+    "Du liest die Momente in denen mehr kommt als Beweis dafür dass da etwas ist. Aber Ausnahmen sind kein Muster. Was du als Interesse deutest ist wahrscheinlich einfach die natürliche Schwankung von jemandem der noch nicht entschieden hat ob er wirklich investieren will. Das Gefühl dass da etwas ist kann stimmen — aber es sagt dir nichts darüber ob die andere Person bereit ist daraus etwas zu machen.",
+    "Du wartest darauf dass mehr Kontakt automatisch mehr Klarheit bringt. Das wird nicht passieren. Mehr Oberfläche zeigt dir nicht ob jemand wirklich will — es zeigt dir nur ob jemand verfügbar ist. Verfügbarkeit und Absicht sind nicht dasselbe, und gerade verwechselst du beides."
+  ],
+  "guidance_reactive_interest": [
+    "Du deutest Antworten als Interesse. Aber jemand der antwortet hat noch nicht entschieden ob er will — er hat nur entschieden dass er nicht abbricht. Das ist ein wichtiger Unterschied. Solange die Initiative fast ausschließlich bei dir liegt, weißt du nicht was da ist. Du weißt nur was du aufgebaut hast.",
+    "Du misst den Stand dieser Verbindung daran wie viel ihr euch schreibt. Aber Quantität zeigt dir nicht die Richtung. Die eigentliche Frage ist nicht wie viel Kontakt da ist, sondern von wem er ausgeht. Erst wenn du nicht mehr der Einzige bist der anschiebst, siehst du was diese Verbindung von sich aus trägt."
+  ],
+  "guidance_emotional_openness_no_action": [
+    "Du liest die Nähe die zwischen euch da ist als Vorstufe zu etwas Eindeutigem. Aber Nähe ohne Benennung ist keine Vorstufe — sie ist eine eigene stabile Form. Für die andere Person muss aus dieser Nähe nichts werden. Sie funktioniert für sie genau so wie sie ist. Was du als 'noch nicht angekommen' erlebst ist für die andere Seite möglicherweise bereits das Ziel.",
+    "Du glaubst dass mehr Zeit automatisch mehr Klarheit bringt. Aber diese Verbindung besteht schon eine Weile und hat sich nicht von selbst geklärt. Dauer ist kein Beweis dafür dass etwas auf Klarheit zusteuert — manchmal ist Dauer genau das Gegenteil: der Beweis dass jemand kein Interesse daran hat etwas zu benennen."
+  ],
+  "guidance_projection_bias": [
+    "Du denkst du hängst an der Person. Aber was dich wirklich festhält ist das unfertige Ende — die Fragen die offen geblieben sind, die Momente die du immer wieder durchgehst, die Version von euch die es nie ganz gegeben hat. Die Person ist der Ankerpunkt für etwas das in dir selbst noch nicht abgeschlossen ist. Solange du das nicht trennst, bleibt sie größer als sie heute noch ist.",
+    "Du versuchst durch weiteres Nachdenken zu verstehen was schiefgelaufen ist. Aber dieses Verstehen wird dir keinen Abschluss geben — es hält das Ende nur länger offen. Was du suchst ist keine Erklärung. Was du brauchst ist ein innerer Schnitt, der unabhängig davon funktioniert ob du je eine Antwort bekommst."
+  ],
+  "guidance_silent_drift": [
+    "Du liest das Ausbleiben von Streit als Zeichen dass es euch gut geht. Aber Schweigen über schwierige Dinge ist kein Zeichen von Stabilität — es ist ein Zeichen dass schwierige Dinge nicht mehr ausgesprochen werden. Was du als Ruhe erlebst ist möglicherweise bereits Distanz die sich als Normalzustand etabliert hat.",
+    "Du denkst dass ihr euch wieder annähern werdet wenn der richtige Moment kommt. Aber dieser Moment kommt nicht von alleine. Was zwischen euch liegt wird nicht kleiner wenn ihr es liegen lasst — es wird normaler. Und je normaler es wird, desto schwerer wird es anzusprechen."
+  ],
+  "guidance_generic_misalignment": [
+    "Du liest die Offenheit dieser Situation als Zeichen dass noch alles möglich ist. Aber Offenheit bedeutet nicht Potenzial — sie bedeutet dass noch keine Entscheidung gefallen ist. Und solange keine Entscheidung fällt, trägst du die Kosten dieser Offenheit während die andere Seite ihre Optionen behält.",
+    "Du wartest darauf dass sich die Situation von selbst klärt. Aber unentschiedene Situationen klären sich nicht — sie verfestigen sich. Was heute noch offen wirkt wird in einigen Wochen einfach der Stand sein an dem ihr euch eingependelt habt. Ohne aktive Veränderung ist Schwebezustand kein Übergang sondern das Ergebnis."
+  ],
+  "guidance_abandoned": [
+    "Du versuchst zu verstehen warum du nicht gereicht hast. Aber das ist die falsche Frage — weil sie davon ausgeht dass das Ende etwas über deinen Wert aussagt. Die andere Person hat eine Entscheidung getroffen die mit ihrer eigenen Situation zu tun hatte. Diese Entscheidung rückwirkend als Urteil über dich zu lesen hält dich fest ohne dir etwas zu geben.",
+    "Du wartest auf eine Erklärung die das Ende sinnvoll macht. Aber diese Erklärung wird wahrscheinlich nicht kommen — und selbst wenn sie käme würde sie nichts schließen. Was du brauchst ist kein Verständnis des Endes, sondern ein Leben das ohne diese Antwort funktioniert."
+  ],
+  "guidance_mutual_dissolution": [
+    "Du liest den Zweifel als Beweis dass die Entscheidung falsch war. Aber Zweifel nach einem Ende sind normal — sie sind kein Signal dass du zurück solltest. Sie sind ein Signal dass Enden selten sauber sind, auch wenn sie richtig sind. Der Unterschied zwischen 'ich bereue es' und 'es tut weh' ist wichtig und du verwechselst gerade beides.",
+    "Du denkst wenn du nur genug nachdenkst findest du die Antwort ob es richtig war. Aber diese Antwort gibt es nicht — zumindest nicht in der Form die du suchst. Was du wirklich entscheiden musst ist nicht ob die Entscheidung richtig war, sondern ob du bereit bist mit ihr weiterzuleben."
+  ],
+  "guidance_high_tension_relationship": [
+    "Du liest die Konflikte als Zeichen dass ihr nicht kompatibel seid. Aber Konflikte allein sagen das nicht. Was sie sagen ist dass etwas Wichtiges noch nicht direkt angesprochen wurde. Die eigentliche Frage ist nicht ob ihr streitet, sondern ob eure Konflikte etwas bewegen oder nur dasselbe wiederholen.",
+    "Du denkst das Problem ist wie ihr miteinander redet. Aber meistens ist das nicht der Kern. Wiederholende Konflikte entstehen fast immer aus einem Thema das tiefer liegt als die einzelnen Streitpunkte. Solange dieses Thema nicht direkt benannt wird ändert sich an der Kommunikation selbst wenig."
+  ],
+
+  "summary_inconsistent_warmth": [
+    "Entscheidend ist hier nicht ob da etwas ist, sondern ob das Verhalten der anderen Person deutlich genug wird, um darauf etwas aufzubauen. Solange das nicht passiert, trägst du mehr Hoffnung als Gewissheit.",
+    "Die offene Frage ist nicht, ob du etwas spüren kannst. Die offene Frage ist, ob von der anderen Seite genug kommt, damit daraus wirklich etwas werden kann."
+  ],
+  "summary_reactive_interest": [
+    "Diese Sache zeigt erst dann ihren wirklichen Stand, wenn du sie nicht weiter allein anschiebst. Was dann übrig bleibt ist näher an der Wahrheit als alles, was auf Reaktion aufgebaut ist.",
+    "Entscheidend ist hier nicht wie viel geschrieben wird, sondern wer von sich aus kommt. Erst daran zeigt sich, ob das hier wirklich auf zwei Seiten steht."
+  ],
+  "summary_emotional_openness_no_action": [
+    "Solange niemand benennt, was das hier ist, bleibt es genau das: Nahe genug, um dich zu halten, offen genug, um nichts entscheiden zu müssen. Erst Benennung trennt Hoffnung von Realität.",
+    "Die Schlüsselfrage ist nicht, ob zwischen euch etwas da ist. Die Schlüsselfrage ist, ob die andere Person bereit ist, daraus etwas Eindeutiges zu machen."
+  ],
+  "summary_projection_bias": [
+    "Der entscheidende Teil liegt nicht mehr zwischen euch, sondern in dem, was in dir noch weiterläuft. Solange das Ende innerlich nicht sauber schließt, bleibt auch die Person größer als sie heute noch ist.",
+    "Was jetzt gelöst werden muss ist nicht dieselbe Beziehung wie früher, sondern der offene Rest davon. Genau daran hängst du mehr als an der gegenwärtigen Realität."
+  ],
+  "summary_silent_drift": [
+    "Diese Beziehung ist nicht vorbei — aber sie läuft nicht mehr von selbst. Was sie jetzt braucht ist eine bewusste Entscheidung füreinander, nicht noch mehr Routine.",
+    "Solange schwierige Dinge unausgesprochen bleiben, trägt euch eher Gewohnheit als Nähe. Entscheidend ist nicht Ruhe, sondern ob ihr wieder ehrlich aufeinander zugeht."
+  ],
+  "summary_generic_misalignment": [
+    "Solange eine Seite mehr wartet, mehr denkt und mehr daraus macht als die andere, bleibt das hier ungleich. Entscheidend ist nicht Intensität, sondern ob die andere Seite dieselbe Konsequenz zieht.",
+    "Was hier fehlt ist nicht noch mehr Offenheit, sondern ein Verhalten, das eindeutig genug wird. Erst dann zeigt sich, ob ihr wirklich am selben Punkt steht."
+  ],
+  "summary_abandoned": [
+    "Was jetzt gelöst werden muss liegt nicht zwischen euch — es liegt in dir. Nicht weil du schuld bist, sondern weil du derjenige bist der weiterarbeiten muss. Das Ende war nicht deine Wahl. Aber wie du damit weiterlebst ist es.",
+    "Die offene Frage ist nicht ob die andere Person zurückkommt. Die offene Frage ist wann du aufhörst dein Wohlbefinden davon abhängig zu machen. Das ist der einzige Teil dieser Situation den du wirklich kontrollieren kannst."
+  ],
+  "summary_mutual_dissolution": [
+    "Du hast eine Entscheidung getroffen. Jetzt kommt der schwerere Teil: mit ihr zu leben ohne sie ständig neu zu bewerten. Zweifel sind kein Auftrag zur Rückkehr — sie sind der normale Preis für eine Entscheidung die etwas bedeutet hat.",
+    "Die Schlüsselfrage ist nicht ob die Entscheidung richtig war. Die Schlüsselfrage ist ob du bereit bist ihr zu vertrauen — auch ohne die Gewissheit die du dir wünschst. Irgendwann muss aus einer Entscheidung eine Haltung werden."
+  ],
+  "summary_high_tension_relationship": [
+    "Diese Beziehung ist nicht vorbei — aber sie braucht mehr als guten Willen. Was sie braucht ist ein direktes Gespräch über das Thema das unter den Konflikten liegt. Nicht über den letzten Streit, sondern über das was ihn immer wieder auslöst.",
+    "Entscheidend ist nicht ob ihr euch liebt oder ob ihr gut zusammenpasst. Entscheidend ist ob ihr bereit seid das Kernthema anzusprechen — auch wenn es unbequem ist. Ohne diesen Schritt bleibt alles andere Symptombehandlung."
+  ]
+}

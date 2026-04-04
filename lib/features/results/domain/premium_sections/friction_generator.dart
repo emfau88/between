@@ -20,7 +20,7 @@ class FrictionGenerator {
     required AppLanguage language,
   }) {
     final pattern = _detector.detect(input: input, profile: profile);
-    final templates = DeterministicTemplateLibrary.frictionTemplates[pattern]![language]!;
+    final templates = DeterministicTemplateLibrary.friction(pattern, language);
     final variant = profile.trustFrictionBand.index >= SignalScoreBand.active.index ? 0 : 1;
 
     return PremiumInsightSection(

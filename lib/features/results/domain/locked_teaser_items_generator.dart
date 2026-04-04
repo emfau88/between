@@ -52,7 +52,6 @@ class LockedTeaserItemsGenerator {
     if (relationshipType == RelationshipType.dating) {
       return RelationshipType.talkingStage;
     }
-
     return relationshipType;
   }
 
@@ -60,7 +59,6 @@ class LockedTeaserItemsGenerator {
     if (items.any((existing) => existing.id == item.id)) {
       return;
     }
-
     items.add(item);
   }
 
@@ -72,44 +70,44 @@ class LockedTeaserItemsGenerator {
       return switch (relationshipType) {
         RelationshipType.crush => const LockedTeaserItem(
           id: 'core_dynamic',
-          title: 'Ob dein GegenÃ¼ber dich anders behandelt als andere - oder ob du das hineinliest',
+          title: 'Ob dein Gegenüber dich anders behandelt als andere — oder ob du das hineinliest',
           previewText:
-              'Hier wird aufgel?st, ob das Verhalten dir gegen?ber wirklich aus dem Muster f?llt - oder ob gerade Hoffnung aus kleinen Unterschieden mehr macht als da ist.',
+              'Hier wird aufgelöst, ob das Verhalten dir gegenüber wirklich aus dem Muster fällt — oder ob Hoffnung aus kleinen Unterschieden mehr macht als da ist.',
           premiumTargetKey: 'core_dynamic',
         ),
         RelationshipType.talkingStage => const LockedTeaserItem(
           id: 'core_dynamic',
-          title: 'Was wirklich ?brig bleibt wenn du eine Woche lang nichts tust',
+          title: 'Was wirklich übrig bleibt wenn du eine Woche lang nichts tust',
           previewText:
-              'Hier zeigt sich, ob du auf sp?teren Einsatz hoffst - obwohl das aktuelle Niveau vielleicht schon alles ist was die Person geben will.',
+              'Hier zeigt sich ob diese Verbindung ohne deinen Einsatz eigenen Zug entwickelt — oder einfach still wird.',
           premiumTargetKey: 'core_dynamic',
         ),
         RelationshipType.situationship => const LockedTeaserItem(
           id: 'core_dynamic',
-          title: 'Wer mehr verlieren w?rde wenn ihr es benennt',
+          title: 'Wer mehr verlieren würde wenn ihr es benennt',
           previewText:
-              'Hier wird sichtbar, f?r wen Klarheit wirklich ein Risiko w?re - und wer vom Zwischenzustand st?rker profitiert.',
+              'Hier wird sichtbar, für wen Klarheit wirklich ein Risiko wäre — und wer vom Zwischenzustand stärker profitiert.',
           premiumTargetKey: 'core_dynamic',
         ),
         RelationshipType.breakupEx => const LockedTeaserItem(
           id: 'core_dynamic',
-          title: 'Ob du an der Person h?ngst - oder an dem was nie abgeschlossen wurde',
+          title: 'Ob du an der Person hängst — oder an dem was nie abgeschlossen wurde',
           previewText:
-              'Hier trennt sich, ob die Bindung noch an der Person h?ngt oder an dem offenen Ende das in dir weiterl?uft.',
+              'Hier trennt sich, ob die Bindung noch an der Person hängt oder an dem offenen Ende das in dir weiterläuft.',
           premiumTargetKey: 'core_dynamic',
         ),
         RelationshipType.relationship => const LockedTeaserItem(
           id: 'core_dynamic',
-          title: 'Welcher von euch sich mehr verÃ¤ndert hat',
+          title: 'Welcher von euch sich mehr verändert hat',
           previewText:
-              'Hier wird klarer, ob ihr euch gemeinsam verschoben habt oder ob einer von euch l?nger schon in einer anderen Beziehung lebt als der andere.',
+              'Hier wird klarer, ob ihr euch gemeinsam verschoben habt oder ob einer von euch länger schon in einer anderen Beziehung lebt als der andere.',
           premiumTargetKey: 'core_dynamic',
         ),
         _ => const LockedTeaserItem(
           id: 'core_dynamic',
           title: 'Was hier offen bleibt obwohl es wie Fortschritt wirkt',
           previewText:
-              'Hier zeigt sich, ob die Situation wirklich Richtung aufbaut oder nur offen bleibt weil niemand sie klar f?hrt.',
+              'Hier zeigt sich, ob die Situation wirklich Richtung aufbaut oder nur offen bleibt weil niemand sie klar führt.',
           premiumTargetKey: 'core_dynamic',
         ),
       };
@@ -118,28 +116,28 @@ class LockedTeaserItemsGenerator {
     return switch (relationshipType) {
       RelationshipType.crush => const LockedTeaserItem(
         id: 'core_dynamic',
-        title: 'Whether the person treats you differently from others - or whether you are reading that in',
+        title: 'Whether the person treats you differently from others — or whether you are reading that in',
         previewText:
-            'This shows whether the behavior toward you really stands out from the pattern - or whether hope is turning small differences into more than they are.',
+            'This shows whether the behavior toward you really stands out from the pattern — or whether hope is turning small differences into more than they are.',
         premiumTargetKey: 'core_dynamic',
       ),
       RelationshipType.talkingStage => const LockedTeaserItem(
         id: 'core_dynamic',
-        title: 'Whether this current level of investment is already the maximum',
+        title: 'What actually remains when you stop doing anything for a week',
         previewText:
-            'This shows whether you are waiting for more effort later even though the current level may already be all the person intends to give.',
+            'This shows whether this connection develops pull of its own without your effort — or simply goes quiet.',
         premiumTargetKey: 'core_dynamic',
       ),
       RelationshipType.situationship => const LockedTeaserItem(
         id: 'core_dynamic',
         title: 'Who would lose more if you actually named this',
         previewText:
-            'This reveals for whom clarity would really be a risk - and who benefits more from keeping it in-between.',
+            'This reveals for whom clarity would really be a risk — and who benefits more from keeping it in-between.',
         premiumTargetKey: 'core_dynamic',
       ),
       RelationshipType.breakupEx => const LockedTeaserItem(
         id: 'core_dynamic',
-        title: 'Whether you are attached to the person - or to what never got finished',
+        title: 'Whether you are attached to the person — or to what never got finished',
         previewText:
             'This separates whether the bond still centers on the person or on the unfinished ending still running inside you.',
         premiumTargetKey: 'core_dynamic',
@@ -169,44 +167,44 @@ class LockedTeaserItemsGenerator {
       return switch (relationshipType) {
         RelationshipType.crush => const LockedTeaserItem(
           id: 'mutuality',
-          title: 'Was passiert wenn du aufh?rst den ersten Schritt zu machen',
+          title: 'Was passiert wenn du aufhörst den ersten Schritt zu machen',
           previewText:
-              'Hier wird sichtbar, ob ?berhaupt etwas von der anderen Seite zur?ckkommt wenn du den Kontakt nicht mehr innerlich oder ?u?erlich anschiebst.',
+              'Hier wird sichtbar, ob überhaupt etwas von der anderen Seite zurückkommt wenn du den Kontakt nicht mehr anschiebst.',
           premiumTargetKey: 'attraction_glue',
         ),
         RelationshipType.talkingStage => const LockedTeaserItem(
           id: 'signal_pattern',
           title: 'Was passiert wenn du eine Woche lang nicht initiierst',
           previewText:
-              'Hier liegt die fehlende Wahrheit: ob diese Sache ohne deinen Einsatz ?berhaupt eigenen Zug entwickelt oder einfach still f?llt.',
+              'Hier liegt die fehlende Wahrheit: ob diese Sache ohne deinen Einsatz überhaupt eigenen Zug entwickelt oder einfach still fällt.',
           premiumTargetKey: 'attraction_glue',
         ),
         RelationshipType.situationship => const LockedTeaserItem(
           id: 'naming_pattern',
           title: 'Was die Person vermeidet wenn Klarheit vermieden wird',
           previewText:
-              'Hier zeigt sich, welche konkrete Festlegung gerade umgangen wird - und welchen Vorteil das Dazwischen weiterhin gibt.',
+              'Hier zeigt sich, welche konkrete Festlegung gerade umgangen wird — und welchen Vorteil das Dazwischen weiterhin gibt.',
           premiumTargetKey: 'friction',
         ),
         RelationshipType.breakupEx => const LockedTeaserItem(
           id: 'unfinished_ending',
-          title: 'Was am Ende offen geblieben ist - und ob das geschlossen werden kann',
+          title: 'Was am Ende offen geblieben ist — und ob das geschlossen werden kann',
           previewText:
-              'Hier wird sichtbar, ob es ein echter offener Punkt ist oder ob dein Kopf versucht eine R?ckkehr zur L?sung f?r etwas zu machen das anders verarbeitet werden muss.',
+              'Hier wird sichtbar, ob es ein echter offener Punkt ist oder ob dein Kopf versucht eine Rückkehr zur Lösung für etwas zu machen das anders verarbeitet werden muss.',
           premiumTargetKey: 'friction',
         ),
         RelationshipType.relationship => const LockedTeaserItem(
           id: 'stability_shift',
-          title: 'Was ihr beide nicht ansprecht - und warum',
+          title: 'Was ihr beide nicht ansprecht — und warum',
           previewText:
-              'Hier zeigt sich, welches Thema l?nger schon zwischen euch steht und warum es immer wieder ausgespart wird obwohl genau dort der Druck sitzt.',
+              'Hier zeigt sich, welches Thema länger schon zwischen euch steht und warum es immer wieder ausgespart wird obwohl genau dort der Druck sitzt.',
           premiumTargetKey: 'friction',
         ),
         _ => const LockedTeaserItem(
           id: 'emotional_pattern',
           title: 'Was dir hier wie Hoffnung vorkommt obwohl es Stillstand ist',
           previewText:
-              'Hier wird klarer, welcher Teil sich nach Potenzial anfÃ¼hlt obwohl er vielleicht nur offene Entscheidungslosigkeit ist.',
+              'Hier wird klarer, welcher Teil sich nach Potenzial anfühlt obwohl er vielleicht nur offene Entscheidungslosigkeit ist.',
           premiumTargetKey: 'attraction_glue',
         ),
       };
@@ -236,14 +234,14 @@ class LockedTeaserItemsGenerator {
       ),
       RelationshipType.breakupEx => const LockedTeaserItem(
         id: 'unfinished_ending',
-        title: 'What the ending left open - and whether it can actually be closed',
+        title: 'What the ending left open — and whether it can actually be closed',
         previewText:
             'This shows whether there is a truly open point here or whether your mind is turning return into a solution for something that needs a different kind of processing.',
         premiumTargetKey: 'friction',
       ),
       RelationshipType.relationship => const LockedTeaserItem(
         id: 'stability_shift',
-        title: 'What neither of you is saying out loud - and why',
+        title: 'What neither of you is saying out loud — and why',
         previewText:
             'This shows which issue has been sitting between you for longer and why it keeps being avoided even though that is where the pressure really sits.',
         premiumTargetKey: 'friction',
@@ -266,44 +264,44 @@ class LockedTeaserItemsGenerator {
       return switch (relationshipType) {
         RelationshipType.crush => const LockedTeaserItem(
           id: 'hidden_imbalance',
-          title: 'Wer hier mehr investiert - und was das bedeutet',
+          title: 'Wer hier mehr investiert — und was das bedeutet',
           previewText:
-              'Hier wird sichtbar, wer die eigentliche emotionale Arbeit tr?gt - und warum genau diese Schieflage den Kontakt f?r dich gr??er macht als f?r dein Gegen?ber.',
+              'Hier wird sichtbar, wer die eigentliche emotionale Arbeit trägt — und warum genau diese Schieflage den Kontakt für dich größer macht als für dein Gegenüber.',
           premiumTargetKey: 'hidden_imbalance',
         ),
         RelationshipType.talkingStage => const LockedTeaserItem(
           id: 'hidden_imbalance',
-          title: 'Was Antworten dir sagen ? und was sie dir nicht sagen k?nnen',
+          title: 'Was Antworten dir sagen — und was sie dir nicht sagen können',
           previewText:
               'Hier trennt sich, ob du echtes Investieren siehst oder vor allem Reaktion auf deine Initiative als Interesse deutest.',
           premiumTargetKey: 'hidden_imbalance',
         ),
         RelationshipType.situationship => const LockedTeaserItem(
           id: 'hidden_imbalance',
-          title: 'Ob du bleibst weil du hoffst oder weil du wei?t',
+          title: 'Ob das was dich hält Verbindung ist — oder die Angst vor dem Schnitt',
           previewText:
-              'Hier wird klarer, ob dich reale Gegenseitigkeit h?lt - oder ob du auf eine Version wartest die bisher nur m?glich, aber nicht best?tigt ist.',
+              'Hier wird klarer, ob dich reale Gegenseitigkeit hält — oder ob du auf eine Version wartest die bisher nur möglich, aber nicht bestätigt ist.',
           premiumTargetKey: 'hidden_imbalance',
         ),
         RelationshipType.breakupEx => const LockedTeaserItem(
           id: 'hidden_imbalance',
-          title: 'Ob eine R?ckkehr das l?sen w?rde was dich gerade h?lt',
+          title: 'Ob du zurückwillst — oder ob du vor allem das Ende beenden willst',
           previewText:
-              'Hier zeigt sich, ob du wirklich ihn zurueckwillst - oder ob du vor allem ein Gef?hl von unvollst?ndiger Geschichte beenden moechtest.',
+              'Hier zeigt sich, ob du wirklich die Person zurückwillst — oder ob du vor allem ein Gefühl von unvollständiger Geschichte beenden möchtest.',
           premiumTargetKey: 'hidden_imbalance',
         ),
         RelationshipType.relationship => const LockedTeaserItem(
           id: 'hidden_imbalance',
-          title: 'Ob die Beziehung noch aktiv gew?hlt wird oder l?uft weil sie l?uft',
+          title: 'Ob die Beziehung noch aktiv gewählt wird — oder läuft weil sie läuft',
           previewText:
-              'Hier wird sichtbar, ob ihr beide noch bewusst investiert oder ob Gewohnheit bereits mehr tr?gt als echte Entscheidung f?reinander.',
+              'Hier wird sichtbar, ob ihr beide noch bewusst investiert oder ob Gewohnheit bereits mehr trägt als echte Entscheidung füreinander.',
           premiumTargetKey: 'hidden_imbalance',
         ),
         _ => const LockedTeaserItem(
           id: 'hidden_imbalance',
           title: 'Wer hier den emotionalen Preis bereits zahlt',
           previewText:
-              'Hier zeigt sich, wer mehr wartet, mehr interpretiert und mehr Risiko tr?gt w?hrend die andere Seite beweglicher bleibt.',
+              'Hier zeigt sich, wer mehr wartet, mehr interpretiert und mehr Risiko trägt während die andere Seite beweglicher bleibt.',
           premiumTargetKey: 'hidden_imbalance',
         ),
       };
@@ -312,21 +310,21 @@ class LockedTeaserItemsGenerator {
     return switch (relationshipType) {
       RelationshipType.crush => const LockedTeaserItem(
         id: 'hidden_imbalance',
-        title: 'Who is investing more here - and what that means',
+        title: 'Who is investing more here — and what that means',
         previewText:
             'This shows who is carrying the real emotional work here and why that imbalance makes the contact feel bigger to you than it does to the other person.',
         premiumTargetKey: 'hidden_imbalance',
       ),
       RelationshipType.talkingStage => const LockedTeaserItem(
         id: 'hidden_imbalance',
-        title: 'What replies tell you ? and what they cannot',
+        title: 'What replies tell you — and what they cannot',
         previewText:
             'This separates real investment from simple reaction to your initiative.',
         premiumTargetKey: 'hidden_imbalance',
       ),
       RelationshipType.situationship => const LockedTeaserItem(
         id: 'hidden_imbalance',
-        title: 'Whether what keeps you here is connection ? or fear of the cut',
+        title: 'Whether what keeps you here is connection — or fear of the cut',
         previewText:
             'This clarifies whether real mutuality is keeping you here or whether you are waiting on a version that is still only possible, not confirmed.',
         premiumTargetKey: 'hidden_imbalance',
@@ -340,7 +338,7 @@ class LockedTeaserItemsGenerator {
       ),
       RelationshipType.relationship => const LockedTeaserItem(
         id: 'hidden_imbalance',
-        title: 'Whether the relationship is still being actively chosen - or just continuing',
+        title: 'Whether the relationship is still being actively chosen — or just continuing',
         previewText:
             'This shows whether both of you are still deliberately investing or whether habit is now carrying more than actual choice.',
         premiumTargetKey: 'hidden_imbalance',
@@ -365,40 +363,40 @@ class LockedTeaserItemsGenerator {
           id: 'timing',
           title: 'Ob dieses Verhalten ein Muster ist das die Person mit mehreren zeigt',
           previewText:
-              'Hier wird sichtbar, ob du auf etwas reagierst das wirklich zwischen euch entsteht - oder auf ein Verhalten das auch anderswo gleich aussehen w?rde.',
+              'Hier wird sichtbar, ob du auf etwas reagierst das wirklich zwischen euch entsteht — oder auf ein Verhalten das auch anderswo gleich aussehen würde.',
           premiumTargetKey: 'timing_outlook',
         ),
         RelationshipType.talkingStage => const LockedTeaserItem(
           id: 'timing',
           title: 'Warum der Rhythmus sich nie stabilisiert',
           previewText:
-              'Hier zeigt sich, welcher Mechanismus den Kontakt immer wieder auf ein Niveau zurÃ¼ckzieht das offen genug bleibt und trotzdem nie sicher wird.',
+              'Hier zeigt sich, welcher Mechanismus den Kontakt immer wieder auf ein Niveau zurückzieht das offen genug bleibt und trotzdem nie sicher wird.',
           premiumTargetKey: 'timing_outlook',
         ),
         RelationshipType.situationship => const LockedTeaserItem(
           id: 'timing',
-          title: 'Was sich ?ndert wenn du aufh?rst auf Initiative von der anderen Seite zu warten',
+          title: 'Was sich ändert wenn du aufhörst auf Initiative von der anderen Seite zu warten',
           previewText:
-              'Hier wird deutlich, ob ?berhaupt eigener Zug ?brig bleibt sobald du den Zwischenzustand nicht mehr mittr?gst.',
+              'Hier wird deutlich, ob überhaupt eigener Zug übrig bleibt sobald du den Zwischenzustand nicht mehr mitträgst.',
           premiumTargetKey: 'timing_outlook',
         ),
         RelationshipType.breakupEx => const LockedTeaserItem(
           id: 'timing',
-          title: 'Was du anders machen w?rdest - und ob das an der Grundkonstellation etwas ?ndert',
+          title: 'Was du anders machen würdest — und ob das an der Grundkonstellation etwas ändert',
           previewText:
-              'Hier wird klarer, ob dein R?ckblick auf echte Einflussstellen zeigt oder ob du Verantwortung f?r etwas ?bernimmst das strukturell gar nicht bei dir lag.',
+              'Hier wird klarer, ob dein Rückblick auf echte Einflussstellen zeigt oder ob du Verantwortung für etwas übernimmst das strukturell gar nicht bei dir lag.',
           premiumTargetKey: 'timing_outlook',
         ),
         RelationshipType.relationship => const LockedTeaserItem(
           id: 'timing',
-          title: 'Was passiert wenn das nÃ¤chste schwierige Gespr?ch wieder nicht gefÃ¼hrt wird',
+          title: 'Was passiert wenn das nächste schwierige Gespräch wieder nicht geführt wird',
           previewText:
               'Hier zeigt sich, wie sich das Muster weiterentwickelt wenn Schweigen erneut den Platz einer Entscheidung einnimmt.',
           premiumTargetKey: 'timing_outlook',
         ),
         _ => const LockedTeaserItem(
           id: 'timing',
-          title: 'Was passiert wenn niemand den nÃ¤chsten klaren Schritt macht',
+          title: 'Was passiert wenn niemand den nächsten klaren Schritt macht',
           previewText:
               'Hier wird sichtbar, ob die Situation dann still kippt, offen bleibt oder sich einfach im selben Muster wiederholt.',
           premiumTargetKey: 'timing_outlook',
@@ -430,7 +428,7 @@ class LockedTeaserItemsGenerator {
       ),
       RelationshipType.breakupEx => const LockedTeaserItem(
         id: 'timing',
-        title: 'What you would do differently - and whether that changes the underlying setup',
+        title: 'What you would do differently — and whether that changes the underlying setup',
         previewText:
             'This clarifies whether your hindsight points to real leverage or whether you are taking responsibility for something structural that was never actually yours to fix.',
         premiumTargetKey: 'timing_outlook',
@@ -460,44 +458,44 @@ class LockedTeaserItemsGenerator {
       return switch (relationshipType) {
         RelationshipType.crush => const LockedTeaserItem(
           id: 'guidance',
-          title: 'Was du gerade als Gegenseitigkeit sch?tzt obwohl es Hoffnung sein k?nnte',
+          title: 'Was du gerade als Gegenseitigkeit schützt obwohl es Hoffnung sein könnte',
           previewText:
-              'Hier wird klar, welchen inneren Vorteil dir das Warten noch gibt - und warum genau das dich l?nger in dieser Schleife h?lt.',
+              'Hier wird klar, welchen inneren Vorteil dir das Warten noch gibt — und warum genau das dich länger in dieser Schleife hält.',
           premiumTargetKey: 'guidance',
         ),
         RelationshipType.talkingStage => const LockedTeaserItem(
           id: 'guidance',
           title: 'Was du erlaubst solange du immer wieder weitermachst',
           previewText:
-              'Hier zeigt sich, welche Botschaft dein Durchhalten sendet - auch dann, wenn du sie nie offen so sagen w?rdest.',
+              'Hier zeigt sich, welche Botschaft dein Durchhalten sendet — auch dann, wenn du sie nie offen so sagen würdest.',
           premiumTargetKey: 'guidance',
         ),
         RelationshipType.situationship => const LockedTeaserItem(
           id: 'guidance',
-          title: 'Was du ?ber diese N?he glaubst obwohl sie nie gekl?rt wurde',
+          title: 'Was du über diese Nähe glaubst obwohl sie nie geklärt wurde',
           previewText:
-              'Hier wird die Fehlinterpretation sichtbar die dich in dieser NÃ¤he h?lt obwohl ihre Richtung weiter offen bleibt.',
+              'Hier wird die Fehlinterpretation sichtbar die dich in dieser Nähe hält obwohl ihre Richtung weiter offen bleibt.',
           premiumTargetKey: 'guidance',
         ),
         RelationshipType.breakupEx => const LockedTeaserItem(
           id: 'guidance',
-          title: 'Was du noch verarbeitest obwohl du es fÃ¼r Liebe hÃ¤ltst',
+          title: 'Was du noch verarbeitest obwohl du es für Liebe hältst',
           previewText:
-              'Hier wird klarer, welcher Teil aus Schmerz, Unterbrechung oder offenem Ende kommt - nicht aus der Person selbst.',
+              'Hier wird klarer, welcher Teil aus Schmerz, Unterbrechung oder offenem Ende kommt — nicht aus der Person selbst.',
           premiumTargetKey: 'guidance',
         ),
         RelationshipType.relationship => const LockedTeaserItem(
           id: 'guidance',
-          title: 'Was ihr mit Schweigen sch?tzt obwohl es euch weiter voneinander entfernt',
+          title: 'Was ihr mit Schweigen schützt obwohl es euch weiter voneinander entfernt',
           previewText:
-              'Hier wird deutlich, welche Illusion von Stabilit?t gerade bewahrt wird und was euch das bereits kostet.',
+              'Hier wird deutlich, welche Illusion von Stabilität gerade bewahrt wird und was euch das bereits kostet.',
           premiumTargetKey: 'guidance',
         ),
         _ => const LockedTeaserItem(
           id: 'guidance',
           title: 'Was du hier mit Potenzial verwechselst',
           previewText:
-              'Hier wird sichtbar, welche Deutung dich noch festhÃ¤lt obwohl das Muster selbst l?ngst deutlicher ist als die Hoffnung darauf.',
+              'Hier wird sichtbar, welche Deutung dich noch festhält obwohl das Muster selbst längst deutlicher ist als die Hoffnung darauf.',
           premiumTargetKey: 'guidance',
         ),
       };
@@ -529,7 +527,7 @@ class LockedTeaserItemsGenerator {
         id: 'guidance',
         title: 'What you are still processing even though you are calling it love',
         previewText:
-            'This shows which part is coming from pain, interruption, or an unfinished ending rather than from the person himself.',
+            'This shows which part is coming from pain, interruption, or an unfinished ending rather than from the person themselves.',
         premiumTargetKey: 'guidance',
       ),
       RelationshipType.relationship => const LockedTeaserItem(

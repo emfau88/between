@@ -20,7 +20,7 @@ class AttractionGlueGenerator {
     required AppLanguage language,
   }) {
     final pattern = _detector.detect(input: input, profile: profile);
-    final templates = DeterministicTemplateLibrary.attractionTemplates[pattern]![language]!;
+    final templates = DeterministicTemplateLibrary.attraction(pattern, language);
     final variant =
         profile.attractionBand.index >= SignalScoreBand.active.index &&
             profile.futurePullBand.index >= SignalScoreBand.active.index

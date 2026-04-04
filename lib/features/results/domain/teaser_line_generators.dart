@@ -5,7 +5,6 @@ import 'signal_score_band.dart';
 import 'text/app_language.dart';
 import 'text/deterministic_template_library.dart';
 import 'text/safe_interpretation.dart';
-import 'text/sub_pattern.dart';
 import 'text/sub_pattern_detector.dart';
 
 class TeaserLineGenerators {
@@ -20,11 +19,11 @@ class TeaserLineGenerators {
     required SignalProfile profile,
     required AppLanguage language,
   }) {
-    return _select(
-      templates: DeterministicTemplateLibrary.teaserTensionTemplates,
-      pattern: _detector.detect(input: input, profile: profile),
-      language: language,
-      variant: _severityVariant(input: input, profile: profile),
+    final pattern = _detector.detect(input: input, profile: profile);
+    final templates = DeterministicTemplateLibrary.teaserTension(pattern, language);
+    return softenStatement(
+      templates[_severityVariant(input: input, profile: profile).clamp(0, templates.length - 1)],
+      language,
     );
   }
 
@@ -33,11 +32,11 @@ class TeaserLineGenerators {
     required SignalProfile profile,
     required AppLanguage language,
   }) {
-    return _select(
-      templates: DeterministicTemplateLibrary.teaserPotentialTemplates,
-      pattern: _detector.detect(input: input, profile: profile),
-      language: language,
-      variant: _futureVariant(profile),
+    final pattern = _detector.detect(input: input, profile: profile);
+    final templates = DeterministicTemplateLibrary.teaserPotential(pattern, language);
+    return softenStatement(
+      templates[_futureVariant(profile).clamp(0, templates.length - 1)],
+      language,
     );
   }
 
@@ -46,11 +45,11 @@ class TeaserLineGenerators {
     required SignalProfile profile,
     required AppLanguage language,
   }) {
-    return _select(
-      templates: DeterministicTemplateLibrary.teaserLockedHookTemplates,
-      pattern: _detector.detect(input: input, profile: profile),
-      language: language,
-      variant: _severityVariant(input: input, profile: profile),
+    final pattern = _detector.detect(input: input, profile: profile);
+    final templates = DeterministicTemplateLibrary.teaserLockedHook(pattern, language);
+    return softenStatement(
+      templates[_severityVariant(input: input, profile: profile).clamp(0, templates.length - 1)],
+      language,
     );
   }
 
@@ -85,16 +84,5 @@ class TeaserLineGenerators {
       case final type:
         return type;
     }
-  }
-
-  String _select({
-    required Map<SubPattern, Map<AppLanguage, List<String>>> templates,
-    required SubPattern pattern,
-    required AppLanguage language,
-    required int variant,
-  }) {
-    final languageTemplates = templates[pattern]![language]!;
-    final clamped = variant.clamp(0, languageTemplates.length - 1);
-    return softenStatement(languageTemplates[clamped], language);
   }
 }

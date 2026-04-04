@@ -1,0 +1,19 @@
+class TemplateKeys {
+  TemplateKeys._();
+
+  static const String teaserHeadlines = 'teaserHeadlines';
+  static const String crushTeaserHeadlines = 'crushTeaserHeadlines';
+  static const String breakupTeaserHeadlines = 'breakupTeaserHeadlines';
+
+  static const String teaserTension = 'teaserTension';
+  static const String teaserPotential = 'teaserPotential';
+  static const String teaserLockedHook = 'teaserLockedHook';
+  static const String coreDynamic = 'coreDynamic';
+  static const String attraction = 'attraction';
+  static const String friction = 'friction';
+  static const String imbalance = 'imbalance';
+  static const String timing = 'timing';
+  static const String contradiction = 'contradiction';
+  static const String guidance = 'guidance';
+  static const String summary = 'summary';
+}

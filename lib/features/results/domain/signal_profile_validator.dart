@@ -5,66 +5,63 @@ import 'text/sub_pattern.dart';
 class SignalProfileValidator {
   const SignalProfileValidator();
 
-  /// Validates that all SubPattern values are covered in all template maps.
-  /// Call this once at app startup in debug mode.
-  /// Returns a list of missing entries. Empty list = all good.
   List<String> validate() {
     final issues = <String>[];
 
-    final maps = <String, Map<SubPattern, dynamic>>{
-      'coreDynamicTemplates':
-          DeterministicTemplateLibrary.coreDynamicTemplates,
-      'attractionTemplates':
-          DeterministicTemplateLibrary.attractionTemplates,
-      'frictionTemplates':
-          DeterministicTemplateLibrary.frictionTemplates,
-      'imbalanceTemplates':
-          DeterministicTemplateLibrary.imbalanceTemplates,
-      'timingTemplates':
-          DeterministicTemplateLibrary.timingTemplates,
-      'contradictionTemplates':
-          DeterministicTemplateLibrary.contradictionTemplates,
-      'guidanceTemplates':
-          DeterministicTemplateLibrary.guidanceTemplates,
-      'summaryTemplates':
-          DeterministicTemplateLibrary.summaryTemplates,
-      'teaserTensionTemplates':
-          DeterministicTemplateLibrary.teaserTensionTemplates,
-      'teaserPotentialTemplates':
-          DeterministicTemplateLibrary.teaserPotentialTemplates,
-      'teaserLockedHookTemplates':
-          DeterministicTemplateLibrary.teaserLockedHookTemplates,
-    };
+    final mapNames = [
+      'coreDynamic',
+      'attraction',
+      'friction',
+      'imbalance',
+      'timing',
+      'contradiction',
+      'guidance',
+      'summary',
+      'teaserTension',
+      'teaserPotential',
+      'teaserLockedHook',
+    ];
 
-    for (final entry in maps.entries) {
+    for (final mapName in mapNames) {
       for (final pattern in SubPattern.values) {
-        if (!entry.value.containsKey(pattern)) {
-          issues.add('MISSING: ${entry.key} → ${pattern.name}');
-        } else {
-          final pool = entry.value[pattern] as Map<AppLanguage, List<String>>?;
-          if (pool == null) {
-            issues.add('NULL pool: ${entry.key} → ${pattern.name}');
-            continue;
-          }
-          for (final lang in AppLanguage.values) {
-            if (!pool.containsKey(lang)) {
+        for (final lang in AppLanguage.values) {
+          try {
+            final texts = DeterministicTemplateLibrary.getForPattern(
+              mapName,
+              pattern,
+              lang,
+            );
+            if (texts.isEmpty) {
+              issues.add('EMPTY: $mapName → ${pattern.name} → ${lang.name}');
+            } else if (texts.length < 2) {
               issues.add(
-                'MISSING language: ${entry.key} → ${pattern.name} → ${lang.name}',
+                'ONLY 1 VARIANT: $mapName → ${pattern.name} → ${lang.name}',
               );
-            } else {
-              final texts = pool[lang]!;
-              if (texts.isEmpty) {
-                issues.add(
-                  'EMPTY: ${entry.key} → ${pattern.name} → ${lang.name}',
-                );
-              }
-              if (texts.length < 2) {
-                issues.add(
-                  'ONLY 1 VARIANT: ${entry.key} → ${pattern.name} → ${lang.name}',
-                );
-              }
             }
+          } catch (e) {
+            issues.add(
+              'MISSING: $mapName → ${pattern.name} → ${lang.name} ($e)',
+            );
           }
+        }
+      }
+    }
+
+    final headlineKeys = [
+      'teaserHeadlines',
+      'crushTeaserHeadlines',
+      'breakupTeaserHeadlines',
+    ];
+
+    for (final key in headlineKeys) {
+      for (final lang in AppLanguage.values) {
+        try {
+          final texts = DeterministicTemplateLibrary.headlines(lang);
+          if (texts.isEmpty) {
+            issues.add('EMPTY: $key → ${lang.name}');
+          }
+        } catch (e) {
+          issues.add('MISSING: $key → ${lang.name} ($e)');
         }
       }
     }

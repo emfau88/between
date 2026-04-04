@@ -20,7 +20,7 @@ class CoreDynamicGenerator {
     required AppLanguage language,
   }) {
     final pattern = _detector.detect(input: input, profile: profile);
-    final templates = DeterministicTemplateLibrary.coreDynamicTemplates[pattern]![language]!;
+    final templates = DeterministicTemplateLibrary.coreDynamic(pattern, language);
     final variant = profile.tensionBand.index >= SignalScoreBand.active.index ? 0 : 1;
 
     return PremiumInsightSection(

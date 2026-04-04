@@ -25,21 +25,21 @@ class GuidanceSummaryGenerator {
     required AppLanguage language,
   }) {
     final pattern = _detector.detect(input: input, profile: profile);
-    final templates = DeterministicTemplateLibrary.guidanceTemplates[pattern]![language]!;
+    final templates = DeterministicTemplateLibrary.guidance(pattern, language);
     final variant = profile.tensionBand.index >= SignalScoreBand.active.index ? 0 : 1;
     final contradiction = _contradictionGenerator.generate(
       input: input,
       profile: profile,
       language: language,
     );
-    final guidance = softenStatement(
+    final guidanceText = softenStatement(
       templates[variant.clamp(0, templates.length - 1)],
       language,
     );
 
     return PremiumInsightSection(
       title: language == AppLanguage.de ? 'Orientierung' : 'Guidance',
-      body: '$contradiction $guidance',
+      body: '$contradiction $guidanceText',
     );
   }
 
@@ -49,7 +49,7 @@ class GuidanceSummaryGenerator {
     required AppLanguage language,
   }) {
     final pattern = _detector.detect(input: input, profile: profile);
-    final templates = DeterministicTemplateLibrary.summaryTemplates[pattern]![language]!;
+    final templates = DeterministicTemplateLibrary.summary(pattern, language);
     final variant = profile.futurePullBand.index >= SignalScoreBand.active.index ? 0 : 1;
 
     return PremiumInsightSection(

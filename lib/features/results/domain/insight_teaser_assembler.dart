@@ -11,7 +11,10 @@ import 'text/app_language.dart';
 import 'text/deterministic_template_library.dart';
 
 class InsightTeaserAssembler {
-  const InsightTeaserAssembler(this._lineGenerators, this._lockedItemsGenerator);
+  const InsightTeaserAssembler(
+    this._lineGenerators,
+    this._lockedItemsGenerator,
+  );
 
   final TeaserLineGenerators _lineGenerators;
   final LockedTeaserItemsGenerator _lockedItemsGenerator;
@@ -68,16 +71,16 @@ class InsightTeaserAssembler {
   }) {
     switch (relationshipType) {
       case RelationshipType.crush:
-        return DeterministicTemplateLibrary.crushTeaserHeadlines[language]!;
+        return DeterministicTemplateLibrary.crushHeadlines(language);
       case RelationshipType.breakupEx:
-        return DeterministicTemplateLibrary.breakupTeaserHeadlines[language]!;
+        return DeterministicTemplateLibrary.breakupHeadlines(language);
       case RelationshipType.dating:
       case RelationshipType.talkingStage:
       case RelationshipType.situationship:
       case RelationshipType.relationship:
       case RelationshipType.undefined:
       case null:
-        return DeterministicTemplateLibrary.teaserHeadlines[language]!;
+        return DeterministicTemplateLibrary.headlines(language);
     }
   }
 }
