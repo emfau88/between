@@ -4,9 +4,13 @@ import 'package:go_router/go_router.dart';
 
 import '../../../app/router/app_router.dart';
 import '../../../shared/widgets/app_scaffold.dart';
+import '../../../shared/widgets/error_state.dart';
+import '../../../shared/widgets/loading_state.dart';
 import '../../../shared/widgets/primary_button.dart';
 import '../../results/presentation/current_scan_draft_provider.dart';
 import '../../results/presentation/premium_unlock_controller.dart';
+import '../domain/entitlement_provider.dart';
+import '../domain/entitlement_state.dart';
 import '../domain/paywall_offer.dart';
 import 'paywall_offers_provider.dart';
 import 'widgets/paywall_hero_card.dart';
@@ -22,15 +26,13 @@ class PaywallScreen extends ConsumerStatefulWidget {
 
 class _PaywallScreenState extends ConsumerState<PaywallScreen> {
   bool _isLoading = false;
-  bool _isRestoring = false;
 
   @override
   Widget build(BuildContext context) {
     final draft = ref.watch(currentScanDraftProvider);
-    final offers = ref.watch(paywallOffersProvider);
+    final offersAsync = ref.watch(paywallOffersProvider);
+    final entitlementState = ref.watch(entitlementProvider);
     final selectedOfferId = ref.watch(selectedPaywallOfferIdProvider);
-    final selectedOffer =
-        offers.where((offer) => offer.id == selectedOfferId).firstOrNull;
     final theme = Theme.of(context);
     final locale = Localizations.localeOf(context);
     final isDe = locale.languageCode == 'de';
@@ -42,9 +44,7 @@ class _PaywallScreenState extends ConsumerState<PaywallScreen> {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             PaywallHeroCard(
-              title: isDe
-                  ? 'Dein vollständiger Report'
-                  : 'Your full report',
+              title: isDe ? 'Dein vollstandiger Report' : 'Your full report',
               body: isDe
                   ? 'Schalte alle 7 Sektionen frei und versteh was wirklich passiert.'
                   : 'Unlock all 7 sections and understand what is really happening.',
@@ -67,54 +67,44 @@ class _PaywallScreenState extends ConsumerState<PaywallScreen> {
               ),
             ] else ...[
               Text(
-                isDe
-                    ? 'Wähle eine Option.'
-                    : 'Choose an option.',
+                isDe ? 'Wahle eine Option.' : 'Choose an option.',
                 style: theme.textTheme.headlineSmall,
               ),
               const SizedBox(height: 8),
               Text(
                 isDe
-                    ? 'Einmalig oder unbegrenzt — du entscheidest.'
-                    : 'One-time or unlimited — your choice.',
+                    ? 'Einmalig oder unbegrenzt - du entscheidest.'
+                    : 'One-time or unlimited - your choice.',
                 style: theme.textTheme.bodyMedium?.copyWith(
                   color: theme.colorScheme.onSurface.withValues(alpha: 0.7),
                 ),
               ),
               const SizedBox(height: 24),
-              for (final offer in offers) ...[
-                PaywallOfferCard(
-                  title: offer.title,
-                  priceLabel: offer.priceLabel,
-                  subtitle: offer.subtitle,
-                  selected: offer.id == selectedOfferId,
-                  isRecommended: offer.isHighlighted,
-                  recommendedLabel: offer.isHighlighted
-                      ? (isDe ? 'Empfohlen' : 'Recommended')
-                      : null,
-                  onTap: () => ref
-                      .read(selectedPaywallOfferIdProvider.notifier)
-                      .state = offer.id,
+              ...offersAsync.when(
+                data: (offers) => _buildOffersSection(
+                  offers: offers,
+                  selectedOfferId: selectedOfferId,
+                  entitlementState: entitlementState,
+                  locale: locale,
+                  isDe: isDe,
                 ),
-                const SizedBox(height: 12),
-              ],
-              const SizedBox(height: 16),
-              PrimaryButton(
-                label: selectedOffer?.kind == PaywallOfferKind.subscription
-                    ? (isDe ? 'Abo starten' : 'Start subscription')
-                    : (isDe ? 'Report freischalten' : 'Unlock report'),
-                onPressed: (_isLoading || selectedOffer == null)
-                    ? null
-                    : () => _handleUnlockTap(
-                          locale: locale,
-                          offerId: selectedOffer.id,
-                        ),
-              ),
-              const SizedBox(height: 16),
-              PaywallRestoreEntry(
-                label: isDe ? 'Kauf wiederherstellen' : 'Restore purchase',
-                isLoading: _isRestoring,
-                onPressed: _handleRestoreTap,
+                loading: () => [
+                  LoadingState(
+                    label: isDe
+                        ? 'Produkte werden geladen...'
+                        : 'Loading products...',
+                  ),
+                ],
+                error: (_, _) => [
+                  ErrorState(
+                    title: isDe
+                        ? 'Produkte derzeit nicht verfugbar'
+                        : 'Products currently unavailable',
+                    body: isDe
+                        ? 'Prufe die Play-Console-Produkte und versuche es erneut.'
+                        : 'Check the Play Console products and try again.',
+                  ),
+                ],
               ),
             ],
           ],
@@ -123,32 +113,75 @@ class _PaywallScreenState extends ConsumerState<PaywallScreen> {
     );
   }
 
+  List<Widget> _buildOffersSection({
+    required List<PaywallOffer> offers,
+    required String? selectedOfferId,
+    required EntitlementState entitlementState,
+    required Locale locale,
+    required bool isDe,
+  }) {
+    final selectedOffer = offers
+        .where((offer) => offer.id == selectedOfferId)
+        .firstOrNull;
+
+    return [
+      for (final offer in offers) ...[
+        PaywallOfferCard(
+          title: offer.title,
+          priceLabel: offer.priceLabel,
+          subtitle: offer.subtitle,
+          selected: offer.id == selectedOfferId,
+          isRecommended: offer.isHighlighted,
+          recommendedLabel: offer.isHighlighted
+              ? (isDe ? 'Empfohlen' : 'Recommended')
+              : null,
+          onTap: () => ref.read(selectedPaywallOfferIdProvider.notifier).state =
+              offer.id,
+        ),
+        const SizedBox(height: 12),
+      ],
+      const SizedBox(height: 16),
+      PrimaryButton(
+        label: selectedOffer?.kind == PaywallOfferKind.subscription
+            ? (isDe ? 'Abo starten' : 'Start subscription')
+            : (isDe ? 'Report freischalten' : 'Unlock report'),
+        onPressed: (_isLoading || selectedOffer == null)
+            ? null
+            : () => _handleUnlockTap(
+                  locale: locale,
+                  offerId: selectedOffer.id,
+                ),
+      ),
+      const SizedBox(height: 16),
+      PaywallRestoreEntry(
+        label: isDe ? 'Kaufe wiederherstellen' : 'Restore purchases',
+        isLoading: entitlementState.isRestoring,
+        onPressed: _handleRestoreTap,
+      ),
+    ];
+  }
+
   Future<void> _handleUnlockTap({
     required Locale locale,
     required String offerId,
   }) async {
     setState(() => _isLoading = true);
     try {
-      await ref
+      final savedScan = await ref
           .read(premiumUnlockControllerProvider)
           .unlockCurrentDraft(offerId: offerId, locale: locale);
-    } catch (_) {
-      // billing not yet implemented — continue to report
+
+      if (savedScan != null && mounted) {
+        context.goNamed(AppRoute.premiumReport.name);
+      }
     } finally {
       if (mounted) {
         setState(() => _isLoading = false);
-        context.goNamed(AppRoute.premiumReport.name);
       }
     }
   }
 
   Future<void> _handleRestoreTap() async {
-    setState(() => _isRestoring = true);
-    try {
-      // Restore logic placeholder
-      await Future<void>.delayed(const Duration(milliseconds: 500));
-    } finally {
-      if (mounted) setState(() => _isRestoring = false);
-    }
+    await ref.read(entitlementProvider.notifier).restorePurchases();
   }
 }

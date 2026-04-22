@@ -1,5 +1,10 @@
-abstract interface class BillingAdapter {
-  Future<void> purchase(String offerId);
+import 'billing_product.dart';
+import 'billing_purchase_result.dart';
 
-  Future<void> restorePurchases();
+abstract interface class BillingAdapter {
+  Future<List<BillingProduct>> loadProducts();
+
+  Future<BillingPurchaseResult> purchase(String offerId);
+
+  Future<BillingPurchaseResult> restorePurchases();
 }

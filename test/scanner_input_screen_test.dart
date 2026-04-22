@@ -4,6 +4,10 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:love_insight_scanner/app/app.dart';
 import 'package:love_insight_scanner/core/analytics/analytics_events.dart';
 import 'package:love_insight_scanner/core/analytics/analytics_service.dart';
+import 'package:love_insight_scanner/features/paywall/domain/billing_adapter.dart';
+import 'package:love_insight_scanner/features/paywall/domain/billing_product.dart';
+import 'package:love_insight_scanner/features/paywall/domain/billing_purchase_result.dart';
+import 'package:love_insight_scanner/features/paywall/domain/entitlement_provider.dart';
 import 'package:love_insight_scanner/features/settings/data/settings_local_storage.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -28,6 +32,7 @@ void main() {
         overrides: [
           sharedPreferencesProvider.overrideWithValue(sharedPreferences),
           analyticsServiceProvider.overrideWithValue(testAnalyticsService),
+          billingAdapterProvider.overrideWithValue(TestBillingAdapter()),
         ],
         child: const LoveInsightScannerApp(),
       ),
@@ -171,7 +176,7 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(analytics.events, contains(AnalyticsEvent.teaserUnlockTapped));
-    expect(find.text('Unlock reading'), findsOneWidget);
+    expect(find.text('Unlock Premium'), findsOneWidget);
     expect(find.text('Unlock this reading'), findsOneWidget);
     expect(find.text('Unlimited readings'), findsOneWidget);
     expect(find.text('Recommended'), findsOneWidget);
@@ -206,9 +211,9 @@ void main() {
     await tester.tap(find.text('Alles sehen'));
     await tester.pumpAndSettle();
 
-    expect(find.text('Auswertung freischalten'), findsOneWidget);
-    expect(find.text('Einzelne Auswertung freischalten'), findsOneWidget);
-    expect(find.text('Unbegrenzte Auswertungen'), findsOneWidget);
+    expect(find.text('Premium freischalten'), findsOneWidget);
+    expect(find.text('Unlock this reading'), findsOneWidget);
+    expect(find.text('Unlimited readings'), findsOneWidget);
     expect(find.text('Empfohlen'), findsOneWidget);
   });
 
@@ -249,5 +254,47 @@ class TestAnalyticsService implements AnalyticsService {
   @override
   Future<void> track(AnalyticsEvent event) async {
     events.add(event);
+  }
+}
+
+class TestBillingAdapter implements BillingAdapter {
+  @override
+  Future<List<BillingProduct>> loadProducts() async {
+    return const [
+      BillingProduct(
+        id: 'single_unlock',
+        title: 'Unlock this reading',
+        subtitle: 'Single-use access',
+        priceLabel: 'EUR 3.99',
+        isSubscription: false,
+        isHighlighted: false,
+      ),
+      BillingProduct(
+        id: 'subscription_monthly',
+        title: 'Unlimited readings',
+        subtitle: 'Get clarity without limits',
+        priceLabel: 'EUR 9.99',
+        isSubscription: true,
+        isHighlighted: true,
+      ),
+      BillingProduct(
+        id: 'subscription_yearly',
+        title: 'Unlimited readings',
+        subtitle: 'Best yearly value',
+        priceLabel: 'EUR 39.99',
+        isSubscription: true,
+        isHighlighted: false,
+      ),
+    ];
+  }
+
+  @override
+  Future<BillingPurchaseResult> purchase(String offerId) async {
+    return BillingPurchaseResult.purchased;
+  }
+
+  @override
+  Future<BillingPurchaseResult> restorePurchases() async {
+    return BillingPurchaseResult.restored;
   }
 }

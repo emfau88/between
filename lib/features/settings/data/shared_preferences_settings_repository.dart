@@ -42,6 +42,11 @@ class SharedPreferencesSettingsRepository implements SettingsRepository {
   }
 
   @override
+  bool loadPremiumAccess() {
+    return _storage.loadPremiumAccess();
+  }
+
+  @override
   Future<void> saveOnboardingCompleted(bool completed) {
     return _storage.saveOnboardingCompleted(completed);
   }
@@ -49,5 +54,10 @@ class SharedPreferencesSettingsRepository implements SettingsRepository {
   @override
   Future<void> savePreferredLocale(Locale locale) {
     return _storage.savePreferredLocaleLanguageCode(locale.languageCode);
+  }
+
+  @override
+  Future<void> savePremiumAccess(bool hasPremiumAccess) {
+    return _storage.savePremiumAccess(hasPremiumAccess);
   }
 }

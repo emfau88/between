@@ -22,6 +22,7 @@ class SettingsLocalStorage {
   static const _disclaimerVersionKey = 'settings.disclaimer.version';
   static const _onboardingCompletedKey = 'settings.onboarding.completed';
   static const _localeLanguageCodeKey = 'settings.locale.language_code';
+  static const _premiumAccessKey = 'settings.billing.premium_access';
 
   final SharedPreferences _sharedPreferences;
 
@@ -83,5 +84,13 @@ class SettingsLocalStorage {
 
   Future<void> savePreferredLocaleLanguageCode(String languageCode) {
     return _sharedPreferences.setString(_localeLanguageCodeKey, languageCode);
+  }
+
+  bool loadPremiumAccess() {
+    return _sharedPreferences.getBool(_premiumAccessKey) ?? false;
+  }
+
+  Future<void> savePremiumAccess(bool hasPremiumAccess) {
+    return _sharedPreferences.setBool(_premiumAccessKey, hasPremiumAccess);
   }
 }

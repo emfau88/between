@@ -1,11 +1,22 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../data/fake_billing_adapter.dart';
+import '../data/play_billing_adapter.dart';
+import '../../settings/domain/settings_repository_provider.dart';
 import 'billing_adapter.dart';
+import 'billing_product.dart';
+import 'billing_purchase_result.dart';
 import 'entitlement_state.dart';
 
 final billingAdapterProvider = Provider<BillingAdapter>((ref) {
-  return const FakeBillingAdapter();
+  final adapter = PlayBillingAdapter();
+  ref.onDispose(() {
+    adapter.dispose();
+  });
+  return adapter;
+});
+
+final billingProductsProvider = FutureProvider<List<BillingProduct>>((ref) async {
+  return ref.watch(billingAdapterProvider).loadProducts();
 });
 
 final entitlementProvider =
@@ -16,7 +27,10 @@ final entitlementProvider =
 class EntitlementController extends Notifier<EntitlementState> {
   @override
   EntitlementState build() {
-    return const EntitlementState();
+    final hasPremiumAccess = ref
+        .watch(settingsRepositoryProvider)
+        .loadPremiumAccess();
+    return EntitlementState(hasPremiumAccess: hasPremiumAccess);
   }
 
   Future<void> restorePurchases() async {
@@ -27,14 +41,19 @@ class EntitlementController extends Notifier<EntitlementState> {
     state = state.copyWith(isRestoring: true);
 
     try {
-      await ref.read(billingAdapterProvider).restorePurchases();
+      final result = await ref.read(billingAdapterProvider).restorePurchases();
+      if (result == BillingPurchaseResult.purchased ||
+          result == BillingPurchaseResult.restored) {
+        await grantPremiumAccess();
+      }
     } finally {
       state = state.copyWith(isRestoring: false);
     }
   }
 
-  void grantPremiumAccess() {
+  Future<void> grantPremiumAccess() async {
     state = state.copyWith(hasPremiumAccess: true);
+    await ref.read(settingsRepositoryProvider).savePremiumAccess(true);
   }
 
   void setUnlocking(bool isUnlocking) {

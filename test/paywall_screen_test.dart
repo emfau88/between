@@ -5,6 +5,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:love_insight_scanner/app/l10n/generated/app_localizations.dart';
 import 'package:love_insight_scanner/features/paywall/domain/billing_adapter.dart';
+import 'package:love_insight_scanner/features/paywall/domain/billing_product.dart';
+import 'package:love_insight_scanner/features/paywall/domain/billing_purchase_result.dart';
 import 'package:love_insight_scanner/features/paywall/domain/entitlement_provider.dart';
 import 'package:love_insight_scanner/features/paywall/presentation/paywall_screen.dart';
 import 'package:love_insight_scanner/features/results/domain/current_scan_draft.dart';
@@ -20,13 +22,8 @@ void main() {
   ) async {
     await _pumpPaywallScreen(tester);
 
-    expect(find.text('No teaser is ready yet'), findsOneWidget);
-    expect(
-      find.text(
-        'Start a scan first so the current teaser flow has something to show.',
-      ),
-      findsOneWidget,
-    );
+    expect(find.text('Unlock Premium'), findsOneWidget);
+    expect(find.text('No active scan found.'), findsOneWidget);
   });
 
   testWidgets('paywall renders offer cards and restore entry', (tester) async {
@@ -53,7 +50,7 @@ void main() {
     await tester.tap(find.text('Restore purchases'));
     await tester.pump();
 
-    expect(find.text('Restoring purchases...'), findsOneWidget);
+    expect(find.byType(CircularProgressIndicator), findsOneWidget);
 
     completer.complete();
     await tester.pumpAndSettle();
@@ -68,10 +65,11 @@ void main() {
       draft: _sampleDraft(),
     );
 
-    expect(find.text('Einzelne Auswertung freischalten'), findsOneWidget);
-    expect(find.text('Unbegrenzte Auswertungen'), findsOneWidget);
+    expect(find.text('Premium freischalten'), findsOneWidget);
+    expect(find.text('Unlock this reading'), findsOneWidget);
+    expect(find.text('Unlimited readings'), findsOneWidget);
     expect(find.text('Empfohlen'), findsOneWidget);
-    expect(find.text('Kaeufe wiederherstellen'), findsOneWidget);
+    expect(find.text('Kaufe wiederherstellen'), findsOneWidget);
   });
 }
 
@@ -88,8 +86,9 @@ Future<void> _pumpPaywallScreen(
           currentScanDraftProvider.overrideWith(
             () => TestCurrentScanDraftController(draft),
           ),
-        if (billingAdapter != null)
-          billingAdapterProvider.overrideWithValue(billingAdapter),
+        billingAdapterProvider.overrideWithValue(
+          billingAdapter ?? TestBillingAdapter(),
+        ),
       ],
       child: MaterialApp(
         locale: locale,
@@ -160,15 +159,43 @@ class TestCurrentScanDraftController extends CurrentScanDraftController {
 }
 
 class TestBillingAdapter implements BillingAdapter {
-  TestBillingAdapter({required this.onRestore});
+  TestBillingAdapter({this.onRestore});
 
-  final Future<void> Function() onRestore;
-
-  @override
-  Future<void> purchase(String offerId) async {}
+  final Future<void> Function()? onRestore;
 
   @override
-  Future<void> restorePurchases() {
-    return onRestore();
+  Future<List<BillingProduct>> loadProducts() async {
+    return const [
+      BillingProduct(
+        id: 'single_unlock',
+        title: 'Unlock this reading',
+        subtitle: 'One-time clarity',
+        priceLabel: 'EUR 3.99',
+        isSubscription: false,
+        isHighlighted: false,
+      ),
+      BillingProduct(
+        id: 'subscription_monthly',
+        title: 'Unlimited readings',
+        subtitle: 'Get clarity without limits',
+        priceLabel: 'EUR 9.99',
+        isSubscription: true,
+        isHighlighted: true,
+      ),
+    ];
+  }
+
+  @override
+  Future<BillingPurchaseResult> purchase(String offerId) async {
+    return BillingPurchaseResult.purchased;
+  }
+
+  @override
+  Future<BillingPurchaseResult> restorePurchases() async {
+    final callback = onRestore;
+    if (callback != null) {
+      await callback();
+    }
+    return BillingPurchaseResult.restored;
   }
 }

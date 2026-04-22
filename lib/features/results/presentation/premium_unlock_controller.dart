@@ -2,8 +2,10 @@ import 'dart:ui';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../core/config/pricing_config.dart';
 import '../../history/domain/history_repository_provider.dart';
 import '../../history/domain/saved_scan.dart';
+import '../../paywall/domain/billing_purchase_result.dart';
 import '../../history/presentation/recent_history_provider.dart';
 import '../../paywall/domain/entitlement_provider.dart';
 import '../domain/current_scan_draft.dart';
@@ -32,8 +34,21 @@ class PremiumUnlockController {
       return null;
     }
 
-    await _ref.read(billingAdapterProvider).purchase(offerId);
-    _ref.read(entitlementProvider.notifier).grantPremiumAccess();
+    final hasPremiumAccess = _ref.read(entitlementProvider).hasPremiumAccess;
+
+    if (!hasPremiumAccess) {
+      final purchaseResult = await _ref.read(billingAdapterProvider).purchase(
+        offerId,
+      );
+      if (purchaseResult != BillingPurchaseResult.purchased &&
+          purchaseResult != BillingPurchaseResult.restored) {
+        return null;
+      }
+    }
+
+    if (_isSubscriptionOffer(offerId)) {
+      await _ref.read(entitlementProvider.notifier).grantPremiumAccess();
+    }
 
     final report = _ref
         .read(premiumInsightReportAssemblerProvider)
@@ -52,6 +67,12 @@ class PremiumUnlockController {
     _ref.invalidate(recentHistoryProvider);
     _ref.read(currentPremiumScanProvider.notifier).setScan(savedScan);
     return savedScan;
+  }
+
+  bool _isSubscriptionOffer(String offerId) {
+    return pricingPlans
+        .where((plan) => plan.productId == offerId)
+        .any((plan) => plan.isSubscription);
   }
 
   SavedScan _buildSavedScan({

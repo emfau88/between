@@ -1,11 +1,20 @@
 import '../domain/billing_adapter.dart';
+import '../domain/billing_product.dart';
+import '../domain/billing_purchase_result.dart';
 
 class FakeBillingAdapter implements BillingAdapter {
   const FakeBillingAdapter();
 
   @override
-  Future<void> purchase(String offerId) async {}
+  Future<List<BillingProduct>> loadProducts() async => const [];
 
   @override
-  Future<void> restorePurchases() async {}
+  Future<BillingPurchaseResult> purchase(String offerId) async {
+    return BillingPurchaseResult.failed;
+  }
+
+  @override
+  Future<BillingPurchaseResult> restorePurchases() async {
+    return BillingPurchaseResult.failed;
+  }
 }

@@ -16,4 +16,8 @@ abstract interface class SettingsRepository {
   Locale? loadPreferredLocale();
 
   Future<void> savePreferredLocale(Locale locale);
+
+  bool loadPremiumAccess();
+
+  Future<void> savePremiumAccess(bool hasPremiumAccess);
 }
