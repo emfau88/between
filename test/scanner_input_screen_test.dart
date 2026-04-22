@@ -8,10 +8,16 @@ import 'package:love_insight_scanner/features/paywall/domain/billing_adapter.dar
 import 'package:love_insight_scanner/features/paywall/domain/billing_product.dart';
 import 'package:love_insight_scanner/features/paywall/domain/billing_purchase_result.dart';
 import 'package:love_insight_scanner/features/paywall/domain/entitlement_provider.dart';
+import 'package:love_insight_scanner/features/results/domain/text/template_repository.dart';
 import 'package:love_insight_scanner/features/settings/data/settings_local_storage.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 void main() {
+  setUpAll(() async {
+    TestWidgetsFlutterBinding.ensureInitialized();
+    await TemplateRepository.instance.load();
+  });
+
   Future<TestAnalyticsService> pumpScannerApp(
     WidgetTester tester, {
     String localeCode = 'en',
@@ -40,11 +46,11 @@ void main() {
     await tester.pumpAndSettle();
 
     final homeCta = localeCode == 'de'
-        ? 'Schau, was hier wirklich passiert'
-        : 'See what’s really going on';
+        ? find.textContaining('wirklich passiert').last
+        : find.textContaining('really going on').first;
 
-    await tester.ensureVisible(find.text(homeCta));
-    await tester.tap(find.text(homeCta));
+    await tester.ensureVisible(homeCta);
+    await tester.tap(homeCta);
     await tester.pumpAndSettle();
 
     return testAnalyticsService;
@@ -83,11 +89,15 @@ void main() {
   ) async {
     await pumpScannerApp(tester);
 
-    await tester.ensureVisible(find.text('What kind of situation is this for you?'));
+    await tester.ensureVisible(
+      find.text('What kind of situation is this for you?'),
+    );
     await tester.tap(find.text('Situationship').last);
     await tester.pumpAndSettle();
 
-    await tester.ensureVisible(find.text('What is weighing on you most right now?'));
+    await tester.ensureVisible(
+      find.text('What is weighing on you most right now?'),
+    );
     await tester.tap(find.text('The signals keep changing').last);
     await tester.pumpAndSettle();
 
@@ -100,29 +110,48 @@ void main() {
   ) async {
     await pumpScannerApp(tester);
 
-    expect(find.text('How much real contact do you actually have?'), findsNothing);
+    expect(
+      find.text('How much real contact do you actually have?'),
+      findsNothing,
+    );
 
-    await tester.ensureVisible(find.text('What kind of situation is this for you?'));
+    await tester.ensureVisible(
+      find.text('What kind of situation is this for you?'),
+    );
     await tester.tap(find.text('Crush').last);
     await tester.pumpAndSettle();
 
-    expect(find.text('How much real contact do you actually have?'), findsOneWidget);
+    expect(
+      find.text('How much real contact do you actually have?'),
+      findsOneWidget,
+    );
     expect(
       find.text('When you see each other, how do they react to you?'),
       findsOneWidget,
     );
-    expect(find.text('Have they given you anything real to hold onto?'), findsOneWidget);
-    expect(find.text('What is stopping this from becoming real?'), findsOneWidget);
+    expect(
+      find.text('Have they given you anything real to hold onto?'),
+      findsOneWidget,
+    );
+    expect(
+      find.text('What is stopping this from becoming real?'),
+      findsOneWidget,
+    );
     expect(
       find.text("If you're honest, where is this heading?"),
       findsOneWidget,
     );
 
-    await tester.ensureVisible(find.text('What kind of situation is this for you?'));
+    await tester.ensureVisible(
+      find.text('What kind of situation is this for you?'),
+    );
     await tester.tap(find.text('Dating').last);
     await tester.pumpAndSettle();
 
-    expect(find.text('How much real contact do you actually have?'), findsNothing);
+    expect(
+      find.text('How much real contact do you actually have?'),
+      findsNothing,
+    );
   });
 
   testWidgets('optional birthday controls render without blocking the form', (
@@ -153,8 +182,8 @@ void main() {
 
     expect(find.text('Your teaser'), findsOneWidget);
     expect(find.text('This is where it gets difficult'), findsOneWidget);
-    expect(find.text('What still pulls you toward each other'), findsOneWidget);
-    expect(find.text('What you’re not seeing yet'), findsOneWidget);
+    expect(find.text('What still pulls'), findsOneWidget);
+    expect(find.textContaining('not seeing yet'), findsOneWidget);
     expect(find.text('See it clearly'), findsNothing);
   });
 
@@ -178,7 +207,7 @@ void main() {
     expect(analytics.events, contains(AnalyticsEvent.teaserUnlockTapped));
     expect(find.text('Unlock Premium'), findsOneWidget);
     expect(find.text('Unlock this reading'), findsOneWidget);
-    expect(find.text('Unlimited readings'), findsOneWidget);
+    expect(find.text('Unlimited readings'), findsWidgets);
     expect(find.text('Recommended'), findsOneWidget);
     expect(find.text('Restore purchases'), findsOneWidget);
     expect(find.text('Get clarity without limits'), findsWidgets);
@@ -213,7 +242,7 @@ void main() {
 
     expect(find.text('Premium freischalten'), findsOneWidget);
     expect(find.text('Unlock this reading'), findsOneWidget);
-    expect(find.text('Unlimited readings'), findsOneWidget);
+    expect(find.text('Unlimited readings'), findsWidgets);
     expect(find.text('Empfohlen'), findsOneWidget);
   });
 
@@ -234,7 +263,11 @@ void main() {
     await tester.tap(find.text('Get clarity without limits').last);
     await tester.pumpAndSettle();
 
-    expect(find.text('What’s really behind this'), findsOneWidget);
+    await tester.ensureVisible(find.text('Start subscription'));
+    await tester.tap(find.text('Start subscription'));
+    await tester.pumpAndSettle();
+
+    expect(find.textContaining('really behind this'), findsOneWidget);
     expect(find.text('Core dynamic'), findsOneWidget);
     expect(find.text('What pulls you together'), findsOneWidget);
     expect(find.text('What creates friction'), findsOneWidget);

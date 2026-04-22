@@ -74,6 +74,7 @@ void main() {
       anyOf(
         contains('Wenn hier ueberhaupt etwas entsteht, dann nicht durch weiteres Nachdenken'),
         contains('Mehr Oberflaeche wuerde schneller zeigen, woran du bist.'),
+        contains('Das Potenzial liegt nicht in einem großen Zeichen'),
       ),
     );
     expect(

@@ -55,6 +55,6 @@ void main() {
 
     expect(report.coreDynamic.title, 'Kerndynamik');
     expect(report.friction.title, 'Was Reibung erzeugt');
-    expect(report.guidance.title, 'Guidance');
+    expect(report.guidance.title, 'Orientierung');
   });
 }

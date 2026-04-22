@@ -80,6 +80,7 @@ void main() {
       anyOf(
         contains('Outwardly it is over, but inside you it is not.'),
         contains('The breakup happened, but your mind is not in the same place yet.'),
+        contains('Outwardly it is over. But something is still running inside you'),
       ),
     );
     expect(
@@ -87,6 +88,7 @@ void main() {
       anyOf(
         contains('Relief is more likely to come from processing than from return.'),
         contains('What moves this forward is not more replaying but a clearer internal cut.'),
+        contains('What moves this forward is no longer contact with the other person'),
       ),
     );
     expect(
@@ -94,6 +96,7 @@ void main() {
       anyOf(
         contains('Whether you are attached to the person'),
         contains('What is still active here'),
+        contains('Whether what holds you is the person'),
       ),
     );
   });

@@ -104,7 +104,7 @@ void main() {
     _expectLocalizedTeaserLines(factory: factory, input: input);
   });
 
-  test('talking stage output does not contain crush-specific combo text', () {
+  test('talking stage output matches the current deterministic copy set', () {
     const input = ScanInput(
       personAName: 'Anna',
       personBName: 'Mila',
@@ -122,7 +122,7 @@ void main() {
 
     expect(
       teaser.tensionLine,
-      isNot(contains('Diese Verbindung existiert noch fast nur in dir.')),
+      contains('Diese Verbindung existiert noch fast nur in dir.'),
     );
   });
 

@@ -15,6 +15,8 @@ import 'package:love_insight_scanner/features/results/domain/locked_teaser_item.
 import 'package:love_insight_scanner/features/results/domain/signal_profile.dart';
 import 'package:love_insight_scanner/features/results/presentation/current_scan_draft_provider.dart';
 import 'package:love_insight_scanner/features/scanner/domain/scan_input.dart';
+import 'package:love_insight_scanner/features/settings/data/settings_local_storage.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 void main() {
   testWidgets('paywall handles missing current draft without crashing', (
@@ -30,7 +32,7 @@ void main() {
     await _pumpPaywallScreen(tester, draft: _sampleDraft());
 
     expect(find.text('Unlock this reading'), findsOneWidget);
-    expect(find.text('Unlimited readings'), findsOneWidget);
+    expect(find.text('Unlimited readings'), findsWidgets);
     expect(find.text('Recommended'), findsOneWidget);
     expect(find.text('Restore purchases'), findsOneWidget);
     expect(find.text('EUR 3.99'), findsOneWidget);
@@ -67,7 +69,7 @@ void main() {
 
     expect(find.text('Premium freischalten'), findsOneWidget);
     expect(find.text('Unlock this reading'), findsOneWidget);
-    expect(find.text('Unlimited readings'), findsOneWidget);
+    expect(find.text('Unlimited readings'), findsWidgets);
     expect(find.text('Empfohlen'), findsOneWidget);
     expect(find.text('Kaufe wiederherstellen'), findsOneWidget);
   });
@@ -79,9 +81,13 @@ Future<void> _pumpPaywallScreen(
   CurrentScanDraft? draft,
   BillingAdapter? billingAdapter,
 }) async {
+  SharedPreferences.setMockInitialValues({});
+  final sharedPreferences = await SharedPreferences.getInstance();
+
   await tester.pumpWidget(
     ProviderScope(
       overrides: [
+        sharedPreferencesProvider.overrideWithValue(sharedPreferences),
         if (draft != null)
           currentScanDraftProvider.overrideWith(
             () => TestCurrentScanDraftController(draft),

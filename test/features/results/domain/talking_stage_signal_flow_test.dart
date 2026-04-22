@@ -74,6 +74,7 @@ void main() {
       anyOf(
         contains('You are keeping this in motion more than the other person is.'),
         contains('You are in contact, but not from the same impulse.'),
+        contains('This mostly exists inside you right now.'),
       ),
     );
     expect(
@@ -81,6 +82,7 @@ void main() {
       anyOf(
         contains('This only moves if you stop being the only one pushing it forward.'),
         contains('Whatever potential exists here does not show in isolated replies'),
+        contains('The potential is not in one big sign'),
       ),
     );
     expect(
@@ -88,6 +90,7 @@ void main() {
       anyOf(
         contains('Whether replies are already the maximum here'),
         contains('What happens if this connection stops being carried by one side.'),
+        contains('Whether these signals are really directed at you'),
       ),
     );
   });

@@ -1,7 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../data/play_billing_adapter.dart';
 import '../../settings/domain/settings_repository_provider.dart';
+import '../data/play_billing_adapter.dart';
 import 'billing_adapter.dart';
 import 'billing_product.dart';
 import 'billing_purchase_result.dart';

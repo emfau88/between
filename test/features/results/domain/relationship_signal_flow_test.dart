@@ -78,6 +78,7 @@ void main() {
       anyOf(
         contains('Something only changes here if silence stops being read as protection.'),
         contains('The potential is still there, but only if one of you says what has already changed.'),
+        contains('Something only changes here if what sits between you gets spoken out loud'),
       ),
     );
     expect(

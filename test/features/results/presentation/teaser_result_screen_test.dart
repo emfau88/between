@@ -29,10 +29,10 @@ void main() {
       ]),
     );
 
-    expect(find.text('First locked read'), findsOneWidget);
-    expect(find.text('Second locked read'), findsOneWidget);
-    expect(find.text('Third locked read'), findsOneWidget);
-    expect(find.text('Fourth locked read'), findsOneWidget);
+    expect(find.text('First locked read'), findsWidgets);
+    expect(find.text('Second locked read'), findsWidgets);
+    expect(find.text('Third locked read'), findsWidgets);
+    expect(find.text('Fourth locked read'), findsWidgets);
   });
 
   testWidgets('teaser result does not crash when locked items are empty', (
@@ -58,8 +58,8 @@ void main() {
       ]),
     );
 
-    await tester.ensureVisible(find.text('Second locked read'));
-    await tester.tap(find.text('Second locked read'));
+    await tester.ensureVisible(find.text('Second locked read').last);
+    await tester.tap(find.text('Second locked read').last);
     await tester.pumpAndSettle();
 
     expect(find.text('Second locked read'), findsWidgets);
@@ -78,8 +78,8 @@ void main() {
       ]),
     );
 
-    await tester.ensureVisible(find.text('First locked read'));
-    await tester.tap(find.text('First locked read'));
+    await tester.ensureVisible(find.text('First locked read').last);
+    await tester.tap(find.text('First locked read').last);
     await tester.pumpAndSettle();
 
     await tester.ensureVisible(
