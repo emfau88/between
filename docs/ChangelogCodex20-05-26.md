@@ -253,3 +253,131 @@ All 38 tests pass as of this session.
 | Changed | `test/features/results/domain/teaser_line_generator_output_test.dart` |
 | Changed | `test/features/results/domain/current_scan_draft_factory_test.dart` |
 | Changed | `test/features/results/domain/bilingual_output_validation_test.dart` |
+
+---
+
+## Session 2 — UX Improvements & Version Bump (2026-05-20)
+
+Three conversion-focused UX improvements added in a second pass of the same session, followed by version bump and release build.
+
+---
+
+### 10. Onboarding Name Hook
+
+**Goal:** Let users enter their own name once during onboarding — it pre-fills the PersonA field in the scan without locking them in.
+
+#### Changes
+
+**`lib/features/settings/data/settings_local_storage.dart`**
+- Added `static const _userNameKey = 'settings.user.name'`
+- Added `String? loadUserName()` and `Future<void> saveUserName(String name)`
+
+**`lib/features/settings/domain/settings_repository.dart`**
+- Added `String? loadUserName()` and `Future<void> saveUserName(String name)` to the abstract interface
+
+**`lib/features/settings/data/shared_preferences_settings_repository.dart`**
+- Implemented both methods (delegates to `_storage`)
+
+**`lib/app/l10n/arb/app_en.arb`** + **`app_de.arb`**
+- Added `"onboardingNameLabel"` and `"onboardingNameHint"` (bilingual)
+- `flutter gen-l10n` run after change
+
+**`lib/features/onboarding/presentation/onboarding_intro_screen.dart`**
+- Converted `ConsumerWidget` → `ConsumerStatefulWidget`
+- Added `TextEditingController _nameController` with `dispose()`
+- Name TextField in card style placed after the 3 info cards
+- On "Continue": saves trimmed name to SharedPreferences if non-empty
+
+**`lib/features/scanner/presentation/scan_input_screen.dart`**
+- Added `bool _namePreloaded = false` guard
+- In `didChangeDependencies()`: loads saved name once, pre-fills `_personAController` if PersonA field is empty
+- Also calls `ref.read(scannerFormProvider.notifier).updatePersonAName(saved)` to keep Riverpod state in sync
+- User can overwrite freely — no lock-in
+
+---
+
+### 11. Radar-Chart Score-Chip Tap-to-Explain
+
+**Goal:** Each score chip on the radar chart gets a subtle info icon. Tapping it reveals a 2-line bilingual explanation — no permanent text clutter on screen.
+
+#### Changes
+
+**`lib/shared/widgets/signal_radar_chart.dart`**
+- Added `axisIndex` (int) and `isGerman` (bool) required parameters to `_AnimatedChip`
+- Added static const explanation tuples (label + explanation) for all 6 axes in EN and DE:
+
+  | Axis | EN | DE |
+  |---|---|---|
+  | Attraction | How strongly this dynamic pulls toward each other. | Wie stark sich diese Dynamik gegenseitig anzieht. |
+  | Emotional Align | How well emotional needs and responses match between you. | Wie gut emotionale Bedürfnisse und Reaktionen übereinstimmen. |
+  | Tension | The level of unresolved friction or unspoken pressure. | Das Ausmaß ungelöster Reibung oder unausgesprochenen Drucks. |
+  | Trust | How much uncertainty is affecting openness between you. | Wie viel Unsicherheit die Offenheit zwischen euch beeinflusst. |
+  | Future Pull | How much energy is pointing toward a shared future. | Wie viel Energie auf eine gemeinsame Zukunft ausgerichtet ist. |
+  | Imbalance | How uneven the emotional investment appears on both sides. | Wie ungleich das emotionale Engagement auf beiden Seiten wirkt. |
+
+- Added `_showExplanation(BuildContext context)` — opens `AlertDialog` with axis title + explanation text
+- Added `Icon(Icons.info_outline, size: 11, color: AppColors.textMuted.withValues(alpha: 0.6))` to chip row
+- Wrapped chip container in `GestureDetector(onTap: () => _showExplanation(context), ...)`
+- `_ScoreChips.build` updated from `.map()` to `for` loop with index to pass `axisIndex`
+
+---
+
+### 12. Paywall Optimizations
+
+Three targeted changes to improve conversion on the paywall screen.
+
+#### 12a — Testimonial Card
+
+**`lib/features/paywall/presentation/paywall_screen.dart`**
+- Added `_TestimonialCard` widget inserted between `_PaywallHeroSection` and `_BlurredPreviewCard`
+- Shows 5 amber star icons (size 12) + italic bilingual quote
+- EN: `"I didn't expect it to be this accurate. It put words to exactly what I couldn't figure out."`
+- DE: `"Ich hab nicht erwartet, dass das so trifft. Es hat in Worte gefasst, was ich selbst nicht benennen konnte."`
+- Card style: `AppColors.cardBackground` background, `AppColors.cardBorder` border, 12px radius
+
+#### 12b — Preview Label & Length
+
+- Preview visible char count: 40 → 70 characters (more readable content before blur)
+- Preview label changed: `"Core Dynamic — Preview"` / `"Kerndynamik — Vorschau"` → `"There's more beneath this"` / `"Darunter liegt noch mehr"`
+
+#### 12c — Yearly Subscription Highlighted
+
+**`lib/core/config/pricing_config.dart`**
+- `subscription_monthly`: `isHighlighted: false`
+- `subscription_yearly`: `isHighlighted: true`
+- Yearly subtitle: `'Weniger als ein Kaffee pro Monat'` / `'Less than a coffee per month'`
+
+---
+
+### 13. Regression Test Suite — Updated for Session 2 Changes
+
+**`test/app_regression_test.dart`**
+- Updated paywall preview label assertion: `'Core Dynamic — Preview'` → `"There's more beneath this"`
+- All 38 tests continue to pass
+
+---
+
+### 14. Version Bump
+
+**`pubspec.yaml`**
+- `version: 1.0.0+7` → `version: 1.0.0+8`
+- Bumped for Play Store upload
+
+---
+
+### Files changed in Session 2
+
+| Action | File |
+|---|---|
+| Changed | `lib/features/settings/data/settings_local_storage.dart` |
+| Changed | `lib/features/settings/domain/settings_repository.dart` |
+| Changed | `lib/features/settings/data/shared_preferences_settings_repository.dart` |
+| Changed | `lib/features/onboarding/presentation/onboarding_intro_screen.dart` |
+| Changed | `lib/features/scanner/presentation/scan_input_screen.dart` |
+| Changed | `lib/shared/widgets/signal_radar_chart.dart` |
+| Changed | `lib/features/paywall/presentation/paywall_screen.dart` |
+| Changed | `lib/core/config/pricing_config.dart` |
+| Changed | `lib/app/l10n/arb/app_en.arb` |
+| Changed | `lib/app/l10n/arb/app_de.arb` |
+| Changed | `test/app_regression_test.dart` |
+| Changed | `pubspec.yaml` |
