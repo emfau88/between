@@ -6,6 +6,7 @@ import '../../../app/l10n/app_localizations.dart';
 import '../../../app/router/app_router.dart';
 import '../../../shared/widgets/app_scaffold.dart';
 import '../../../shared/widgets/primary_button.dart';
+import '../../settings/domain/settings_repository_provider.dart';
 import '../domain/relationship_type.dart';
 import '../domain/scan_input_validator.dart';
 import 'scanner_form_provider.dart';
@@ -30,12 +31,26 @@ class ScanInputScreen extends ConsumerStatefulWidget {
 class _ScanInputScreenState extends ConsumerState<ScanInputScreen> {
   late final TextEditingController _personAController;
   late final TextEditingController _personBController;
+  bool _namePreloaded = false;
 
   @override
   void initState() {
     super.initState();
     _personAController = TextEditingController();
     _personBController = TextEditingController();
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (!_namePreloaded) {
+      _namePreloaded = true;
+      final saved = ref.read(settingsRepositoryProvider).loadUserName();
+      if (saved != null && saved.isNotEmpty && _personAController.text.isEmpty) {
+        _personAController.text = saved;
+        ref.read(scannerFormProvider.notifier).updatePersonAName(saved);
+      }
+    }
   }
 
   @override

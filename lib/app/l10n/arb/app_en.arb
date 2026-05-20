@@ -181,6 +181,8 @@
   "relationshipDirectionUnclear": "I really can't tell",
   "relationshipDirectionDrifting": "It feels like it's drifting",
   "placeholderLabel": "Not yet available",
+  "onboardingNameLabel": "What's your name?",
+  "onboardingNameHint": "Your name",
   "onboardingStepOne": "Step 1 of 2",
   "onboardingStepTwo": "Step 2 of 2",
   "onboardingStepThree": "Step 3 of 3",

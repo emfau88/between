@@ -590,6 +590,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get placeholderLabel => 'Not yet available';
 
   @override
+  String get onboardingNameLabel => 'What\'s your name?';
+
+  @override
+  String get onboardingNameHint => 'Your name';
+
+  @override
   String get onboardingStepOne => 'Step 1 of 2';
 
   @override

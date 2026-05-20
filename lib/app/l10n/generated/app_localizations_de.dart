@@ -601,6 +601,12 @@ class AppLocalizationsDe extends AppLocalizations {
   String get placeholderLabel => 'Noch nicht verfügbar';
 
   @override
+  String get onboardingNameLabel => 'Wie heißt du?';
+
+  @override
+  String get onboardingNameHint => 'Dein Name';
+
+  @override
   String get onboardingStepOne => 'Schritt 1 von 2';
 
   @override

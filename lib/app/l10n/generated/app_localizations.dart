@@ -1148,6 +1148,18 @@ abstract class AppLocalizations {
   /// **'Not yet available'**
   String get placeholderLabel;
 
+  /// No description provided for @onboardingNameLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'What\'s your name?'**
+  String get onboardingNameLabel;
+
+  /// No description provided for @onboardingNameHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Your name'**
+  String get onboardingNameHint;
+
   /// No description provided for @onboardingStepOne.
   ///
   /// In en, this message translates to:

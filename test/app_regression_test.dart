@@ -560,7 +560,7 @@ void main() {
 
     testWidgets('shows blurred preview card when coreDynamic present', (tester) async {
       await _pumpPaywall(tester, draft: _sampleDraftWithCoreDynamic());
-      expect(find.textContaining('Core Dynamic — Preview'), findsOneWidget);
+      expect(find.textContaining("There's more beneath this"), findsOneWidget);
     });
 
     testWidgets('no crash when draft is null', (tester) async {

@@ -264,57 +264,128 @@ class _ScoreChips extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final isGerman = Localizations.localeOf(context).languageCode == 'de';
     return Wrap(
       spacing: 8,
       runSpacing: 8,
       alignment: WrapAlignment.center,
-      children: axes.map((axis) => _AnimatedChip(axis: axis, progress: progress)).toList(),
+      children: [
+        for (var i = 0; i < axes.length; i++)
+          _AnimatedChip(
+            axis: axes[i],
+            axisIndex: i,
+            progress: progress,
+            isGerman: isGerman,
+          ),
+      ],
     );
   }
 }
 
 class _AnimatedChip extends StatelessWidget {
-  const _AnimatedChip({required this.axis, required this.progress});
+  const _AnimatedChip({
+    required this.axis,
+    required this.axisIndex,
+    required this.progress,
+    required this.isGerman,
+  });
 
   final _RadarAxis axis;
+  final int axisIndex;
   final Animation<double> progress;
+  final bool isGerman;
+
+  static const _explanationsEn = [
+    ('Attraction', 'How strongly this dynamic pulls toward each other.'),
+    ('Emotional Align', 'How well emotional needs and responses match between you.'),
+    ('Tension', 'The level of unresolved friction or unspoken pressure.'),
+    ('Trust', 'How much uncertainty is affecting openness between you.'),
+    ('Future Pull', 'How much energy is pointing toward a shared future.'),
+    ('Imbalance', 'How uneven the emotional investment appears on both sides.'),
+  ];
+
+  static const _explanationsDe = [
+    ('Anziehung', 'Wie stark diese Dynamik euch zueinander zieht.'),
+    ('Emotionale Ausrichtung', 'Wie gut emotionale Bedürfnisse und Reaktionen übereinstimmen.'),
+    ('Spannung', 'Das Ausmaß ungelöster Reibung oder unausgesprochenen Drucks.'),
+    ('Vertrauen', 'Wie sehr Unsicherheit die Offenheit zwischen euch beeinflusst.'),
+    ('Zukunft', 'Wie viel Energie auf eine gemeinsame Zukunft gerichtet ist.'),
+    ('Ungleichgewicht', 'Wie ungleich das emotionale Investment auf beiden Seiten erscheint.'),
+  ];
+
+  void _showExplanation(BuildContext context) {
+    final explanations = isGerman ? _explanationsDe : _explanationsEn;
+    final (title, body) = explanations[axisIndex];
+    showDialog<void>(
+      context: context,
+      builder: (_) => AlertDialog(
+        backgroundColor: AppColors.cardBackground,
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+        title: Text(
+          title,
+          style: const TextStyle(color: Colors.white, fontSize: 15),
+        ),
+        content: Text(
+          body,
+          style: TextStyle(color: AppColors.textMuted, fontSize: 13, height: 1.5),
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(context).pop(),
+            child: Text(
+              isGerman ? 'Ok' : 'Ok',
+              style: TextStyle(color: AppColors.primaryAccent),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
-    // Flatten the label for chip display (no newlines)
     final chipLabel = axis.label.replaceAll('\n', ' ');
 
     return AnimatedBuilder(
       animation: progress,
       builder: (context, _) {
         final displayValue = (axis.value * progress.value).round();
-        return Container(
-          padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
-          decoration: BoxDecoration(
-            color: AppColors.cardBackground,
-            borderRadius: BorderRadius.circular(100),
-            border: Border.all(color: AppColors.cardBorder, width: 0.5),
-          ),
-          child: Row(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Text(
-                chipLabel,
-                style: Theme.of(context).textTheme.labelSmall?.copyWith(
-                  color: AppColors.textMuted,
-                  fontSize: 10,
+        return GestureDetector(
+          onTap: () => _showExplanation(context),
+          child: Container(
+            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+            decoration: BoxDecoration(
+              color: AppColors.cardBackground,
+              borderRadius: BorderRadius.circular(100),
+              border: Border.all(color: AppColors.cardBorder, width: 0.5),
+            ),
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Text(
+                  chipLabel,
+                  style: Theme.of(context).textTheme.labelSmall?.copyWith(
+                    color: AppColors.textMuted,
+                    fontSize: 10,
+                  ),
                 ),
-              ),
-              const SizedBox(width: 6),
-              Text(
-                '$displayValue',
-                style: Theme.of(context).textTheme.labelSmall?.copyWith(
-                  color: AppColors.primaryAccent,
-                  fontSize: 11,
-                  fontWeight: FontWeight.w700,
+                const SizedBox(width: 6),
+                Text(
+                  '$displayValue',
+                  style: Theme.of(context).textTheme.labelSmall?.copyWith(
+                    color: AppColors.primaryAccent,
+                    fontSize: 11,
+                    fontWeight: FontWeight.w700,
+                  ),
                 ),
-              ),
-            ],
+                const SizedBox(width: 4),
+                Icon(
+                  Icons.info_outline,
+                  size: 11,
+                  color: AppColors.textMuted.withValues(alpha: 0.6),
+                ),
+              ],
+            ),
           ),
         );
       },

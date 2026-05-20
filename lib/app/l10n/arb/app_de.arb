@@ -181,6 +181,8 @@
   "relationshipDirectionUnclear": "Ich kann es wirklich nicht sagen",
   "relationshipDirectionDrifting": "Es fühlt sich an, als würde es langsam wegrutschen",
   "placeholderLabel": "Noch nicht verfügbar",
+  "onboardingNameLabel": "Wie heißt du?",
+  "onboardingNameHint": "Dein Name",
   "onboardingStepOne": "Schritt 1 von 2",
   "onboardingStepTwo": "Schritt 2 von 2",
   "onboardingStepThree": "Schritt 3 von 3",

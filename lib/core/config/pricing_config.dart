@@ -17,18 +17,18 @@ const pricingPlans = [
     priceLabel: 'EUR 6.99 / Monat',
     priceLabelEn: 'EUR 6.99 / month',
     isSubscription: true,
-    isHighlighted: true,
+    isHighlighted: false,
   ),
   StaticPricingPlan(
     productId: 'subscription_yearly',
     title: 'Jahresabo',
     titleEn: 'Annual',
-    subtitle: 'Spar 43% — EUR 3.33 / Monat',
-    subtitleEn: 'Save 43% — EUR 3.33 / month',
+    subtitle: 'Weniger als ein Kaffee pro Monat',
+    subtitleEn: 'Less than a coffee per month',
     priceLabel: 'EUR 39.99 / Jahr',
     priceLabelEn: 'EUR 39.99 / year',
     isSubscription: true,
-    isHighlighted: false,
+    isHighlighted: true,
   ),
 ];
 

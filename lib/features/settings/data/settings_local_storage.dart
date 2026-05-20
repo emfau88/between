@@ -23,6 +23,7 @@ class SettingsLocalStorage {
   static const _onboardingCompletedKey = 'settings.onboarding.completed';
   static const _localeLanguageCodeKey = 'settings.locale.language_code';
   static const _premiumAccessKey = 'settings.billing.premium_access';
+  static const _userNameKey = 'settings.user.name';
 
   final SharedPreferences _sharedPreferences;
 
@@ -92,5 +93,13 @@ class SettingsLocalStorage {
 
   Future<void> savePremiumAccess(bool hasPremiumAccess) {
     return _sharedPreferences.setBool(_premiumAccessKey, hasPremiumAccess);
+  }
+
+  String? loadUserName() {
+    return _sharedPreferences.getString(_userNameKey);
+  }
+
+  Future<void> saveUserName(String name) {
+    return _sharedPreferences.setString(_userNameKey, name);
   }
 }

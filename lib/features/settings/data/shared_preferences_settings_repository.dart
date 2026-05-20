@@ -60,4 +60,14 @@ class SharedPreferencesSettingsRepository implements SettingsRepository {
   Future<void> savePremiumAccess(bool hasPremiumAccess) {
     return _storage.savePremiumAccess(hasPremiumAccess);
   }
+
+  @override
+  String? loadUserName() {
+    return _storage.loadUserName();
+  }
+
+  @override
+  Future<void> saveUserName(String name) {
+    return _storage.saveUserName(name);
+  }
 }

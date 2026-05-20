@@ -20,4 +20,8 @@ abstract interface class SettingsRepository {
   bool loadPremiumAccess();
 
   Future<void> savePremiumAccess(bool hasPremiumAccess);
+
+  String? loadUserName();
+
+  Future<void> saveUserName(String name);
 }
