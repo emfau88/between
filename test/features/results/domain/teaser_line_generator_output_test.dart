@@ -5,6 +5,7 @@ import 'package:love_insight_scanner/core/seed/seed_builder.dart';
 import 'package:love_insight_scanner/features/results/domain/current_scan_draft_factory.dart';
 import 'package:love_insight_scanner/features/results/domain/insight_teaser_assembler.dart';
 import 'package:love_insight_scanner/features/results/domain/locked_teaser_items_generator.dart';
+import 'package:love_insight_scanner/features/results/domain/premium_sections/core_dynamic_generator.dart';
 import 'package:love_insight_scanner/features/results/domain/signal_profile_generator.dart';
 import 'package:love_insight_scanner/features/results/domain/signal_profile_guardrails.dart';
 import 'package:love_insight_scanner/features/results/domain/teaser_line_generators.dart';
@@ -18,15 +19,16 @@ import 'package:love_insight_scanner/features/scanner/domain/situationship_enums
 import 'package:love_insight_scanner/features/scanner/domain/talking_stage_enums.dart';
 
 void main() {
-  const factory = CurrentScanDraftFactory(
-    signalProfileGenerator: SignalProfileGenerator(
+  final factory = CurrentScanDraftFactory(
+    signalProfileGenerator: const SignalProfileGenerator(
       seedDeriver: ScanSeedDeriver(SeedBuilder()),
       guardrails: SignalProfileGuardrails(),
     ),
-    insightTeaserAssembler: InsightTeaserAssembler(
+    insightTeaserAssembler: const InsightTeaserAssembler(
       TeaserLineGenerators(),
       LockedTeaserItemsGenerator(),
     ),
+    coreDynamicGenerator: const CoreDynamicGenerator(),
   );
 
   test('crush teaser lines are non-empty in de and en', () {

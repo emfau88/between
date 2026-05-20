@@ -6,6 +6,7 @@ import 'package:love_insight_scanner/features/results/domain/current_scan_draft_
 import 'package:love_insight_scanner/features/results/domain/generator_version.dart';
 import 'package:love_insight_scanner/features/results/domain/insight_teaser_assembler.dart';
 import 'package:love_insight_scanner/features/results/domain/locked_teaser_items_generator.dart';
+import 'package:love_insight_scanner/features/results/domain/premium_sections/core_dynamic_generator.dart';
 import 'package:love_insight_scanner/features/results/domain/signal_profile_generator.dart';
 import 'package:love_insight_scanner/features/results/domain/signal_profile_guardrails.dart';
 import 'package:love_insight_scanner/features/results/domain/talking_stage_profile_bands.dart';
@@ -16,15 +17,16 @@ import 'package:love_insight_scanner/features/scanner/domain/scan_seed_deriver.d
 import 'package:love_insight_scanner/features/scanner/domain/talking_stage_enums.dart';
 
 void main() {
-  const factory = CurrentScanDraftFactory(
-    signalProfileGenerator: SignalProfileGenerator(
+  final factory = CurrentScanDraftFactory(
+    signalProfileGenerator: const SignalProfileGenerator(
       seedDeriver: ScanSeedDeriver(SeedBuilder()),
       guardrails: SignalProfileGuardrails(),
     ),
-    insightTeaserAssembler: InsightTeaserAssembler(
+    insightTeaserAssembler: const InsightTeaserAssembler(
       TeaserLineGenerators(),
       LockedTeaserItemsGenerator(),
     ),
+    coreDynamicGenerator: const CoreDynamicGenerator(),
   );
 
   test('talking stage input maps into talking stage profile bands', () {

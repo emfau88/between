@@ -13,19 +13,11 @@ class LockedTeaserItemsGenerator {
   }) {
     final normalizedType = _normalizedType(relationshipType);
     final items = <LockedTeaserItem>[
-      _coreDynamicItem(
-        language: language,
-        relationshipType: normalizedType,
-      ),
-    ];
-
-    _addIfMissing(
-      items,
       _relationshipSpecificItem(
         language: language,
         relationshipType: normalizedType,
       ),
-    );
+    ];
     _addIfMissing(
       items,
       _pressureItem(language: language, relationshipType: normalizedType),
@@ -60,103 +52,6 @@ class LockedTeaserItemsGenerator {
       return;
     }
     items.add(item);
-  }
-
-  LockedTeaserItem _coreDynamicItem({
-    required AppLanguage language,
-    required RelationshipType relationshipType,
-  }) {
-    if (language == AppLanguage.de) {
-      return switch (relationshipType) {
-        RelationshipType.crush => const LockedTeaserItem(
-          id: 'core_dynamic',
-          title: 'Ob dein Gegenüber dich anders behandelt als andere — oder ob du das hineinliest',
-          previewText:
-              'Hier wird aufgelöst, ob das Verhalten dir gegenüber wirklich aus dem Muster fällt — oder ob Hoffnung aus kleinen Unterschieden mehr macht als da ist.',
-          premiumTargetKey: 'core_dynamic',
-        ),
-        RelationshipType.talkingStage => const LockedTeaserItem(
-          id: 'core_dynamic',
-          title: 'Was wirklich übrig bleibt wenn du eine Woche lang nichts tust',
-          previewText:
-              'Hier zeigt sich ob diese Verbindung ohne deinen Einsatz eigenen Zug entwickelt — oder einfach still wird.',
-          premiumTargetKey: 'core_dynamic',
-        ),
-        RelationshipType.situationship => const LockedTeaserItem(
-          id: 'core_dynamic',
-          title: 'Wer mehr verlieren würde wenn ihr es benennt',
-          previewText:
-              'Hier wird sichtbar, für wen Klarheit wirklich ein Risiko wäre — und wer vom Zwischenzustand stärker profitiert.',
-          premiumTargetKey: 'core_dynamic',
-        ),
-        RelationshipType.breakupEx => const LockedTeaserItem(
-          id: 'core_dynamic',
-          title: 'Ob du an der Person hängst — oder an dem was nie abgeschlossen wurde',
-          previewText:
-              'Hier trennt sich, ob die Bindung noch an der Person hängt oder an dem offenen Ende das in dir weiterläuft.',
-          premiumTargetKey: 'core_dynamic',
-        ),
-        RelationshipType.relationship => const LockedTeaserItem(
-          id: 'core_dynamic',
-          title: 'Welcher von euch sich mehr verändert hat',
-          previewText:
-              'Hier wird klarer, ob ihr euch gemeinsam verschoben habt oder ob einer von euch länger schon in einer anderen Beziehung lebt als der andere.',
-          premiumTargetKey: 'core_dynamic',
-        ),
-        _ => const LockedTeaserItem(
-          id: 'core_dynamic',
-          title: 'Was hier offen bleibt obwohl es wie Fortschritt wirkt',
-          previewText:
-              'Hier zeigt sich, ob die Situation wirklich Richtung aufbaut oder nur offen bleibt weil niemand sie klar führt.',
-          premiumTargetKey: 'core_dynamic',
-        ),
-      };
-    }
-
-    return switch (relationshipType) {
-      RelationshipType.crush => const LockedTeaserItem(
-        id: 'core_dynamic',
-        title: 'Whether the person treats you differently from others — or whether you are reading that in',
-        previewText:
-            'This shows whether the behavior toward you really stands out from the pattern — or whether hope is turning small differences into more than they are.',
-        premiumTargetKey: 'core_dynamic',
-      ),
-      RelationshipType.talkingStage => const LockedTeaserItem(
-        id: 'core_dynamic',
-        title: 'What actually remains when you stop doing anything for a week',
-        previewText:
-            'This shows whether this connection develops pull of its own without your effort — or simply goes quiet.',
-        premiumTargetKey: 'core_dynamic',
-      ),
-      RelationshipType.situationship => const LockedTeaserItem(
-        id: 'core_dynamic',
-        title: 'Who would lose more if you actually named this',
-        previewText:
-            'This reveals for whom clarity would really be a risk — and who benefits more from keeping it in-between.',
-        premiumTargetKey: 'core_dynamic',
-      ),
-      RelationshipType.breakupEx => const LockedTeaserItem(
-        id: 'core_dynamic',
-        title: 'Whether you are attached to the person — or to what never got finished',
-        previewText:
-            'This separates whether the bond still centers on the person or on the unfinished ending still running inside you.',
-        premiumTargetKey: 'core_dynamic',
-      ),
-      RelationshipType.relationship => const LockedTeaserItem(
-        id: 'core_dynamic',
-        title: 'Which of you has changed more',
-        previewText:
-            'This makes it clearer whether you shifted together or whether one of you has been living in a different relationship for longer than the other realizes.',
-        premiumTargetKey: 'core_dynamic',
-      ),
-      _ => const LockedTeaserItem(
-        id: 'core_dynamic',
-        title: 'What stays unresolved here even though it looks like progress',
-        previewText:
-            'This shows whether the situation is actually building direction or simply staying open because nobody is clearly leading it.',
-        premiumTargetKey: 'core_dynamic',
-      ),
-    };
   }
 
   LockedTeaserItem _relationshipSpecificItem({

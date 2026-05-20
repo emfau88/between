@@ -12,21 +12,26 @@ import 'crush_profile_bands.dart';
 import 'current_scan_draft.dart';
 import 'generator_version.dart';
 import 'insight_teaser_assembler.dart';
+import 'premium_sections/core_dynamic_generator.dart';
 import 'relationship_profile_bands.dart';
 import 'signal_profile.dart';
 import 'signal_profile_generator.dart';
 import 'situationship_profile_bands.dart';
 import 'talking_stage_profile_bands.dart';
+import 'text/app_language.dart';
 
 class CurrentScanDraftFactory {
   const CurrentScanDraftFactory({
     required SignalProfileGenerator signalProfileGenerator,
     required InsightTeaserAssembler insightTeaserAssembler,
+    required CoreDynamicGenerator coreDynamicGenerator,
   }) : _signalProfileGenerator = signalProfileGenerator,
-       _insightTeaserAssembler = insightTeaserAssembler;
+       _insightTeaserAssembler = insightTeaserAssembler,
+       _coreDynamicGenerator = coreDynamicGenerator;
 
   final SignalProfileGenerator _signalProfileGenerator;
   final InsightTeaserAssembler _insightTeaserAssembler;
+  final CoreDynamicGenerator _coreDynamicGenerator;
 
   CurrentScanDraft create({required ScanInput input, required Locale locale}) {
     final signalProfile = _applyRelationshipSignals(
@@ -47,12 +52,19 @@ class CurrentScanDraftFactory {
       input: input,
       profile: signalProfile,
     );
+    final language = appLanguageFromLocale(locale);
+    final coreDynamic = _coreDynamicGenerator.generate(
+      input: input,
+      profile: signalProfile,
+      language: language,
+    );
 
     return CurrentScanDraft(
       input: input,
       signalProfile: signalProfile,
       insightTeaser: insightTeaser,
       generatorVersion: insightGeneratorVersion,
+      coreDynamic: coreDynamic,
     );
   }
 

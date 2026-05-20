@@ -7,6 +7,7 @@ import 'package:love_insight_scanner/features/results/domain/current_scan_draft_
 import 'package:love_insight_scanner/features/results/domain/generator_version.dart';
 import 'package:love_insight_scanner/features/results/domain/insight_teaser_assembler.dart';
 import 'package:love_insight_scanner/features/results/domain/locked_teaser_items_generator.dart';
+import 'package:love_insight_scanner/features/results/domain/premium_sections/core_dynamic_generator.dart';
 import 'package:love_insight_scanner/features/results/domain/signal_profile_generator.dart';
 import 'package:love_insight_scanner/features/results/domain/signal_profile_guardrails.dart';
 import 'package:love_insight_scanner/features/results/domain/teaser_line_generators.dart';
@@ -16,15 +17,16 @@ import 'package:love_insight_scanner/features/scanner/domain/scan_input.dart';
 import 'package:love_insight_scanner/features/scanner/domain/scan_seed_deriver.dart';
 
 void main() {
-  const factory = CurrentScanDraftFactory(
-    signalProfileGenerator: SignalProfileGenerator(
+  final factory = CurrentScanDraftFactory(
+    signalProfileGenerator: const SignalProfileGenerator(
       seedDeriver: ScanSeedDeriver(SeedBuilder()),
       guardrails: SignalProfileGuardrails(),
     ),
-    insightTeaserAssembler: InsightTeaserAssembler(
+    insightTeaserAssembler: const InsightTeaserAssembler(
       TeaserLineGenerators(),
       LockedTeaserItemsGenerator(),
     ),
+    coreDynamicGenerator: const CoreDynamicGenerator(),
   );
 
   test('crush input maps into crush profile bands', () {

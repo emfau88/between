@@ -60,6 +60,7 @@ final currentScanDraftFactoryProvider = Provider<CurrentScanDraftFactory>((
   return CurrentScanDraftFactory(
     signalProfileGenerator: ref.read(signalProfileGeneratorProvider),
     insightTeaserAssembler: ref.read(insightTeaserAssemblerProvider),
+    coreDynamicGenerator: ref.read(coreDynamicGeneratorProvider),
   );
 });
 

@@ -27,15 +27,16 @@ import 'package:love_insight_scanner/features/scanner/domain/situationship_enums
 import 'package:love_insight_scanner/features/scanner/domain/talking_stage_enums.dart';
 
 void main() {
-  const draftFactory = CurrentScanDraftFactory(
-    signalProfileGenerator: SignalProfileGenerator(
+  final draftFactory = CurrentScanDraftFactory(
+    signalProfileGenerator: const SignalProfileGenerator(
       seedDeriver: ScanSeedDeriver(SeedBuilder()),
       guardrails: SignalProfileGuardrails(),
     ),
-    insightTeaserAssembler: InsightTeaserAssembler(
+    insightTeaserAssembler: const InsightTeaserAssembler(
       TeaserLineGenerators(),
       LockedTeaserItemsGenerator(),
     ),
+    coreDynamicGenerator: const CoreDynamicGenerator(),
   );
 
   const premiumAssembler = PremiumInsightReportAssembler(
