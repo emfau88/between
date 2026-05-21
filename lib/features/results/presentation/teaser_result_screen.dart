@@ -170,201 +170,247 @@ class _HeroSection extends StatelessWidget {
   final String personAName;
   final String personBName;
 
-  static int _compatibilityScore(SignalProfile p) {
-    // weighted: positive signals up, friction signals down
-    final positive = (p.attraction * 1.4 +
-            p.emotionalAlignment * 1.2 +
-            p.futurePull * 1.1) /
-        3.7;
-    final friction = (p.tension * 0.7 + p.trustFriction * 0.8 + p.imbalance * 0.6) / 2.1;
-    return ((positive * 0.65 + (100 - friction) * 0.35)).round().clamp(0, 100);
-  }
+  static int _attractionScore(SignalProfile p) =>
+      ((p.attraction * 1.4 + p.emotionalAlignment * 1.2 + p.futurePull * 1.1) / 3.7)
+          .round()
+          .clamp(0, 100);
 
-  // dominant color based on profile — attraction/future = purple, tension = warm red
-  static Color _glowColor(SignalProfile p) {
-    final warmScore = (p.tension + p.imbalance) / 2;
-    final coolScore = (p.attraction + p.futurePull) / 2;
-    if (warmScore > 65 && warmScore > coolScore) {
-      return const Color(0xFFE05A7A); // warm rose
-    }
-    return AppColors.primaryAccent; // default purple
-  }
+  static int _frictionScore(SignalProfile p) =>
+      ((p.tension * 1.3 + p.trustFriction * 1.1 + p.imbalance * 1.2) / 3.6)
+          .round()
+          .clamp(0, 100);
 
   @override
   Widget build(BuildContext context) {
-    final score = _compatibilityScore(profile);
-    final glow = _glowColor(profile);
+    final attraction = _attractionScore(profile);
+    final friction = _frictionScore(profile);
     final isGerman = Localizations.localeOf(context).languageCode == 'de';
     final screenW = MediaQuery.of(context).size.width;
 
     return SizedBox(
       width: screenW,
-      child: Stack(
-        alignment: Alignment.center,
+      child: Column(
         children: [
-          // ambient glow behind chart
-          Positioned(
-            top: 60,
-            child: _GlowOrb(color: glow, size: screenW * 0.75),
-          ),
-          Column(
+          const SizedBox(height: 80),
+          // Names row
+          Row(
+            mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              const SizedBox(height: 80), // space for back button
-              // Names row
-              Row(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  Text(
-                    personAName,
-                    style: Theme.of(context).textTheme.titleLarge?.copyWith(
-                      color: AppColors.textPrimary,
-                      fontWeight: FontWeight.w600,
-                      letterSpacing: 0.3,
-                    ),
-                  ),
-                  Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: 10),
-                    child: Text(
-                      '×',
-                      style: Theme.of(context).textTheme.titleLarge?.copyWith(
-                        color: AppColors.textMuted,
-                        fontWeight: FontWeight.w300,
-                      ),
-                    ),
-                  ),
-                  Text(
-                    personBName,
-                    style: Theme.of(context).textTheme.titleLarge?.copyWith(
-                      color: AppColors.textPrimary,
-                      fontWeight: FontWeight.w600,
-                      letterSpacing: 0.3,
-                    ),
-                  ),
-                ],
-              ),
-              const SizedBox(height: 20),
-              // Big score
-              _AnimatedScore(score: score, glowColor: glow),
               Text(
-                isGerman ? 'Kompatibilität' : 'Compatibility',
-                style: Theme.of(context).textTheme.labelMedium?.copyWith(
-                  color: AppColors.textMuted,
-                  letterSpacing: 1.5,
+                personAName,
+                style: Theme.of(context).textTheme.titleLarge?.copyWith(
+                  color: AppColors.textPrimary,
+                  fontWeight: FontWeight.w600,
+                  letterSpacing: 0.3,
                 ),
               ),
-              const SizedBox(height: 28),
-              // Radar chart — full width, no card border
               Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 16),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Padding(
-                      padding: const EdgeInsets.only(left: 4, bottom: 10),
-                      child: Text(
-                        isGerman
-                            ? 'Signal-Profil'
-                            : 'Signal Profile',
-                        style: Theme.of(context).textTheme.labelLarge?.copyWith(
-                          color: AppColors.secondaryAccent,
-                        ),
-                      ),
-                    ),
-                    SignalRadarChart(profile: profile),
-                  ],
+                padding: const EdgeInsets.symmetric(horizontal: 10),
+                child: Text(
+                  '×',
+                  style: Theme.of(context).textTheme.titleLarge?.copyWith(
+                    color: AppColors.textMuted,
+                    fontWeight: FontWeight.w300,
+                  ),
                 ),
               ),
-              const SizedBox(height: 28),
+              Text(
+                personBName,
+                style: Theme.of(context).textTheme.titleLarge?.copyWith(
+                  color: AppColors.textPrimary,
+                  fontWeight: FontWeight.w600,
+                  letterSpacing: 0.3,
+                ),
+              ),
             ],
           ),
+          const SizedBox(height: 24),
+          // Dual score rings
+          _DualScoreHero(
+            attractionScore: attraction,
+            frictionScore: friction,
+            isGerman: isGerman,
+          ),
+          const SizedBox(height: 32),
+          // Radar chart
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 16),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Padding(
+                  padding: const EdgeInsets.only(left: 4, bottom: 10),
+                  child: Text(
+                    isGerman ? 'Signal-Profil' : 'Signal Profile',
+                    style: Theme.of(context).textTheme.labelLarge?.copyWith(
+                      color: AppColors.secondaryAccent,
+                    ),
+                  ),
+                ),
+                SignalRadarChart(profile: profile),
+              ],
+            ),
+          ),
+          const SizedBox(height: 28),
         ],
       ),
     );
   }
 }
 
-// ─── Animated Score ──────────────────────────────────────────────────────────
+// ─── Dual Score Hero ─────────────────────────────────────────────────────────
 
-class _AnimatedScore extends StatefulWidget {
-  const _AnimatedScore({required this.score, required this.glowColor});
-  final int score;
-  final Color glowColor;
+class _DualScoreHero extends StatefulWidget {
+  const _DualScoreHero({
+    required this.attractionScore,
+    required this.frictionScore,
+    required this.isGerman,
+  });
+  final int attractionScore;
+  final int frictionScore;
+  final bool isGerman;
 
   @override
-  State<_AnimatedScore> createState() => _AnimatedScoreState();
+  State<_DualScoreHero> createState() => _DualScoreHeroState();
 }
 
-class _AnimatedScoreState extends State<_AnimatedScore>
-    with SingleTickerProviderStateMixin {
-  late final AnimationController _ctrl;
-  late final Animation<double> _anim;
+class _DualScoreHeroState extends State<_DualScoreHero>
+    with TickerProviderStateMixin {
+  late final AnimationController _ctrlA;
+  late final AnimationController _ctrlF;
+  late final Animation<double> _animA;
+  late final Animation<double> _animF;
 
   @override
   void initState() {
     super.initState();
-    _ctrl = AnimationController(
+    _ctrlA = AnimationController(
       vsync: this,
-      duration: const Duration(milliseconds: 1400),
+      duration: const Duration(milliseconds: 1800),
     );
-    _anim = CurvedAnimation(parent: _ctrl, curve: Curves.easeOutCubic);
-    _ctrl.forward();
+    _ctrlF = AnimationController(
+      vsync: this,
+      duration: const Duration(milliseconds: 1800),
+    );
+    _animA = CurvedAnimation(parent: _ctrlA, curve: Curves.easeOutCubic);
+    _animF = CurvedAnimation(parent: _ctrlF, curve: Curves.easeOutCubic);
+
+    _ctrlA.forward().whenComplete(() {
+      Future.delayed(const Duration(milliseconds: 500), () {
+        if (mounted) _ctrlF.forward();
+      });
+    });
   }
 
   @override
   void dispose() {
-    _ctrl.dispose();
+    _ctrlA.dispose();
+    _ctrlF.dispose();
     super.dispose();
   }
 
   @override
   Widget build(BuildContext context) {
+    final labelA = widget.isGerman ? 'Anziehung' : 'Attraction';
+    final labelF = widget.isGerman ? 'Reibung' : 'Friction';
+
+    return Row(
+      mainAxisAlignment: MainAxisAlignment.center,
+      children: [
+        _ScoreRing(
+          animation: _animA,
+          score: widget.attractionScore,
+          label: labelA,
+          color: AppColors.primaryAccent,
+          isFriction: false,
+        ),
+        const SizedBox(width: 32),
+        _ScoreRing(
+          animation: _animF,
+          score: widget.frictionScore,
+          label: labelF,
+          color: const Color(0xFFE8A045),
+          isFriction: true,
+        ),
+      ],
+    );
+  }
+}
+
+class _ScoreRing extends StatelessWidget {
+  const _ScoreRing({
+    required this.animation,
+    required this.score,
+    required this.label,
+    required this.color,
+    required this.isFriction,
+  });
+  final Animation<double> animation;
+  final int score;
+  final String label;
+  final Color color;
+  final bool isFriction;
+
+  @override
+  Widget build(BuildContext context) {
     return AnimatedBuilder(
-      animation: _anim,
+      animation: animation,
       builder: (context, _) {
-        final displayed = (_anim.value * widget.score).round();
-        return Stack(
-          alignment: Alignment.center,
+        final displayed = (animation.value * score).round();
+        return Column(
           children: [
-            // soft glow ring
-            Container(
-              width: 136,
-              height: 136,
-              decoration: BoxDecoration(
-                shape: BoxShape.circle,
-                boxShadow: [
-                  BoxShadow(
-                    color: widget.glowColor.withValues(alpha: 0.22 * _anim.value),
-                    blurRadius: 48,
-                    spreadRadius: 8,
+            SizedBox(
+              width: 120,
+              height: 120,
+              child: Stack(
+                alignment: Alignment.center,
+                children: [
+                  CustomPaint(
+                    size: const Size(120, 120),
+                    painter: _ArcPainter(
+                      progress: animation.value,
+                      score: score,
+                      color: color,
+                    ),
+                  ),
+                  Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Text(
+                        '$displayed',
+                        style: Theme.of(context).textTheme.headlineMedium?.copyWith(
+                          color: AppColors.textPrimary,
+                          fontWeight: FontWeight.w700,
+                          height: 1,
+                        ),
+                      ),
+                      Text(
+                        '/ 100',
+                        style: Theme.of(context).textTheme.labelSmall?.copyWith(
+                          color: AppColors.textMuted,
+                          letterSpacing: 0.8,
+                        ),
+                      ),
+                    ],
                   ),
                 ],
               ),
             ),
-            // arc painter
-            CustomPaint(
-              size: const Size(128, 128),
-              painter: _ArcPainter(
-                progress: _anim.value,
-                score: widget.score,
-                color: widget.glowColor,
-              ),
-            ),
-            Column(
+            const SizedBox(height: 8),
+            Row(
               mainAxisSize: MainAxisSize.min,
               children: [
-                Text(
-                  '$displayed',
-                  style: Theme.of(context).textTheme.displayMedium?.copyWith(
-                    color: AppColors.textPrimary,
-                    fontWeight: FontWeight.w700,
-                    height: 1,
+                if (isFriction)
+                  Padding(
+                    padding: const EdgeInsets.only(right: 4),
+                    child: Icon(Icons.arrow_downward_rounded, size: 11, color: color),
                   ),
-                ),
                 Text(
-                  '/ 100',
+                  label,
                   style: Theme.of(context).textTheme.labelSmall?.copyWith(
-                    color: AppColors.textMuted,
-                    letterSpacing: 1,
+                    color: color.withValues(alpha: 0.85),
+                    letterSpacing: 1.2,
+                    fontSize: 10,
                   ),
                 ),
               ],
@@ -388,70 +434,60 @@ class _ArcPainter extends CustomPainter {
 
   @override
   void paint(Canvas canvas, Size size) {
+    // clip strictly to canvas bounds so blur never bleeds outside
+    canvas.clipRect(Offset.zero & size);
+
     final center = Offset(size.width / 2, size.height / 2);
-    final radius = size.width / 2 - 6;
+    final radius = size.width / 2 - 10;
     const startAngle = -math.pi / 2;
 
-    // track
+    // track ring
     canvas.drawArc(
       Rect.fromCircle(center: center, radius: radius),
       0,
       2 * math.pi,
       false,
       Paint()
-        ..color = AppColors.cardBorder
+        ..color = AppColors.cardBorder.withValues(alpha: 0.4)
         ..style = PaintingStyle.stroke
-        ..strokeWidth = 4
+        ..strokeWidth = 5
         ..strokeCap = StrokeCap.round,
     );
 
-    // filled arc
     final sweepAngle = 2 * math.pi * (score / 100) * progress;
-    if (sweepAngle > 0) {
-      canvas.drawArc(
-        Rect.fromCircle(center: center, radius: radius),
-        startAngle,
-        sweepAngle,
-        false,
-        Paint()
-          ..color = color
-          ..style = PaintingStyle.stroke
-          ..strokeWidth = 5
-          ..strokeCap = StrokeCap.round,
-      );
-    }
+    if (sweepAngle <= 0) return;
+
+    // glow layer — contained within clipRect
+    canvas.drawArc(
+      Rect.fromCircle(center: center, radius: radius),
+      startAngle,
+      sweepAngle,
+      false,
+      Paint()
+        ..color = color.withValues(alpha: 0.30 * progress)
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 18
+        ..strokeCap = StrokeCap.round
+        ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 5),
+    );
+
+    // solid arc on top
+    canvas.drawArc(
+      Rect.fromCircle(center: center, radius: radius),
+      startAngle,
+      sweepAngle,
+      false,
+      Paint()
+        ..color = color
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 6
+        ..strokeCap = StrokeCap.round,
+    );
   }
 
   @override
   bool shouldRepaint(_ArcPainter old) =>
-      old.progress != progress || old.score != score;
-}
-
-// ─── Glow Orb ────────────────────────────────────────────────────────────────
-
-class _GlowOrb extends StatelessWidget {
-  const _GlowOrb({required this.color, required this.size});
-  final Color color;
-  final double size;
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      width: size,
-      height: size,
-      decoration: BoxDecoration(
-        shape: BoxShape.circle,
-        gradient: RadialGradient(
-          colors: [
-            color.withValues(alpha: 0.10),
-            color.withValues(alpha: 0.03),
-            Colors.transparent,
-          ],
-          stops: const [0.0, 0.5, 1.0],
-        ),
-      ),
-    );
-  }
+      old.progress != progress || old.score != score || old.color != color;
 }
 
 // ─── Free Dynamic Card ───────────────────────────────────────────────────────

@@ -59,19 +59,17 @@ class AppBackgroundPainter extends CustomPainter {
     required double radius,
   }) {
     final rect = Rect.fromCircle(center: center, radius: radius);
-    canvas.drawRect(
-      rect,
-      Paint()
-        ..shader = RadialGradient(
-          center: Alignment(
-            ((center.dx / size.width) * 2) - 1,
-            ((center.dy / size.height) * 2) - 1,
-          ),
-          radius: radius / size.shortestSide,
-          colors: [color, color.withValues(alpha: 0.0)],
-          stops: const [0.0, 1.0],
-        ).createShader(rect),
-    );
+    final paint = Paint()
+      ..shader = RadialGradient(
+        center: Alignment(
+          ((center.dx / size.width) * 2) - 1,
+          ((center.dy / size.height) * 2) - 1,
+        ),
+        radius: radius / size.shortestSide,
+        colors: [color, color.withValues(alpha: 0.0)],
+        stops: const [0.0, 1.0],
+      ).createShader(rect);
+    canvas.drawCircle(center, radius, paint);
   }
 
   @override

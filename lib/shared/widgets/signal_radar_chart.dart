@@ -319,7 +319,7 @@ class _AnimatedChip extends StatelessWidget {
     showDialog<void>(
       context: context,
       builder: (_) => AlertDialog(
-        backgroundColor: AppColors.cardBackground,
+        backgroundColor: const Color(0xFF1A1025),
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
         title: Text(
           title,
@@ -342,9 +342,18 @@ class _AnimatedChip extends StatelessWidget {
     );
   }
 
+  // indices 2 (Tension) and 5 (Imbalance) are friction signals
+  static bool _isFriction(int index) => index == 2 || index == 5;
+  static const _frictionColor = Color(0xFFE8A045);
+
   @override
   Widget build(BuildContext context) {
     final chipLabel = axis.label.replaceAll('\n', ' ');
+    final friction = _isFriction(axisIndex);
+    final accentColor = friction ? _frictionColor : AppColors.primaryAccent;
+    final borderColor = friction
+        ? _frictionColor.withValues(alpha: 0.35)
+        : AppColors.cardBorder;
 
     return AnimatedBuilder(
       animation: progress,
@@ -357,7 +366,7 @@ class _AnimatedChip extends StatelessWidget {
             decoration: BoxDecoration(
               color: AppColors.cardBackground,
               borderRadius: BorderRadius.circular(100),
-              border: Border.all(color: AppColors.cardBorder, width: 0.5),
+              border: Border.all(color: borderColor, width: 0.5),
             ),
             child: Row(
               mainAxisSize: MainAxisSize.min,
@@ -373,16 +382,16 @@ class _AnimatedChip extends StatelessWidget {
                 Text(
                   '$displayValue',
                   style: Theme.of(context).textTheme.labelSmall?.copyWith(
-                    color: AppColors.primaryAccent,
+                    color: accentColor,
                     fontSize: 11,
                     fontWeight: FontWeight.w700,
                   ),
                 ),
                 const SizedBox(width: 4),
                 Icon(
-                  Icons.info_outline,
+                  friction ? Icons.arrow_downward_rounded : Icons.info_outline,
                   size: 11,
-                  color: AppColors.textMuted.withValues(alpha: 0.6),
+                  color: accentColor.withValues(alpha: 0.7),
                 ),
               ],
             ),
