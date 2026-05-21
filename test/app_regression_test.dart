@@ -472,6 +472,10 @@ void main() {
       final draft = _factory.create(input: _crushInput, locale: _locale);
       await _pumpTeaserScreen(tester, draft: draft);
 
+      // scroll down so the lazy SliverList item is built
+      await tester.drag(find.byType(CustomScrollView), const Offset(0, -600));
+      await tester.pumpAndSettle();
+
       expect(find.text('Free insight'), findsOneWidget);
       expect(find.text(draft.coreDynamic!.title), findsOneWidget);
     });
@@ -481,14 +485,14 @@ void main() {
         tester,
         draft: _draftWithNames('Max', 'Anna', coreDynamic: null),
       );
-      expect(find.text('Free insight'), findsNothing);
-      expect(find.text('Kostenlos'), findsNothing);
+      expect(find.text('Free insight', skipOffstage: false), findsNothing);
+      expect(find.text('Kostenlos', skipOffstage: false), findsNothing);
     });
 
     testWidgets('shows tension and potential lines', (tester) async {
       await _pumpTeaserScreen(tester, draft: _draftWithNames('Max', 'Anna'));
-      expect(find.text('Tension line'), findsOneWidget);
-      expect(find.text('Potential line'), findsOneWidget);
+      expect(find.text('Tension line', skipOffstage: false), findsOneWidget);
+      expect(find.text('Potential line', skipOffstage: false), findsOneWidget);
     });
 
     testWidgets('shows empty state when draft is null', (tester) async {
@@ -502,14 +506,14 @@ void main() {
         draft: _draftWithNames('Max', 'Anna'),
         locale: _localeDe,
       );
-      expect(find.text('Signal-Profil'), findsOneWidget);
-      expect(find.text('Deine Dynamik auf einen Blick'), findsOneWidget);
+      expect(find.text('Signal-Profil', skipOffstage: false), findsOneWidget);
+      // subtitle label removed in hero layout — only the section title remains
     });
 
     testWidgets('english locale shows Signal Profile label', (tester) async {
       await _pumpTeaserScreen(tester, draft: _draftWithNames('Max', 'Anna'));
-      expect(find.text('Signal Profile'), findsOneWidget);
-      expect(find.text('Your dynamic at a glance'), findsOneWidget);
+      expect(find.text('Signal Profile', skipOffstage: false), findsOneWidget);
+      // subtitle label removed in hero layout — only the section title remains
     });
   });
 
