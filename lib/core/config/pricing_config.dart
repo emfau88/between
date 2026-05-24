@@ -11,7 +11,7 @@ const pricingPlans = [
     isHighlighted: true,
   ),
   StaticPricingPlan(
-    productId: 'single_unlock',
+    productId: 'singleunlock',
     title: 'Einzelner Report',
     titleEn: 'Single Report',
     subtitle: 'Einmalig freischalten',

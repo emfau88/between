@@ -46,10 +46,15 @@ class PlayBillingAdapter implements BillingAdapter {
             return null;
           }
 
+          // fall back to config title if store title looks like a raw ID
+          final storeTitle = product.title;
+          final titleIsRawId = storeTitle == plan.productId ||
+              storeTitle.isEmpty ||
+              storeTitle.contains('_');
           return BillingProduct(
             id: plan.productId,
-            title: product.title,
-            subtitle: product.description,
+            title: titleIsRawId ? plan.titleEn : storeTitle,
+            subtitle: product.description.isEmpty ? plan.subtitleEn : product.description,
             priceLabel: product.price,
             isSubscription: plan.isSubscription,
             isHighlighted: plan.isHighlighted,
