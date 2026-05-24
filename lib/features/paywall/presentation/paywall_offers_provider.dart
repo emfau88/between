@@ -24,5 +24,7 @@ final paywallOffersProvider = FutureProvider<List<PaywallOffer>>((ref) async {
 });
 
 final selectedPaywallOfferIdProvider = StateProvider.autoDispose<String?>((ref) {
-  return null;
+  // pre-select the first (highlighted) offer so the CTA button is immediately active
+  final offersAsync = ref.watch(paywallOffersProvider);
+  return offersAsync.valueOrNull?.firstOrNull?.id;
 });

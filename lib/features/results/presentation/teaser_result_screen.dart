@@ -278,32 +278,40 @@ class _DualScoreHeroState extends State<_DualScoreHero>
     with TickerProviderStateMixin {
   late final AnimationController _ctrlA;
   late final AnimationController _ctrlF;
+  // sequence controller: runs A (1800ms) + gap (500ms) + F (1800ms) = 4100ms total
+  late final AnimationController _ctrlSeq;
   late final Animation<double> _animA;
   late final Animation<double> _animF;
 
   @override
   void initState() {
     super.initState();
-    _ctrlA = AnimationController(
-      vsync: this,
-      duration: const Duration(milliseconds: 1800),
-    );
-    _ctrlF = AnimationController(
-      vsync: this,
-      duration: const Duration(milliseconds: 1800),
-    );
+    const aDuration = 1800;
+    const gap = 500;
+    const fDuration = 1800;
+    const total = aDuration + gap + fDuration;
+
+    _ctrlA = AnimationController(vsync: this, duration: const Duration(milliseconds: aDuration));
+    _ctrlF = AnimationController(vsync: this, duration: const Duration(milliseconds: fDuration));
+    _ctrlSeq = AnimationController(vsync: this, duration: const Duration(milliseconds: total));
+
     _animA = CurvedAnimation(parent: _ctrlA, curve: Curves.easeOutCubic);
     _animF = CurvedAnimation(parent: _ctrlF, curve: Curves.easeOutCubic);
 
-    _ctrlA.forward().whenComplete(() {
-      Future.delayed(const Duration(milliseconds: 500), () {
-        if (mounted) _ctrlF.forward();
-      });
+    // drive A directly; use seq controller status to start F after gap
+    _ctrlA.forward();
+    _ctrlSeq.forward();
+    _ctrlSeq.addListener(() {
+      final elapsed = _ctrlSeq.value * total;
+      if (elapsed >= aDuration + gap && _ctrlF.status == AnimationStatus.dismissed) {
+        _ctrlF.forward();
+      }
     });
   }
 
   @override
   void dispose() {
+    _ctrlSeq.dispose();
     _ctrlA.dispose();
     _ctrlF.dispose();
     super.dispose();
