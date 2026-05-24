@@ -1,5 +1,3 @@
-import 'dart:ui';
-
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -303,12 +301,10 @@ class _BlurredPreviewCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    // Erste ~70 Zeichen lesbar, Rest gebluurt
-    final visibleLength = previewText.length > 70 ? 70 : previewText.length;
-    final visiblePart = previewText.substring(0, visibleLength);
-    final hiddenPart = previewText.length > visibleLength
-        ? previewText.substring(visibleLength)
-        : '';
+    // Show full text, fade bottom half into background color
+    final displayText = previewText.length > 200
+        ? previewText.substring(0, 200)
+        : previewText;
 
     return Card(
       color: Colors.transparent,
@@ -321,91 +317,70 @@ class _BlurredPreviewCard extends StatelessWidget {
           width: 0.8,
         ),
       ),
-      child: ClipRRect(
-        borderRadius: BorderRadius.circular(20),
-        child: Padding(
-          padding: const EdgeInsets.all(20),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Row(
-                children: [
-                  Icon(
-                    Icons.lock_outline,
-                    size: 14,
+      child: Padding(
+        padding: const EdgeInsets.all(20),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(
+              children: [
+                Icon(Icons.lock_outline, size: 14, color: AppColors.secondaryAccent),
+                const SizedBox(width: 6),
+                Text(
+                  isDe ? 'Darunter liegt noch mehr' : 'There\'s more beneath this',
+                  style: Theme.of(context).textTheme.labelSmall?.copyWith(
                     color: AppColors.secondaryAccent,
+                    fontWeight: FontWeight.w600,
+                    letterSpacing: 0.3,
                   ),
-                  const SizedBox(width: 6),
-                  Text(
-                    isDe ? 'Darunter liegt noch mehr' : 'There\'s more beneath this',
-                    style: Theme.of(context).textTheme.labelSmall?.copyWith(
-                      color: AppColors.secondaryAccent,
-                      fontWeight: FontWeight.w600,
-                      letterSpacing: 0.3,
-                    ),
-                  ),
-                ],
-              ),
-              const SizedBox(height: 12),
-              Stack(
+                ),
+              ],
+            ),
+            const SizedBox(height: 12),
+            // Text with gradient fade overlay
+            SizedBox(
+              height: 88,
+              child: Stack(
                 children: [
-                  RichText(
-                    text: TextSpan(
-                      style: Theme.of(context).textTheme.bodyLarge?.copyWith(
-                        color: AppColors.textSecondary,
-                        height: 1.55,
-                      ),
-                      children: [
-                        TextSpan(text: visiblePart),
-                        if (hiddenPart.isNotEmpty)
-                          TextSpan(
-                            text: hiddenPart,
-                            style: const TextStyle(
-                              color: Colors.transparent,
-                            ),
-                          ),
-                      ],
+                  Text(
+                    displayText,
+                    style: Theme.of(context).textTheme.bodyLarge?.copyWith(
+                      color: AppColors.textSecondary,
+                      height: 1.55,
                     ),
                   ),
-                  if (hiddenPart.isNotEmpty)
-                    Positioned.fill(
-                      child: Align(
-                        alignment: Alignment.centerRight,
-                        child: ClipRect(
-                          child: BackdropFilter(
-                            filter: ImageFilter.blur(sigmaX: 6, sigmaY: 6),
-                            child: Container(
-                              decoration: BoxDecoration(
-                                gradient: LinearGradient(
-                                  begin: Alignment.centerLeft,
-                                  end: Alignment.centerRight,
-                                  colors: [
-                                    Colors.transparent,
-                                    AppColors.background.withValues(alpha: 0.5),
-                                    AppColors.background.withValues(alpha: 0.92),
-                                  ],
-                                  stops: const [0.0, 0.3, 1.0],
-                                ),
-                              ),
-                            ),
-                          ),
+                  // gradient from transparent (top) to background (bottom)
+                  Positioned.fill(
+                    child: Container(
+                      decoration: BoxDecoration(
+                        gradient: LinearGradient(
+                          begin: Alignment.topCenter,
+                          end: Alignment.bottomCenter,
+                          colors: [
+                            Colors.transparent,
+                            Colors.transparent,
+                            AppColors.background.withValues(alpha: 0.85),
+                            AppColors.background,
+                          ],
+                          stops: const [0.0, 0.35, 0.75, 1.0],
                         ),
                       ),
                     ),
+                  ),
                 ],
               ),
-              const SizedBox(height: 12),
-              Text(
-                isDe
-                    ? 'Schalte frei um den vollständigen Einblick zu lesen.'
-                    : 'Unlock to read the full insight.',
-                style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                  color: AppColors.primaryAccent,
-                  fontWeight: FontWeight.w500,
-                ),
+            ),
+            const SizedBox(height: 10),
+            Text(
+              isDe
+                  ? 'Schalte frei um den vollständigen Einblick zu lesen.'
+                  : 'Unlock to read the full insight.',
+              style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                color: AppColors.primaryAccent,
+                fontWeight: FontWeight.w500,
               ),
-            ],
-          ),
+            ),
+          ],
         ),
       ),
     );
