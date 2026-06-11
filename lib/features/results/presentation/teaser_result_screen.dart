@@ -191,7 +191,7 @@ class _HeroSection extends StatelessWidget {
       width: screenW,
       child: Column(
         children: [
-          const SizedBox(height: 80),
+          SizedBox(height: MediaQuery.of(context).padding.top + 16),
           // Names row
           Row(
             mainAxisAlignment: MainAxisAlignment.center,
@@ -231,7 +231,13 @@ class _HeroSection extends StatelessWidget {
             frictionScore: friction,
             isGerman: isGerman,
           ),
-          const SizedBox(height: 32),
+          const SizedBox(height: 20),
+          _ScoreSummaryLine(
+            attractionScore: attraction,
+            frictionScore: friction,
+            isGerman: isGerman,
+          ),
+          const SizedBox(height: 28),
           // Radar chart
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 16),
@@ -239,11 +245,22 @@ class _HeroSection extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Padding(
-                  padding: const EdgeInsets.only(left: 4, bottom: 10),
+                  padding: const EdgeInsets.only(left: 4, bottom: 4),
                   child: Text(
                     isGerman ? 'Signal-Profil' : 'Signal Profile',
                     style: Theme.of(context).textTheme.labelLarge?.copyWith(
                       color: AppColors.secondaryAccent,
+                    ),
+                  ),
+                ),
+                Padding(
+                  padding: const EdgeInsets.only(left: 4, bottom: 10),
+                  child: Text(
+                    isGerman
+                        ? 'Sechs Dimensionen dieser Verbindung auf einen Blick.'
+                        : 'Six dimensions of how this connection is working right now.',
+                    style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                      color: AppColors.textMuted,
                     ),
                   ),
                 ),
@@ -496,6 +513,52 @@ class _ArcPainter extends CustomPainter {
   @override
   bool shouldRepaint(_ArcPainter old) =>
       old.progress != progress || old.score != score || old.color != color;
+}
+
+// ─── Score Summary Line ──────────────────────────────────────────────────────
+
+class _ScoreSummaryLine extends StatelessWidget {
+  const _ScoreSummaryLine({
+    required this.attractionScore,
+    required this.frictionScore,
+    required this.isGerman,
+  });
+
+  final int attractionScore;
+  final int frictionScore;
+  final bool isGerman;
+
+  String _summaryText() {
+    if (attractionScore > frictionScore + 15) {
+      return isGerman
+          ? 'Die Anziehung überwiegt die Reibung.'
+          : 'The pull is stronger than the friction here.';
+    } else if (frictionScore > attractionScore + 15) {
+      return isGerman
+          ? 'Die Reibung überwiegt die Anziehung.'
+          : 'The friction is outpacing what\'s pulling you together.';
+    } else {
+      return isGerman
+          ? 'Anziehung und Reibung halten sich die Waage — das erzeugt die Spannung.'
+          : 'The pull and friction are closely matched — that\'s the tension.';
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 32),
+      child: Text(
+        _summaryText(),
+        textAlign: TextAlign.center,
+        style: Theme.of(context).textTheme.bodySmall?.copyWith(
+          color: AppColors.textMuted,
+          fontStyle: FontStyle.italic,
+          height: 1.5,
+        ),
+      ),
+    );
+  }
 }
 
 // ─── Free Dynamic Card ───────────────────────────────────────────────────────

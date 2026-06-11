@@ -16,21 +16,21 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get homeWelcomeTitle =>
-      'Start with the person you can\'t stop thinking about.';
+      'Get clarity on the person you can’t stop thinking about.';
 
   @override
   String get homeIntro =>
-      'Find out faster what is really happening between you.';
+      'Mixed signals, unanswered questions, someone you can’t read — this is where you get clarity.';
 
   @override
-  String get homePrimaryCardTitle => 'Start a new connection scan';
+  String get homePrimaryCardTitle => 'What’s really going on between you?';
 
   @override
   String get homePrimaryCardBody =>
       'Whether it’s a crush, dating, an ex, or a relationship — get a clearer read on what’s actually going on.';
 
   @override
-  String get homePrimaryCta => 'See what’s really going on';
+  String get homePrimaryCta => 'Start my clarity scan';
 
   @override
   String get homeSettingsCta => 'Open settings';
@@ -73,13 +73,20 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get scanScreenIntro =>
-      'Enter both of you and make it clearer what’s really going on.';
+      'Who is this about? Add both names and we’ll work out what’s happening.';
 
   @override
-  String get scanYourNameLabel => 'Your name';
+  String get scanYourNameLabel => 'Your name or nickname';
 
   @override
-  String get scanOtherPersonLabel => 'Other person';
+  String get scanOtherPersonLabel => 'Their name or initial';
+
+  @override
+  String get scanNameMicrocopy => 'Used only to personalize your reading.';
+
+  @override
+  String get scanBirthdayMicrocopy =>
+      'Optional. Adds depth to your reading if provided.';
 
   @override
   String get scanYourBirthdayLabel => 'Your birthday (optional)';
@@ -394,10 +401,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get resultsTensionCardTitle => 'This is where it gets difficult';
 
   @override
-  String get resultsPotentialCardTitle => 'What still pulls';
+  String get resultsPotentialCardTitle =>
+      'What\'s still pulling you toward this';
 
   @override
-  String get resultsLockedPreviewTitle => 'What you’re not seeing yet';
+  String get resultsLockedPreviewTitle =>
+      'What the reading still needs to tell you';
 
   @override
   String get resultsPreviewItemCoreDynamic =>
@@ -412,7 +421,26 @@ class AppLocalizationsEn extends AppLocalizations {
       'Timing, outlook, and practical guidance';
 
   @override
-  String get resultsUnlockCta => 'See the full picture';
+  String get resultsSignalProfileSubtitle =>
+      'Six dimensions of how this connection is working right now.';
+
+  @override
+  String get resultsInShortTitle => 'In short';
+
+  @override
+  String get resultsScoreSummaryPullStronger =>
+      'The pull is stronger than the friction here.';
+
+  @override
+  String get resultsScoreSummaryFrictionStronger =>
+      'The friction is outpacing what\'s pulling you together.';
+
+  @override
+  String get resultsScoreSummaryBalanced =>
+      'The pull and friction are closely matched — that\'s the tension.';
+
+  @override
+  String get resultsUnlockCta => 'Unlock my full reading';
 
   @override
   String get premiumReportTitle => 'What’s really behind this';
@@ -493,25 +521,25 @@ class AppLocalizationsEn extends AppLocalizations {
   String get relationshipTypeUndefined => 'Undefined';
 
   @override
-  String get concernTrust => 'I don\'t know if I can trust this';
+  String get concernTrust => 'Can I actually trust this person?';
 
   @override
-  String get concernMixedSignals => 'The signals keep changing';
+  String get concernMixedSignals => 'Why are the signals so mixed?';
 
   @override
-  String get concernFuturePotential => 'I need to know if this has a future';
+  String get concernFuturePotential => 'Does this actually have a future?';
 
   @override
-  String get concernCommitment => 'I want clarity on commitment';
+  String get concernCommitment => 'Why won\'t they commit?';
 
   @override
-  String get concernEmotionalDistance => 'Something feels emotionally off';
+  String get concernEmotionalDistance => 'Why does something feel off?';
 
   @override
-  String get concernReunion => 'I can\'t let go / I want another chance';
+  String get concernReunion => 'Why can\'t I let go?';
 
   @override
-  String get concernRedFlags => 'I\'m worried I\'m missing something';
+  String get concernRedFlags => 'Am I ignoring red flags?';
 
   @override
   String get concernGeneral => 'I just need clarity';

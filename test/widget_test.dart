@@ -59,7 +59,7 @@ void main() {
     );
     expect(find.text('Personalized connection scans'), findsOneWidget);
     expect(find.text('Continue'), findsOneWidget);
-    expect(find.text('See what’s really going on'), findsNothing);
+    expect(find.text('Start my clarity scan'), findsNothing);
   });
 
   testWidgets('disclaimer requires explicit acceptance before continuing', (
@@ -93,7 +93,7 @@ void main() {
     await tester.tap(find.text('Accept and continue'));
     await tester.pumpAndSettle();
 
-    expect(find.text('See what’s really going on'), findsOneWidget);
+    expect(find.text('Start my clarity scan'), findsOneWidget);
   });
 
   testWidgets('route guards block incomplete access to settings and home', (
@@ -120,7 +120,7 @@ void main() {
 
     router.go(AppRoute.home.path);
     await tester.pumpAndSettle();
-    expect(find.text('See what’s really going on'), findsOneWidget);
+    expect(find.text('Start my clarity scan'), findsOneWidget);
   });
 
   testWidgets('completed onboarding is stable on restart', (tester) async {
@@ -134,7 +134,7 @@ void main() {
       },
     );
 
-    expect(find.text('Schau, was hier wirklich passiert'), findsOneWidget);
+    expect(find.text('Jetzt Klarheit holen'), findsOneWidget);
     expect(
       find.text('Finde schneller heraus, woran du bei dieser Person wirklich bist.'),
       findsNothing,
@@ -153,8 +153,8 @@ void main() {
       },
     );
 
-    expect(find.text('Start a new connection scan'), findsOneWidget);
-    expect(find.text('See what’s really going on'), findsOneWidget);
+    expect(find.textContaining("really going on between you"), findsOneWidget);
+    expect(find.text('Start my clarity scan'), findsOneWidget);
     expect(find.text('No saved connections yet'), findsOneWidget);
   });
 
@@ -204,13 +204,13 @@ void main() {
       },
     );
 
-    await tester.ensureVisible(find.text('See what’s really going on'));
-    await tester.tap(find.text('See what’s really going on'));
+    await tester.ensureVisible(find.text('Start my clarity scan'));
+    await tester.tap(find.text('Start my clarity scan'));
     await tester.pumpAndSettle();
 
     expect(find.text('New scan'), findsWidgets);
-    expect(find.text('Your name'), findsOneWidget);
-    expect(find.text('Other person'), findsOneWidget);
+    expect(find.text('Your name or nickname'), findsOneWidget);
+    expect(find.text('Their name or initial'), findsOneWidget);
   });
 
   testWidgets('home renders loading state from recent history provider', (

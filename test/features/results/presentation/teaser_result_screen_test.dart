@@ -83,9 +83,9 @@ void main() {
     await tester.pumpAndSettle();
 
     await tester.ensureVisible(
-      find.widgetWithText(FilledButton, 'See the full picture').last,
+      find.widgetWithText(FilledButton, 'Unlock my full reading').last,
     );
-    await tester.tap(find.widgetWithText(FilledButton, 'See the full picture').last);
+    await tester.tap(find.widgetWithText(FilledButton, 'Unlock my full reading').last);
     await tester.pumpAndSettle();
 
     expect(analytics.events, contains(AnalyticsEvent.teaserUnlockTapped));
@@ -144,6 +144,8 @@ Future<void> _pumpTeaserResultScreen(
     ),
   );
 
+  await tester.pumpAndSettle();
+  await tester.fling(find.byType(CustomScrollView), const Offset(0, -2000), 3000);
   await tester.pumpAndSettle();
 }
 

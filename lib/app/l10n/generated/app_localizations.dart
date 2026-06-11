@@ -113,19 +113,19 @@ abstract class AppLocalizations {
   /// No description provided for @homeWelcomeTitle.
   ///
   /// In en, this message translates to:
-  /// **'Start with the person you can\'t stop thinking about.'**
+  /// **'Get clarity on the person you can’t stop thinking about.'**
   String get homeWelcomeTitle;
 
   /// No description provided for @homeIntro.
   ///
   /// In en, this message translates to:
-  /// **'Find out faster what is really happening between you.'**
+  /// **'Mixed signals, unanswered questions, someone you can’t read — this is where you get clarity.'**
   String get homeIntro;
 
   /// No description provided for @homePrimaryCardTitle.
   ///
   /// In en, this message translates to:
-  /// **'Start a new connection scan'**
+  /// **'What’s really going on between you?'**
   String get homePrimaryCardTitle;
 
   /// No description provided for @homePrimaryCardBody.
@@ -137,7 +137,7 @@ abstract class AppLocalizations {
   /// No description provided for @homePrimaryCta.
   ///
   /// In en, this message translates to:
-  /// **'See what’s really going on'**
+  /// **'Start my clarity scan'**
   String get homePrimaryCta;
 
   /// No description provided for @homeSettingsCta.
@@ -215,20 +215,32 @@ abstract class AppLocalizations {
   /// No description provided for @scanScreenIntro.
   ///
   /// In en, this message translates to:
-  /// **'Enter both of you and make it clearer what’s really going on.'**
+  /// **'Who is this about? Add both names and we’ll work out what’s happening.'**
   String get scanScreenIntro;
 
   /// No description provided for @scanYourNameLabel.
   ///
   /// In en, this message translates to:
-  /// **'Your name'**
+  /// **'Your name or nickname'**
   String get scanYourNameLabel;
 
   /// No description provided for @scanOtherPersonLabel.
   ///
   /// In en, this message translates to:
-  /// **'Other person'**
+  /// **'Their name or initial'**
   String get scanOtherPersonLabel;
+
+  /// No description provided for @scanNameMicrocopy.
+  ///
+  /// In en, this message translates to:
+  /// **'Used only to personalize your reading.'**
+  String get scanNameMicrocopy;
+
+  /// No description provided for @scanBirthdayMicrocopy.
+  ///
+  /// In en, this message translates to:
+  /// **'Optional. Adds depth to your reading if provided.'**
+  String get scanBirthdayMicrocopy;
 
   /// No description provided for @scanYourBirthdayLabel.
   ///
@@ -785,13 +797,13 @@ abstract class AppLocalizations {
   /// No description provided for @resultsPotentialCardTitle.
   ///
   /// In en, this message translates to:
-  /// **'What still pulls'**
+  /// **'What\'s still pulling you toward this'**
   String get resultsPotentialCardTitle;
 
   /// No description provided for @resultsLockedPreviewTitle.
   ///
   /// In en, this message translates to:
-  /// **'What you’re not seeing yet'**
+  /// **'What the reading still needs to tell you'**
   String get resultsLockedPreviewTitle;
 
   /// No description provided for @resultsPreviewItemCoreDynamic.
@@ -812,10 +824,40 @@ abstract class AppLocalizations {
   /// **'Timing, outlook, and practical guidance'**
   String get resultsPreviewItemTiming;
 
+  /// No description provided for @resultsSignalProfileSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Six dimensions of how this connection is working right now.'**
+  String get resultsSignalProfileSubtitle;
+
+  /// No description provided for @resultsInShortTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'In short'**
+  String get resultsInShortTitle;
+
+  /// No description provided for @resultsScoreSummaryPullStronger.
+  ///
+  /// In en, this message translates to:
+  /// **'The pull is stronger than the friction here.'**
+  String get resultsScoreSummaryPullStronger;
+
+  /// No description provided for @resultsScoreSummaryFrictionStronger.
+  ///
+  /// In en, this message translates to:
+  /// **'The friction is outpacing what\'s pulling you together.'**
+  String get resultsScoreSummaryFrictionStronger;
+
+  /// No description provided for @resultsScoreSummaryBalanced.
+  ///
+  /// In en, this message translates to:
+  /// **'The pull and friction are closely matched — that\'s the tension.'**
+  String get resultsScoreSummaryBalanced;
+
   /// No description provided for @resultsUnlockCta.
   ///
   /// In en, this message translates to:
-  /// **'See the full picture'**
+  /// **'Unlock my full reading'**
   String get resultsUnlockCta;
 
   /// No description provided for @premiumReportTitle.
@@ -965,43 +1007,43 @@ abstract class AppLocalizations {
   /// No description provided for @concernTrust.
   ///
   /// In en, this message translates to:
-  /// **'I don\'t know if I can trust this'**
+  /// **'Can I actually trust this person?'**
   String get concernTrust;
 
   /// No description provided for @concernMixedSignals.
   ///
   /// In en, this message translates to:
-  /// **'The signals keep changing'**
+  /// **'Why are the signals so mixed?'**
   String get concernMixedSignals;
 
   /// No description provided for @concernFuturePotential.
   ///
   /// In en, this message translates to:
-  /// **'I need to know if this has a future'**
+  /// **'Does this actually have a future?'**
   String get concernFuturePotential;
 
   /// No description provided for @concernCommitment.
   ///
   /// In en, this message translates to:
-  /// **'I want clarity on commitment'**
+  /// **'Why won\'t they commit?'**
   String get concernCommitment;
 
   /// No description provided for @concernEmotionalDistance.
   ///
   /// In en, this message translates to:
-  /// **'Something feels emotionally off'**
+  /// **'Why does something feel off?'**
   String get concernEmotionalDistance;
 
   /// No description provided for @concernReunion.
   ///
   /// In en, this message translates to:
-  /// **'I can\'t let go / I want another chance'**
+  /// **'Why can\'t I let go?'**
   String get concernReunion;
 
   /// No description provided for @concernRedFlags.
   ///
   /// In en, this message translates to:
-  /// **'I\'m worried I\'m missing something'**
+  /// **'Am I ignoring red flags?'**
   String get concernRedFlags;
 
   /// No description provided for @concernGeneral.

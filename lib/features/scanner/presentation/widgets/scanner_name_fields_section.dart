@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../../../app/l10n/app_localizations.dart';
 import '../../../../app/theme/app_colors.dart';
 
 class ScannerNameFieldsSection extends StatelessWidget {
@@ -55,6 +56,13 @@ class ScannerNameFieldsSection extends StatelessWidget {
               decoration: InputDecoration(
                 labelText: personBLabel,
                 errorText: personBErrorText,
+              ),
+            ),
+            const SizedBox(height: 12),
+            Text(
+              AppLocalizations.of(context)!.scanNameMicrocopy,
+              style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                color: AppColors.textMuted,
               ),
             ),
           ],

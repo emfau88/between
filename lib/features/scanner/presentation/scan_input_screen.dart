@@ -109,14 +109,14 @@ class _ScanInputScreenState extends ConsumerState<ScanInputScreen> {
               onPersonBChanged: controller.updatePersonBName,
             ),
             const SizedBox(height: 28),
-            CurrentConcernSelector(
-              value: input.currentConcern,
-              onChanged: controller.updateCurrentConcern,
-            ),
-            const SizedBox(height: 20),
             RelationshipTypeSelector(
               value: input.relationshipType,
               onChanged: controller.updateRelationshipType,
+            ),
+            const SizedBox(height: 20),
+            CurrentConcernSelector(
+              value: input.currentConcern,
+              onChanged: controller.updateCurrentConcern,
             ),
             if (input.relationshipType == RelationshipType.crush) ...[
               const SizedBox(height: 22),
@@ -260,6 +260,13 @@ class _ScanInputScreenState extends ConsumerState<ScanInputScreen> {
               ),
             ],
             const SizedBox(height: 28),
+            Text(
+              l10n.scanBirthdayMicrocopy,
+              style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                color: const Color(0xFF6B5A8A),
+              ),
+            ),
+            const SizedBox(height: 10),
             ScannerDateField(
               label: l10n.scanYourBirthdayLabel,
               localeName: Localizations.localeOf(context).toLanguageTag(),

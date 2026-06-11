@@ -71,7 +71,7 @@ void main() {
     expect(find.text('Unlock this reading'), findsOneWidget);
     expect(find.text('Unlimited readings'), findsWidgets);
     expect(find.text('Empfohlen'), findsOneWidget);
-    expect(find.text('Kaufe wiederherstellen'), findsOneWidget);
+    expect(find.text('Käufe wiederherstellen'), findsOneWidget);
   });
 }
 

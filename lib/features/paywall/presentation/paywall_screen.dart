@@ -124,6 +124,9 @@ class _PaywallScreenState extends ConsumerState<PaywallScreen> {
           recommendedLabel: offer.isHighlighted
               ? (isDe ? 'Empfohlen' : 'Recommended')
               : null,
+          billingPeriodLabel: offer.kind == PaywallOfferKind.subscription
+              ? (isDe ? 'Monatlich kündbar' : 'Cancel anytime')
+              : null,
           onTap: () =>
               ref.read(selectedPaywallOfferIdProvider.notifier).state = offer.id,
         ),
@@ -278,8 +281,8 @@ class _PaywallHeroSection extends StatelessWidget {
         const SizedBox(height: 12),
         Text(
           isDe
-              ? 'Dein vollständiger Report wartet — 7 Sektionen, direkt auf deine Situation.'
-              : 'Your full report is waiting — 7 sections, mapped directly to your situation.',
+              ? 'Alles, was der Teaser dir nicht sagen konnte — in 7 Abschnitten für genau deine Situation.'
+              : 'Everything the teaser couldn\'t tell you — in 7 sections built around your exact situation.',
           style: Theme.of(context).textTheme.bodyLarge?.copyWith(
             color: AppColors.textSecondary,
             height: 1.5,

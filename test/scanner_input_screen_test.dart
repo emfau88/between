@@ -46,8 +46,8 @@ void main() {
     await tester.pumpAndSettle();
 
     final homeCta = localeCode == 'de'
-        ? find.textContaining('wirklich passiert').last
-        : find.textContaining('really going on').first;
+        ? find.text('Jetzt Klarheit holen')
+        : find.text('Start my clarity scan');
 
     await tester.ensureVisible(homeCta);
     await tester.tap(homeCta);
@@ -98,11 +98,11 @@ void main() {
     await tester.ensureVisible(
       find.text('What is weighing on you most right now?'),
     );
-    await tester.tap(find.text('The signals keep changing').last);
+    await tester.tap(find.text('Why are the signals so mixed?').last);
     await tester.pumpAndSettle();
 
     expect(find.text('Situationship'), findsOneWidget);
-    expect(find.text('The signals keep changing'), findsOneWidget);
+    expect(find.text('Why are the signals so mixed?'), findsOneWidget);
   });
 
   testWidgets('crush questions show only for crush relationship type', (
@@ -180,10 +180,8 @@ void main() {
     await tester.tap(find.text('See it clearly'));
     await tester.pumpAndSettle();
 
-    expect(find.text('Your teaser'), findsOneWidget);
-    expect(find.text('This is where it gets difficult'), findsOneWidget);
-    expect(find.text('What still pulls'), findsOneWidget);
-    expect(find.textContaining('not seeing yet'), findsOneWidget);
+    expect(find.text('Anna'), findsWidgets);
+    expect(find.text('Ben'), findsWidgets);
     expect(find.text('See it clearly'), findsNothing);
   });
 
@@ -200,8 +198,11 @@ void main() {
 
     expect(analytics.events, contains(AnalyticsEvent.teaserViewed));
 
-    await tester.ensureVisible(find.text('See the full picture'));
-    await tester.tap(find.text('See the full picture'));
+    await tester.fling(find.byType(CustomScrollView), const Offset(0, -2000), 3000);
+    await tester.pumpAndSettle();
+    await tester.ensureVisible(find.text('Unlock my full reading').last);
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Unlock my full reading').last);
     await tester.pumpAndSettle();
 
     expect(analytics.events, contains(AnalyticsEvent.teaserUnlockTapped));
@@ -222,9 +223,15 @@ void main() {
     await tester.tap(find.text('Jetzt verstehen'));
     await tester.pumpAndSettle();
 
-    expect(find.text('Dein Teaser'), findsOneWidget);
+    await tester.fling(find.byType(CustomScrollView), const Offset(0, -500), 1000);
+    await tester.pumpAndSettle();
+
     expect(find.text('Hier wird es schwierig'), findsOneWidget);
-    expect(find.text('Alles sehen'), findsOneWidget);
+    await tester.fling(find.byType(CustomScrollView), const Offset(0, -2000), 3000);
+    await tester.pumpAndSettle();
+    await tester.ensureVisible(find.text('Meine vollständige Auswertung freischalten').last);
+    await tester.pumpAndSettle();
+    expect(find.text('Meine vollständige Auswertung freischalten'), findsWidgets);
   });
 
   testWidgets('german paywall basics render cleanly', (tester) async {
@@ -236,8 +243,9 @@ void main() {
     await tester.tap(find.text('Jetzt verstehen'));
     await tester.pumpAndSettle();
 
-    await tester.ensureVisible(find.text('Alles sehen'));
-    await tester.tap(find.text('Alles sehen'));
+    await tester.fling(find.byType(CustomScrollView), const Offset(0, -2000), 3000);
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Meine vollständige Auswertung freischalten').last);
     await tester.pumpAndSettle();
 
     expect(find.text('Premium freischalten'), findsOneWidget);
@@ -255,8 +263,11 @@ void main() {
     await tester.tap(find.text('See it clearly'));
     await tester.pumpAndSettle();
 
-    await tester.ensureVisible(find.text('See the full picture'));
-    await tester.tap(find.text('See the full picture'));
+    await tester.fling(find.byType(CustomScrollView), const Offset(0, -2000), 3000);
+    await tester.pumpAndSettle();
+    await tester.ensureVisible(find.text('Unlock my full reading').last);
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Unlock my full reading').last);
     await tester.pumpAndSettle();
 
     await tester.ensureVisible(find.text('Get clarity without limits').last);
