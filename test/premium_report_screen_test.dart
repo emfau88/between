@@ -40,7 +40,7 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('What’s really behind this'), findsOneWidget);
-    expect(find.text('Anna x Ben'), findsOneWidget);
+    expect(find.text('Anna × Ben'), findsOneWidget);
     expect(find.text('Core dynamic'), findsOneWidget);
     expect(find.text('Guidance'), findsWidgets);
     expect(find.text('Summary'), findsOneWidget);
