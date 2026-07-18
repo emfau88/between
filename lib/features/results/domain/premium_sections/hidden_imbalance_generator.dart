@@ -21,11 +21,13 @@ class HiddenImbalanceGenerator {
   }) {
     final pattern = _detector.detect(input: input, profile: profile);
     final templates = DeterministicTemplateLibrary.imbalance(pattern, language);
-    final variant = profile.imbalanceBand.index >= SignalScoreBand.active.index ? 0 : 1;
 
     return PremiumInsightSection(
       title: language == AppLanguage.de ? 'Verdeckte Schieflage' : 'Hidden imbalance',
-      body: softenStatement(templates[variant.clamp(0, templates.length - 1)], language),
+      body: softenStatement(
+        templates[bandVariantIndex(profile.imbalanceBand, templates.length)],
+        language,
+      ),
     );
   }
 }

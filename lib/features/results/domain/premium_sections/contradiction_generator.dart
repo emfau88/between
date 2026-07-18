@@ -20,7 +20,9 @@ class ContradictionGenerator {
   }) {
     final pattern = _detector.detect(input: input, profile: profile);
     final templates = DeterministicTemplateLibrary.contradiction(pattern, language);
-    final variant = profile.imbalanceBand.index >= SignalScoreBand.active.index ? 0 : 1;
-    return softenStatement(templates[variant.clamp(0, templates.length - 1)], language);
+    return softenStatement(
+      templates[bandVariantIndex(profile.imbalanceBand, templates.length)],
+      language,
+    );
   }
 }

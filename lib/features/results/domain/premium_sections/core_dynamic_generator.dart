@@ -21,11 +21,13 @@ class CoreDynamicGenerator {
   }) {
     final pattern = _detector.detect(input: input, profile: profile);
     final templates = DeterministicTemplateLibrary.coreDynamic(pattern, language);
-    final variant = profile.tensionBand.index >= SignalScoreBand.active.index ? 0 : 1;
 
     return PremiumInsightSection(
       title: language == AppLanguage.de ? 'Kerndynamik' : 'Core dynamic',
-      body: softenStatement(templates[variant.clamp(0, templates.length - 1)], language),
+      body: softenStatement(
+        templates[bandVariantIndex(profile.tensionBand, templates.length)],
+        language,
+      ),
     );
   }
 }

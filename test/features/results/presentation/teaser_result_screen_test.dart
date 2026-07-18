@@ -12,6 +12,7 @@ import 'package:love_insight_scanner/features/results/domain/insight_teaser.dart
 import 'package:love_insight_scanner/features/results/domain/locked_teaser_item.dart';
 import 'package:love_insight_scanner/features/results/domain/signal_profile.dart';
 import 'package:love_insight_scanner/features/results/presentation/current_scan_draft_provider.dart';
+import 'package:love_insight_scanner/features/results/presentation/pending_analysis_intro_provider.dart';
 import 'package:love_insight_scanner/features/results/presentation/teaser_result_screen.dart';
 import 'package:love_insight_scanner/features/scanner/domain/scan_input.dart';
 
@@ -90,6 +91,55 @@ void main() {
 
     expect(analytics.events, contains(AnalyticsEvent.teaserUnlockTapped));
     expect(find.text('Paywall destination'), findsOneWidget);
+  });
+
+  testWidgets('fresh scan shows analysis intro, then reveals the result', (
+    tester,
+  ) async {
+    final container = ProviderContainer(
+      overrides: [
+        currentScanDraftProvider.overrideWith(
+          () => TestCurrentScanDraftController(
+            _draftWithLockedItems([_item('one', 'First locked read', 'P')]),
+          ),
+        ),
+        analyticsServiceProvider.overrideWithValue(TestAnalyticsService()),
+      ],
+    );
+    addTearDown(container.dispose);
+    container.read(pendingAnalysisIntroProvider.notifier).state = true;
+
+    await tester.pumpWidget(
+      UncontrolledProviderScope(
+        container: container,
+        child: MaterialApp(
+          supportedLocales: AppLocalizations.supportedLocales,
+          localizationsDelegates: const [
+            AppLocalizations.delegate,
+            GlobalMaterialLocalizations.delegate,
+            GlobalCupertinoLocalizations.delegate,
+            GlobalWidgetsLocalizations.delegate,
+          ],
+          home: const TeaserResultScreen(),
+        ),
+      ),
+    );
+    await tester.pump(const Duration(milliseconds: 300));
+
+    expect(find.text('Reading the signals…'), findsOneWidget);
+    expect(find.byType(CustomScrollView), findsNothing);
+
+    await tester.pumpAndSettle();
+
+    expect(find.byType(CustomScrollView), findsOneWidget);
+    await tester.fling(
+      find.byType(CustomScrollView),
+      const Offset(0, -2000),
+      3000,
+    );
+    await tester.pumpAndSettle();
+    expect(find.text('Tension line'), findsOneWidget);
+    expect(container.read(pendingAnalysisIntroProvider), isFalse);
   });
 }
 

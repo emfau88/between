@@ -9,11 +9,13 @@ class RecentHistoryPreviewCard extends StatelessWidget {
     required this.item,
     required this.unlockedLabel,
     required this.lockedLabel,
+    this.onTap,
   });
 
   final RecentHistoryPreviewItem item;
   final String unlockedLabel;
   final String lockedLabel;
+  final VoidCallback? onTap;
 
   @override
   Widget build(BuildContext context) {
@@ -25,27 +27,32 @@ class RecentHistoryPreviewCard extends StatelessWidget {
         borderRadius: BorderRadius.circular(20),
         side: const BorderSide(color: AppColors.cardBorder, width: 0.5),
       ),
-      child: Padding(
-        padding: const EdgeInsets.all(16),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(item.title, style: Theme.of(context).textTheme.titleLarge),
-            const SizedBox(height: 8),
-            Text(
-              item.subtitle,
-              style: Theme.of(
-                context,
-              ).textTheme.bodyMedium?.copyWith(color: AppColors.textSecondary),
-            ),
-            const SizedBox(height: 12),
-            Text(
-              item.isUnlocked ? unlockedLabel : lockedLabel,
-              style: Theme.of(context).textTheme.labelLarge?.copyWith(
-                color: AppColors.secondaryAccent,
+      child: InkWell(
+        borderRadius: BorderRadius.circular(20),
+        onTap: onTap,
+        child: Padding(
+          padding: const EdgeInsets.all(16),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(item.title, style: Theme.of(context).textTheme.titleLarge),
+              const SizedBox(height: 8),
+              Text(
+                item.subtitle,
+                style: Theme.of(context)
+                    .textTheme
+                    .bodyMedium
+                    ?.copyWith(color: AppColors.textSecondary),
               ),
-            ),
-          ],
+              const SizedBox(height: 12),
+              Text(
+                item.isUnlocked ? unlockedLabel : lockedLabel,
+                style: Theme.of(context).textTheme.labelLarge?.copyWith(
+                  color: AppColors.secondaryAccent,
+                ),
+              ),
+            ],
+          ),
         ),
       ),
     );

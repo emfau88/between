@@ -1,8 +1,14 @@
+import 'dart:async';
+
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../core/review/review_prompt_controller.dart';
+import '../../history/domain/scan_history_recorder.dart';
 import '../../results/domain/insight_generation_providers.dart';
 import '../../results/presentation/current_scan_draft_provider.dart';
+import '../../results/presentation/pending_analysis_intro_provider.dart';
+import '../../settings/domain/settings_repository_provider.dart';
 import '../domain/breakup_enums.dart';
 import '../domain/crush_signal_enums.dart';
 import '../domain/current_concern.dart';
@@ -13,6 +19,7 @@ import '../domain/scan_input_sanitizer.dart';
 import '../domain/scan_input_validator.dart';
 import '../domain/situationship_enums.dart';
 import '../domain/talking_stage_enums.dart';
+import 'scan_prefill_provider.dart';
 import 'scanner_form_state.dart';
 
 final scanInputSanitizerProvider = Provider<ScanInputSanitizer>((ref) {
@@ -31,7 +38,29 @@ final scannerFormProvider =
 class ScannerFormController extends AutoDisposeNotifier<ScannerFormState> {
   @override
   ScannerFormState build() {
-    return const ScannerFormState();
+    // Eigener Name kommt aus den Settings (einmal gespeichert, immer vorbelegt)
+    final savedName = ref
+        .read(scanInputSanitizerProvider)
+        .sanitizeName(ref.read(settingsRepositoryProvider).loadUserName() ?? '');
+
+    final prefill = ref.read(scanPrefillProvider);
+    if (prefill == null) {
+      return ScannerFormState(input: ScanInput(personAName: savedName));
+    }
+
+    // Einmal-Prefill (Verlaufs-Check) konsumieren und danach leeren,
+    // damit ein normaler neuer Scan wieder leer startet.
+    Future.microtask(() {
+      ref.read(scanPrefillProvider.notifier).state = null;
+    });
+
+    return ScannerFormState(
+      input: ScanInput(
+        personAName: savedName,
+        personBName: prefill.personBName,
+        relationshipType: prefill.relationshipType,
+      ),
+    );
   }
 
   void updatePersonAName(String value) {
@@ -345,6 +374,9 @@ class ScannerFormController extends AutoDisposeNotifier<ScannerFormState> {
         .read(currentScanDraftFactoryProvider)
         .create(input: state.input, locale: locale);
     ref.read(currentScanDraftProvider.notifier).save(draft);
+    ref.read(pendingAnalysisIntroProvider.notifier).state = true;
+    unawaited(ref.read(scanHistoryRecorderProvider).recordDraft(draft, locale));
+    unawaited(ref.read(reviewPromptControllerProvider).registerScanCompleted());
 
     state = state.copyWith(
       validationResult: validationResult,

@@ -11,10 +11,14 @@ import 'package:love_insight_scanner/features/results/domain/relationship_profil
 import 'package:love_insight_scanner/features/results/domain/signal_profile_generator.dart';
 import 'package:love_insight_scanner/features/results/domain/signal_profile_guardrails.dart';
 import 'package:love_insight_scanner/features/results/domain/teaser_line_generators.dart';
+import 'package:love_insight_scanner/features/results/domain/text/app_language.dart';
+import 'package:love_insight_scanner/features/results/domain/text/template_keys.dart';
 import 'package:love_insight_scanner/features/scanner/domain/relationship_enums.dart';
 import 'package:love_insight_scanner/features/scanner/domain/relationship_type.dart';
 import 'package:love_insight_scanner/features/scanner/domain/scan_input.dart';
 import 'package:love_insight_scanner/features/scanner/domain/scan_seed_deriver.dart';
+
+import 'template_test_helpers.dart';
 
 void main() {
   final factory = CurrentScanDraftFactory(
@@ -70,25 +74,30 @@ void main() {
 
     expect(
       draft.insightTeaser.tensionLine,
-      anyOf(
-        contains('You are not losing each other loudly, but quietly.'),
-        contains('From the outside it can look calm, but too much is left sitting underneath.'),
-      ),
+      isIn(softenedTemplatesFor(
+        family: TemplateKeys.teaserTension,
+        input: input,
+        profile: draft.signalProfile,
+        language: AppLanguage.en,
+      )),
     );
     expect(
       draft.insightTeaser.potentialLine,
-      anyOf(
-        contains('Something only changes here if silence stops being read as protection.'),
-        contains('The potential is still there, but only if one of you says what has already changed.'),
-        contains('Something only changes here if what sits between you gets spoken out loud'),
-      ),
+      isIn(softenedTemplatesFor(
+        family: TemplateKeys.teaserPotential,
+        input: input,
+        profile: draft.signalProfile,
+        language: AppLanguage.en,
+      )),
     );
     expect(
       draft.insightTeaser.lockedHook,
-      anyOf(
-        contains('What neither of you is saying out loud'),
-        contains('Whether this calm is still stability'),
-      ),
+      isIn(softenedTemplatesFor(
+        family: TemplateKeys.teaserLockedHook,
+        input: input,
+        profile: draft.signalProfile,
+        language: AppLanguage.en,
+      )),
     );
   });
 

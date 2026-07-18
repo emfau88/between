@@ -209,8 +209,9 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('New scan'), findsWidgets);
+    // Wizard: Schritt 1 zeigt nur die erste Namensfrage
     expect(find.text('Your name or nickname'), findsOneWidget);
-    expect(find.text('Their name or initial'), findsOneWidget);
+    expect(find.textContaining('Step 1 of'), findsOneWidget);
   });
 
   testWidgets('home renders loading state from recent history provider', (

@@ -11,10 +11,14 @@ import 'package:love_insight_scanner/features/results/domain/premium_sections/co
 import 'package:love_insight_scanner/features/results/domain/signal_profile_generator.dart';
 import 'package:love_insight_scanner/features/results/domain/signal_profile_guardrails.dart';
 import 'package:love_insight_scanner/features/results/domain/teaser_line_generators.dart';
+import 'package:love_insight_scanner/features/results/domain/text/app_language.dart';
+import 'package:love_insight_scanner/features/results/domain/text/template_keys.dart';
 import 'package:love_insight_scanner/features/scanner/domain/breakup_enums.dart';
 import 'package:love_insight_scanner/features/scanner/domain/relationship_type.dart';
 import 'package:love_insight_scanner/features/scanner/domain/scan_input.dart';
 import 'package:love_insight_scanner/features/scanner/domain/scan_seed_deriver.dart';
+
+import 'template_test_helpers.dart';
 
 void main() {
   final factory = CurrentScanDraftFactory(
@@ -79,27 +83,30 @@ void main() {
 
     expect(
       draft.insightTeaser.tensionLine,
-      anyOf(
-        contains('Outwardly it is over, but inside you it is not.'),
-        contains('The breakup happened, but your mind is not in the same place yet.'),
-        contains('Outwardly it is over. But something is still running inside you'),
-      ),
+      isIn(softenedTemplatesFor(
+        family: TemplateKeys.teaserTension,
+        input: input,
+        profile: draft.signalProfile,
+        language: AppLanguage.en,
+      )),
     );
     expect(
       draft.insightTeaser.potentialLine,
-      anyOf(
-        contains('Relief is more likely to come from processing than from return.'),
-        contains('What moves this forward is not more replaying but a clearer internal cut.'),
-        contains('What moves this forward is no longer contact with the other person'),
-      ),
+      isIn(softenedTemplatesFor(
+        family: TemplateKeys.teaserPotential,
+        input: input,
+        profile: draft.signalProfile,
+        language: AppLanguage.en,
+      )),
     );
     expect(
       draft.insightTeaser.lockedHook,
-      anyOf(
-        contains('Whether you are attached to the person'),
-        contains('What is still active here'),
-        contains('Whether what holds you is the person'),
-      ),
+      isIn(softenedTemplatesFor(
+        family: TemplateKeys.teaserLockedHook,
+        input: input,
+        profile: draft.signalProfile,
+        language: AppLanguage.en,
+      )),
     );
   });
 

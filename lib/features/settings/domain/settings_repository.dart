@@ -24,4 +24,16 @@ abstract interface class SettingsRepository {
   String? loadUserName();
 
   Future<void> saveUserName(String name);
+
+  bool loadReviewPrompted();
+
+  Future<void> saveReviewPrompted(bool prompted);
+
+  int loadCompletedScanCount();
+
+  Future<void> saveCompletedScanCount(int count);
+
+  bool loadNotificationsOptIn();
+
+  Future<void> saveNotificationsOptIn(bool optIn);
 }

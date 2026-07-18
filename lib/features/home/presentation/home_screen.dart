@@ -62,6 +62,7 @@ class HomeScreen extends ConsumerWidget {
                   item: item,
                   unlockedLabel: l10n.homeRecentUnlockedLabel,
                   lockedLabel: l10n.homeRecentLockedLabel,
+                  onTap: () => context.goNamed(AppRoute.history.name),
                 );
               },
               loading: () => LoadingState(label: l10n.homeHistoryLoadingLabel),

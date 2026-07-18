@@ -9,6 +9,8 @@ import 'package:love_insight_scanner/features/results/domain/premium_sections/co
 import 'package:love_insight_scanner/features/results/domain/signal_profile_generator.dart';
 import 'package:love_insight_scanner/features/results/domain/signal_profile_guardrails.dart';
 import 'package:love_insight_scanner/features/results/domain/teaser_line_generators.dart';
+import 'package:love_insight_scanner/features/results/domain/text/app_language.dart';
+import 'package:love_insight_scanner/features/results/domain/text/template_keys.dart';
 import 'package:love_insight_scanner/features/scanner/domain/breakup_enums.dart';
 import 'package:love_insight_scanner/features/scanner/domain/crush_signal_enums.dart';
 import 'package:love_insight_scanner/features/scanner/domain/relationship_enums.dart';
@@ -17,6 +19,8 @@ import 'package:love_insight_scanner/features/scanner/domain/scan_input.dart';
 import 'package:love_insight_scanner/features/scanner/domain/scan_seed_deriver.dart';
 import 'package:love_insight_scanner/features/scanner/domain/situationship_enums.dart';
 import 'package:love_insight_scanner/features/scanner/domain/talking_stage_enums.dart';
+
+import 'template_test_helpers.dart';
 
 void main() {
   final factory = CurrentScanDraftFactory(
@@ -118,13 +122,16 @@ void main() {
       talkingStageDirection: TalkingStageDirection.hardToRead,
     );
 
-    final teaser = factory
-        .create(input: input, locale: const Locale('de'))
-        .insightTeaser;
+    final draft = factory.create(input: input, locale: const Locale('de'));
 
     expect(
-      teaser.tensionLine,
-      contains('Diese Verbindung existiert noch fast nur in dir.'),
+      draft.insightTeaser.tensionLine,
+      isIn(softenedTemplatesFor(
+        family: TemplateKeys.teaserTension,
+        input: input,
+        profile: draft.signalProfile,
+        language: AppLanguage.de,
+      )),
     );
   });
 

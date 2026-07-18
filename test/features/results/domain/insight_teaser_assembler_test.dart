@@ -53,7 +53,7 @@ void main() {
       profile: profile,
     );
 
-    expect(RegExp(r"^[A-Za-z ,.'-]+$").hasMatch(teaser.headline), isTrue);
+    expect(RegExp(r"^[A-Za-z ,.'—-]+$").hasMatch(teaser.headline), isTrue);
     expect(teaser.lockedHook, isNotEmpty);
     expect(teaser.lockedHook, isNot(contains('Gesperrt')));
     expect(teaser.lockedItems.first.previewText, contains('This'));

@@ -70,4 +70,34 @@ class SharedPreferencesSettingsRepository implements SettingsRepository {
   Future<void> saveUserName(String name) {
     return _storage.saveUserName(name);
   }
+
+  @override
+  bool loadReviewPrompted() {
+    return _storage.loadReviewPrompted();
+  }
+
+  @override
+  Future<void> saveReviewPrompted(bool prompted) {
+    return _storage.saveReviewPrompted(prompted);
+  }
+
+  @override
+  int loadCompletedScanCount() {
+    return _storage.loadCompletedScanCount();
+  }
+
+  @override
+  Future<void> saveCompletedScanCount(int count) {
+    return _storage.saveCompletedScanCount(count);
+  }
+
+  @override
+  bool loadNotificationsOptIn() {
+    return _storage.loadNotificationsOptIn();
+  }
+
+  @override
+  Future<void> saveNotificationsOptIn(bool optIn) {
+    return _storage.saveNotificationsOptIn(optIn);
+  }
 }

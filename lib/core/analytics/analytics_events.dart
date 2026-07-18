@@ -12,4 +12,8 @@ enum AnalyticsEvent {
   legalOpened,
   teaserViewed,
   teaserUnlockTapped,
+  reviewPromptRequested,
+  notificationOptInChanged,
+  notificationScheduled,
+  notificationOpened,
 }

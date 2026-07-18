@@ -7,10 +7,22 @@ import 'package:love_insight_scanner/features/scanner/domain/relationship_type.d
 import 'package:love_insight_scanner/features/scanner/domain/situationship_enums.dart';
 import 'package:love_insight_scanner/features/scanner/domain/talking_stage_enums.dart';
 import 'package:love_insight_scanner/features/scanner/presentation/scanner_form_provider.dart';
+import 'package:love_insight_scanner/features/settings/data/settings_local_storage.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 void main() {
+  late SharedPreferences prefs;
+
+  setUpAll(() async {
+    TestWidgetsFlutterBinding.ensureInitialized();
+    SharedPreferences.setMockInitialValues({});
+    prefs = await SharedPreferences.getInstance();
+  });
+
   test('switching from crush to talking stage clears crush fields', () {
-    final container = ProviderContainer();
+    final container = ProviderContainer(
+      overrides: [sharedPreferencesProvider.overrideWithValue(prefs)],
+    );
     addTearDown(container.dispose);
     final controller = container.read(scannerFormProvider.notifier);
 
@@ -34,7 +46,9 @@ void main() {
   test(
     'switching from talking stage to situationship clears talking stage fields',
     () {
-      final container = ProviderContainer();
+      final container = ProviderContainer(
+      overrides: [sharedPreferencesProvider.overrideWithValue(prefs)],
+    );
       addTearDown(container.dispose);
       final controller = container.read(scannerFormProvider.notifier);
 
@@ -61,7 +75,9 @@ void main() {
   );
 
   test('switching from situationship to crush clears situationship fields', () {
-    final container = ProviderContainer();
+    final container = ProviderContainer(
+      overrides: [sharedPreferencesProvider.overrideWithValue(prefs)],
+    );
     addTearDown(container.dispose);
     final controller = container.read(scannerFormProvider.notifier);
 
@@ -85,7 +101,9 @@ void main() {
   });
 
   test('switching from crush to dating clears all setting-specific fields', () {
-    final container = ProviderContainer();
+    final container = ProviderContainer(
+      overrides: [sharedPreferencesProvider.overrideWithValue(prefs)],
+    );
     addTearDown(container.dispose);
     final controller = container.read(scannerFormProvider.notifier);
 
@@ -127,7 +145,9 @@ void main() {
   });
 
   test('switching from breakup to relationship clears breakup fields', () {
-    final container = ProviderContainer();
+    final container = ProviderContainer(
+      overrides: [sharedPreferencesProvider.overrideWithValue(prefs)],
+    );
     addTearDown(container.dispose);
     final controller = container.read(scannerFormProvider.notifier);
 
@@ -149,7 +169,9 @@ void main() {
   });
 
   test('switching from relationship to breakup clears relationship fields', () {
-    final container = ProviderContainer();
+    final container = ProviderContainer(
+      overrides: [sharedPreferencesProvider.overrideWithValue(prefs)],
+    );
     addTearDown(container.dispose);
     final controller = container.read(scannerFormProvider.notifier);
 

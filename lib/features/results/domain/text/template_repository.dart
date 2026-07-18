@@ -27,6 +27,11 @@ class TemplateRepository {
     _loaded = true;
   }
 
+  bool has(String key, AppLanguage language) {
+    final map = language == AppLanguage.de ? _de : _en;
+    return map != null && map[key] is List && (map[key] as List).isNotEmpty;
+  }
+
   List<String> get(String key, AppLanguage language) {
     final map = language == AppLanguage.de ? _de : _en;
     assert(map != null, 'TemplateRepository not loaded. Call load() first.');

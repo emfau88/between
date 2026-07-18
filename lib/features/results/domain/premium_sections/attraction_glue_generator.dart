@@ -21,17 +21,19 @@ class AttractionGlueGenerator {
   }) {
     final pattern = _detector.detect(input: input, profile: profile);
     final templates = DeterministicTemplateLibrary.attraction(pattern, language);
-    final variant =
-        profile.attractionBand.index >= SignalScoreBand.active.index &&
-            profile.futurePullBand.index >= SignalScoreBand.active.index
-        ? 0
-        : 1;
+    // Beide Dimensionen müssen tragen: das schwächere Band bestimmt die Stufe.
+    final band = profile.attractionBand.index <= profile.futurePullBand.index
+        ? profile.attractionBand
+        : profile.futurePullBand;
 
     return PremiumInsightSection(
       title: language == AppLanguage.de
           ? 'Was euch zusammenzieht'
           : 'What pulls you together',
-      body: softenStatement(templates[variant.clamp(0, templates.length - 1)], language),
+      body: softenStatement(
+        templates[bandVariantIndex(band, templates.length)],
+        language,
+      ),
     );
   }
 }

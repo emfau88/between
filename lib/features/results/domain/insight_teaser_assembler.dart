@@ -6,18 +6,24 @@ import 'generator_version.dart';
 import 'insight_teaser.dart';
 import 'locked_teaser_items_generator.dart';
 import 'signal_profile.dart';
+import 'signal_score_band.dart';
 import 'teaser_line_generators.dart';
 import 'text/app_language.dart';
 import 'text/deterministic_template_library.dart';
+import 'text/sub_pattern_detector.dart';
+import 'text/template_keys.dart';
+import 'text/template_repository.dart';
 
 class InsightTeaserAssembler {
   const InsightTeaserAssembler(
     this._lineGenerators,
-    this._lockedItemsGenerator,
-  );
+    this._lockedItemsGenerator, {
+    SubPatternDetector detector = const SubPatternDetector(),
+  }) : _detector = detector;
 
   final TeaserLineGenerators _lineGenerators;
   final LockedTeaserItemsGenerator _lockedItemsGenerator;
+  final SubPatternDetector _detector;
 
   InsightTeaser assemble({
     required Locale locale,
@@ -26,18 +32,18 @@ class InsightTeaserAssembler {
   }) {
     final language = appLanguageFromLocale(locale);
     final headlineTemplates = _headlineTemplates(
-      relationshipType: input.relationshipType,
+      input: input,
+      profile: profile,
       language: language,
     );
-    final variantIndex = _variantIndex(
-      profile.seed,
-      input.personAName,
-      input.personBName,
+    final headlineIndex = bandVariantIndex(
+      _lineGenerators.severityBand(input: input, profile: profile),
+      headlineTemplates.length,
     );
 
     return InsightTeaser(
       generatorVersion: insightGeneratorVersion,
-      headline: headlineTemplates[variantIndex % headlineTemplates.length],
+      headline: headlineTemplates[headlineIndex],
       tensionLine: _lineGenerators.tensionLine(
         input: input,
         profile: profile,
@@ -61,11 +67,24 @@ class InsightTeaserAssembler {
     );
   }
 
-  int _variantIndex(int seed, String personAName, String personBName) {
-    return seed + personAName.length + (personBName.length * 3);
+  List<String> _headlineTemplates({
+    required ScanInput input,
+    required SignalProfile profile,
+    required AppLanguage language,
+  }) {
+    final pattern = _detector.detect(input: input, profile: profile);
+    final patternKey = '${TemplateKeys.teaserHeadlinePrefix}${pattern.name}';
+    if (TemplateRepository.instance.has(patternKey, language)) {
+      return TemplateRepository.instance.get(patternKey, language);
+    }
+
+    return _fallbackHeadlines(
+      relationshipType: input.relationshipType,
+      language: language,
+    );
   }
 
-  List<String> _headlineTemplates({
+  List<String> _fallbackHeadlines({
     required RelationshipType? relationshipType,
     required AppLanguage language,
   }) {

@@ -6,6 +6,9 @@ class SharedPreferencesHistoryRepository implements HistoryRepository {
   SharedPreferencesHistoryRepository({required HistoryLocalStorage storage})
     : _storage = storage;
 
+  /// Hält den SharedPreferences-Blob klein, jetzt wo jeder Scan gespeichert wird.
+  static const maxSavedScans = 50;
+
   final HistoryLocalStorage _storage;
 
   @override
@@ -21,7 +24,7 @@ class SharedPreferencesHistoryRepository implements HistoryRepository {
     final updated = <SavedScan>[
       scan,
       ...existing.where((item) => item.id != scan.id),
-    ];
+    ].take(maxSavedScans).toList(growable: false);
     await _storage.saveSavedScans(updated);
   }
 }

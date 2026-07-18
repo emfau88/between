@@ -24,6 +24,9 @@ class SettingsLocalStorage {
   static const _localeLanguageCodeKey = 'settings.locale.language_code';
   static const _premiumAccessKey = 'settings.billing.premium_access';
   static const _userNameKey = 'settings.user.name';
+  static const _reviewPromptedKey = 'settings.review.prompted';
+  static const _completedScanCountKey = 'settings.review.completed_scans';
+  static const _notificationsOptInKey = 'settings.notifications.opt_in';
 
   final SharedPreferences _sharedPreferences;
 
@@ -101,5 +104,29 @@ class SettingsLocalStorage {
 
   Future<void> saveUserName(String name) {
     return _sharedPreferences.setString(_userNameKey, name);
+  }
+
+  bool loadReviewPrompted() {
+    return _sharedPreferences.getBool(_reviewPromptedKey) ?? false;
+  }
+
+  Future<void> saveReviewPrompted(bool prompted) {
+    return _sharedPreferences.setBool(_reviewPromptedKey, prompted);
+  }
+
+  int loadCompletedScanCount() {
+    return _sharedPreferences.getInt(_completedScanCountKey) ?? 0;
+  }
+
+  Future<void> saveCompletedScanCount(int count) {
+    return _sharedPreferences.setInt(_completedScanCountKey, count);
+  }
+
+  bool loadNotificationsOptIn() {
+    return _sharedPreferences.getBool(_notificationsOptInKey) ?? false;
+  }
+
+  Future<void> saveNotificationsOptIn(bool optIn) {
+    return _sharedPreferences.setBool(_notificationsOptInKey, optIn);
   }
 }

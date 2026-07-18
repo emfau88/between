@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
@@ -13,8 +14,10 @@ import '../../../core/analytics/analytics_service.dart';
 import '../../../shared/widgets/app_background_painter.dart';
 import '../../../shared/widgets/empty_state.dart';
 import '../../../shared/widgets/signal_radar_chart.dart';
+import '../domain/composite_scores.dart';
 import '../domain/signal_profile.dart';
 import 'current_scan_draft_provider.dart';
+import 'pending_analysis_intro_provider.dart';
 import 'widgets/locked_premium_preview_section.dart';
 import 'widgets/teaser_summary_card.dart';
 
@@ -28,23 +31,38 @@ class TeaserResultScreen extends ConsumerStatefulWidget {
 class _TeaserResultScreenState extends ConsumerState<TeaserResultScreen>
     with SingleTickerProviderStateMixin {
   var _trackedView = false;
-  late final AnimationController _fadeController;
-  late final Animation<double> _fadeIn;
+  late bool _showIntro;
+  late final AnimationController _revealController;
 
   @override
   void initState() {
     super.initState();
-    _fadeController = AnimationController(
+    _showIntro = ref.read(pendingAnalysisIntroProvider);
+    if (_showIntro) {
+      // Einmal-Flag sofort verbrauchen (History-Wiederöffnen bleibt ohne Intro)
+      Future.microtask(() {
+        ref.read(pendingAnalysisIntroProvider.notifier).state = false;
+      });
+    }
+    _revealController = AnimationController(
       vsync: this,
-      duration: const Duration(milliseconds: 900),
+      duration: const Duration(milliseconds: 1400),
     );
-    _fadeIn = CurvedAnimation(parent: _fadeController, curve: Curves.easeOut);
-    _fadeController.forward();
+    if (!_showIntro) {
+      _revealController.forward();
+    }
+  }
+
+  void _finishIntro() {
+    if (!mounted) return;
+    HapticFeedback.lightImpact();
+    setState(() => _showIntro = false);
+    _revealController.forward();
   }
 
   @override
   void dispose() {
-    _fadeController.dispose();
+    _revealController.dispose();
     super.dispose();
   }
 
@@ -92,46 +110,75 @@ class _TeaserResultScreenState extends ConsumerState<TeaserResultScreen>
                   child: Padding(
                     padding: const EdgeInsets.all(20),
                     child: EmptyState(
+                      icon: Icons.search_off_outlined,
                       title: l10n.resultsDraftMissingTitle,
                       body: l10n.resultsDraftMissingBody,
                     ),
                   ),
                 )
-              : FadeTransition(
-                  opacity: _fadeIn,
-                  child: CustomScrollView(
-                    slivers: [
-                      SliverToBoxAdapter(
+              : _showIntro
+              ? _AnalysisIntro(
+                  personAName: draft.input.personAName,
+                  personBName: draft.input.personBName,
+                  onDone: _finishIntro,
+                )
+              : CustomScrollView(
+                  slivers: [
+                    SliverToBoxAdapter(
+                      child: _SectionReveal(
+                        animation: _revealController,
+                        start: 0.0,
+                        end: 0.45,
                         child: _HeroSection(
                           profile: draft.signalProfile,
                           personAName: draft.input.personAName,
                           personBName: draft.input.personBName,
                         ),
                       ),
-                      SliverPadding(
-                        padding: const EdgeInsets.fromLTRB(20, 0, 20, 32),
-                        sliver: SliverList(
-                          delegate: SliverChildListDelegate([
-                            TeaserSummaryCard(
+                    ),
+                    SliverPadding(
+                      padding: const EdgeInsets.fromLTRB(20, 0, 20, 32),
+                      sliver: SliverList(
+                        delegate: SliverChildListDelegate([
+                          _SectionReveal(
+                            animation: _revealController,
+                            start: 0.15,
+                            end: 0.55,
+                            child: TeaserSummaryCard(
                               title: l10n.resultsTensionCardTitle,
                               body: draft.insightTeaser.tensionLine,
                               icon: Icons.bolt_outlined,
                             ),
-                            const SizedBox(height: 12),
-                            TeaserSummaryCard(
+                          ),
+                          const SizedBox(height: 12),
+                          _SectionReveal(
+                            animation: _revealController,
+                            start: 0.3,
+                            end: 0.7,
+                            child: TeaserSummaryCard(
                               title: l10n.resultsPotentialCardTitle,
                               body: draft.insightTeaser.potentialLine,
                               icon: Icons.favorite_border,
                             ),
-                            if (draft.coreDynamic != null) ...[
-                              const SizedBox(height: 12),
-                              _FreeDynamicCard(
+                          ),
+                          if (draft.coreDynamic != null) ...[
+                            const SizedBox(height: 12),
+                            _SectionReveal(
+                              animation: _revealController,
+                              start: 0.45,
+                              end: 0.85,
+                              child: _FreeDynamicCard(
                                 title: draft.coreDynamic!.title,
                                 body: draft.coreDynamic!.body,
                               ),
-                            ],
-                            const SizedBox(height: 24),
-                            LockedPremiumPreviewSection(
+                            ),
+                          ],
+                          const SizedBox(height: 24),
+                          _SectionReveal(
+                            animation: _revealController,
+                            start: 0.6,
+                            end: 1.0,
+                            child: LockedPremiumPreviewSection(
                               title: l10n.resultsLockedPreviewTitle,
                               body: draft.insightTeaser.lockedHook,
                               previewItems: draft.insightTeaser.lockedItems,
@@ -145,14 +192,182 @@ class _TeaserResultScreenState extends ConsumerState<TeaserResultScreen>
                                 }
                               },
                             ),
-                          ]),
-                        ),
+                          ),
+                        ]),
                       ),
-                    ],
-                  ),
+                    ),
+                  ],
                 ),
         ),
       ],
+    );
+  }
+}
+
+// ─── Analyse-Intro & Reveal ──────────────────────────────────────────────────
+
+/// Fade+Slide-Einblendung einer Sektion über ein [Interval] des
+/// Master-Controllers (gestaffelter Reveal).
+class _SectionReveal extends StatelessWidget {
+  const _SectionReveal({
+    required this.animation,
+    required this.start,
+    required this.end,
+    required this.child,
+  });
+
+  final Animation<double> animation;
+  final double start;
+  final double end;
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    final curved = CurvedAnimation(
+      parent: animation,
+      curve: Interval(start, end, curve: Curves.easeOutCubic),
+    );
+
+    return FadeTransition(
+      opacity: curved,
+      child: SlideTransition(
+        position: Tween<Offset>(
+          begin: const Offset(0, 0.06),
+          end: Offset.zero,
+        ).animate(curved),
+        child: child,
+      ),
+    );
+  }
+}
+
+/// Endlicher Analyse-Moment (~2,4s): pulsierender Ring + drei Statuszeilen,
+/// danach [onDone]. Bewusst kein `repeat()` (pumpAndSettle-Verträglichkeit).
+class _AnalysisIntro extends StatefulWidget {
+  const _AnalysisIntro({
+    required this.personAName,
+    required this.personBName,
+    required this.onDone,
+  });
+
+  final String personAName;
+  final String personBName;
+  final VoidCallback onDone;
+
+  @override
+  State<_AnalysisIntro> createState() => _AnalysisIntroState();
+}
+
+class _AnalysisIntroState extends State<_AnalysisIntro>
+    with SingleTickerProviderStateMixin {
+  late final AnimationController _controller;
+
+  @override
+  void initState() {
+    super.initState();
+    _controller = AnimationController(
+      vsync: this,
+      duration: const Duration(milliseconds: 2400),
+    );
+    _controller.addStatusListener((status) {
+      if (status == AnimationStatus.completed) {
+        widget.onDone();
+      }
+    });
+    _controller.forward();
+  }
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  static const _statusLinesDe = [
+    'Signale werden gelesen…',
+    'Muster werden abgeglichen…',
+    'Dein Ergebnis ist bereit.',
+  ];
+  static const _statusLinesEn = [
+    'Reading the signals…',
+    'Matching the patterns…',
+    'Your result is ready.',
+  ];
+
+  @override
+  Widget build(BuildContext context) {
+    final isDe = Localizations.localeOf(context).languageCode == 'de';
+    final statusLines = isDe ? _statusLinesDe : _statusLinesEn;
+
+    return SafeArea(
+      child: Center(
+        child: AnimatedBuilder(
+          animation: _controller,
+          builder: (context, _) {
+            final t = _controller.value;
+            // Zwei volle Puls-Schwingungen über die Gesamtdauer
+            final pulse = 0.5 + 0.5 * math.sin(t * math.pi * 4);
+            final statusIndex = math.min((t * 3).floor(), 2);
+
+            return Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Text(
+                  '${widget.personAName} × ${widget.personBName}',
+                  style: Theme.of(context).textTheme.titleLarge?.copyWith(
+                    color: AppColors.textPrimary,
+                    fontWeight: FontWeight.w600,
+                    letterSpacing: 0.3,
+                  ),
+                ),
+                const SizedBox(height: 40),
+                Transform.scale(
+                  scale: 1 + 0.06 * pulse,
+                  child: Container(
+                    width: 96,
+                    height: 96,
+                    decoration: BoxDecoration(
+                      shape: BoxShape.circle,
+                      border: Border.all(
+                        color: AppColors.primaryAccent.withValues(
+                          alpha: 0.5 + 0.4 * pulse,
+                        ),
+                        width: 2,
+                      ),
+                      boxShadow: [
+                        BoxShadow(
+                          color: AppColors.primaryAccent.withValues(
+                            alpha: 0.25 + 0.25 * pulse,
+                          ),
+                          blurRadius: 32 + 16 * pulse,
+                        ),
+                      ],
+                    ),
+                    child: Icon(
+                      Icons.favorite_border,
+                      size: 32,
+                      color: AppColors.primaryAccent.withValues(
+                        alpha: 0.7 + 0.3 * pulse,
+                      ),
+                    ),
+                  ),
+                ),
+                const SizedBox(height: 40),
+                AnimatedSwitcher(
+                  duration: const Duration(milliseconds: 250),
+                  child: Text(
+                    statusLines[statusIndex],
+                    key: ValueKey(statusIndex),
+                    style: Theme.of(context).textTheme.bodyLarge?.copyWith(
+                      color: AppColors.textSecondary,
+                    ),
+                  ),
+                ),
+              ],
+            );
+          },
+        ),
+      ),
     );
   }
 }
@@ -170,20 +385,10 @@ class _HeroSection extends StatelessWidget {
   final String personAName;
   final String personBName;
 
-  static int _attractionScore(SignalProfile p) =>
-      ((p.attraction * 1.4 + p.emotionalAlignment * 1.2 + p.futurePull * 1.1) / 3.7)
-          .round()
-          .clamp(0, 100);
-
-  static int _frictionScore(SignalProfile p) =>
-      ((p.tension * 1.3 + p.trustFriction * 1.1 + p.imbalance * 1.2) / 3.6)
-          .round()
-          .clamp(0, 100);
-
   @override
   Widget build(BuildContext context) {
-    final attraction = _attractionScore(profile);
-    final friction = _frictionScore(profile);
+    final attraction = attractionCompositeScore(profile);
+    final friction = frictionCompositeScore(profile);
     final isGerman = Localizations.localeOf(context).languageCode == 'de';
     final screenW = MediaQuery.of(context).size.width;
 

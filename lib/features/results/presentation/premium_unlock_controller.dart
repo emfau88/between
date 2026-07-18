@@ -81,9 +81,14 @@ class PremiumUnlockController {
     required Locale locale,
   }) {
     final timestamp = DateTime.now().toUtc();
+    // Dieselbe Id wie der beim Submit gespeicherte Teaser-Eintrag,
+    // damit der Unlock ihn ersetzt statt zu duplizieren.
+    final id = draft.savedScanId.isNotEmpty
+        ? draft.savedScanId
+        : '${draft.signalProfile.seed}-${timestamp.millisecondsSinceEpoch}';
 
     return SavedScan(
-      id: '${draft.signalProfile.seed}-${timestamp.millisecondsSinceEpoch}',
+      id: id,
       timestampIso8601: timestamp.toIso8601String(),
       localeCode: locale.languageCode,
       input: draft.input,

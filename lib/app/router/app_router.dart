@@ -1,6 +1,8 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../core/notifications/pending_deep_link_provider.dart';
+import '../../features/history/presentation/history_screen.dart';
 import '../../features/home/presentation/home_screen.dart';
 import '../../features/onboarding/presentation/disclaimer_screen.dart';
 import '../../features/onboarding/presentation/language_screen.dart';
@@ -12,12 +14,24 @@ import '../../features/scanner/presentation/scan_input_screen.dart';
 import '../../features/settings/presentation/legal_screen.dart';
 import '../../features/settings/presentation/settings_screen.dart';
 import '../startup/startup_flow.dart';
+import 'app_page.dart';
 
 final appRouterProvider = Provider<GoRouter>((ref) {
   final onboardingGateStep = ref.watch(onboardingGateStepProvider);
+  // Kaltstart über Notification-Tap: direkt zur Ziel-Route (Onboarding-Gate
+  // greift weiterhin über den Redirect).
+  final pendingDeepLink = ref.read(pendingDeepLinkProvider);
+  final initialLocation = pendingDeepLink == AppRoute.history.name
+      ? AppRoute.history.path
+      : AppRoute.startup.path;
+  if (pendingDeepLink != null) {
+    Future.microtask(() {
+      ref.read(pendingDeepLinkProvider.notifier).state = null;
+    });
+  }
 
   return GoRouter(
-    initialLocation: AppRoute.startup.path,
+    initialLocation: initialLocation,
     redirect: (context, state) {
       final location = state.matchedLocation;
       final onboardingOnlyLocations = <String>{
@@ -36,6 +50,7 @@ final appRouterProvider = Provider<GoRouter>((ref) {
             location == AppRoute.results.path ||
             location == AppRoute.paywall.path ||
             location == AppRoute.premiumReport.path ||
+            location == AppRoute.history.path ||
             location == AppRoute.settings.path) {
           return AppRoute.onboardingIntro.path;
         }
@@ -49,6 +64,7 @@ final appRouterProvider = Provider<GoRouter>((ref) {
             location == AppRoute.results.path ||
             location == AppRoute.paywall.path ||
             location == AppRoute.premiumReport.path ||
+            location == AppRoute.history.path ||
             location == AppRoute.settings.path) {
           return AppRoute.disclaimer.path;
         }
@@ -65,57 +81,74 @@ final appRouterProvider = Provider<GoRouter>((ref) {
       GoRoute(
         path: AppRoute.startup.path,
         name: AppRoute.startup.name,
-        builder: (context, state) => const OnboardingIntroScreen(),
+        pageBuilder: (context, state) =>
+            buildAppPage(child: const OnboardingIntroScreen(), state: state),
       ),
       GoRoute(
         path: AppRoute.onboardingIntro.path,
         name: AppRoute.onboardingIntro.name,
-        builder: (context, state) => const OnboardingIntroScreen(),
+        pageBuilder: (context, state) =>
+            buildAppPage(child: const OnboardingIntroScreen(), state: state),
       ),
       GoRoute(
         path: AppRoute.disclaimer.path,
         name: AppRoute.disclaimer.name,
-        builder: (context, state) => const DisclaimerScreen(),
+        pageBuilder: (context, state) =>
+            buildAppPage(child: const DisclaimerScreen(), state: state),
       ),
       GoRoute(
         path: AppRoute.language.path,
         name: AppRoute.language.name,
-        builder: (context, state) => const LanguageScreen(),
+        pageBuilder: (context, state) =>
+            buildAppPage(child: const LanguageScreen(), state: state),
       ),
       GoRoute(
         path: AppRoute.home.path,
         name: AppRoute.home.name,
-        builder: (context, state) => const HomeScreen(),
+        pageBuilder: (context, state) =>
+            buildAppPage(child: const HomeScreen(), state: state),
       ),
       GoRoute(
         path: AppRoute.scan.path,
         name: AppRoute.scan.name,
-        builder: (context, state) => const ScanInputScreen(),
+        pageBuilder: (context, state) =>
+            buildAppPage(child: const ScanInputScreen(), state: state),
       ),
       GoRoute(
         path: AppRoute.results.path,
         name: AppRoute.results.name,
-        builder: (context, state) => const TeaserResultScreen(),
+        pageBuilder: (context, state) =>
+            buildAppPage(child: const TeaserResultScreen(), state: state),
       ),
       GoRoute(
         path: AppRoute.paywall.path,
         name: AppRoute.paywall.name,
-        builder: (context, state) => const PaywallScreen(),
+        pageBuilder: (context, state) =>
+            buildAppPage(child: const PaywallScreen(), state: state),
       ),
       GoRoute(
         path: AppRoute.premiumReport.path,
         name: AppRoute.premiumReport.name,
-        builder: (context, state) => const PremiumReportScreen(),
+        pageBuilder: (context, state) =>
+            buildAppPage(child: const PremiumReportScreen(), state: state),
+      ),
+      GoRoute(
+        path: AppRoute.history.path,
+        name: AppRoute.history.name,
+        pageBuilder: (context, state) =>
+            buildAppPage(child: const HistoryScreen(), state: state),
       ),
       GoRoute(
         path: AppRoute.settings.path,
         name: AppRoute.settings.name,
-        builder: (context, state) => const SettingsScreen(),
+        pageBuilder: (context, state) =>
+            buildAppPage(child: const SettingsScreen(), state: state),
       ),
       GoRoute(
         path: AppRoute.legal.path,
         name: AppRoute.legal.name,
-        builder: (context, state) => const LegalScreen(),
+        pageBuilder: (context, state) =>
+            buildAppPage(child: const LegalScreen(), state: state),
       ),
     ],
   );
@@ -131,6 +164,7 @@ enum AppRoute {
   results('/results'),
   paywall('/paywall'),
   premiumReport('/report'),
+  history('/history'),
   settings('/settings'),
   legal('/settings/legal');
 

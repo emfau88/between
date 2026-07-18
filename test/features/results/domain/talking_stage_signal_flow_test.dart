@@ -11,10 +11,14 @@ import 'package:love_insight_scanner/features/results/domain/signal_profile_gene
 import 'package:love_insight_scanner/features/results/domain/signal_profile_guardrails.dart';
 import 'package:love_insight_scanner/features/results/domain/talking_stage_profile_bands.dart';
 import 'package:love_insight_scanner/features/results/domain/teaser_line_generators.dart';
+import 'package:love_insight_scanner/features/results/domain/text/app_language.dart';
+import 'package:love_insight_scanner/features/results/domain/text/template_keys.dart';
 import 'package:love_insight_scanner/features/scanner/domain/relationship_type.dart';
 import 'package:love_insight_scanner/features/scanner/domain/scan_input.dart';
 import 'package:love_insight_scanner/features/scanner/domain/scan_seed_deriver.dart';
 import 'package:love_insight_scanner/features/scanner/domain/talking_stage_enums.dart';
+
+import 'template_test_helpers.dart';
 
 void main() {
   final factory = CurrentScanDraftFactory(
@@ -73,27 +77,30 @@ void main() {
 
     expect(
       draft.insightTeaser.tensionLine,
-      anyOf(
-        contains('You are keeping this in motion more than the other person is.'),
-        contains('You are in contact, but not from the same impulse.'),
-        contains('This mostly exists inside you right now.'),
-      ),
+      isIn(softenedTemplatesFor(
+        family: TemplateKeys.teaserTension,
+        input: input,
+        profile: draft.signalProfile,
+        language: AppLanguage.en,
+      )),
     );
     expect(
       draft.insightTeaser.potentialLine,
-      anyOf(
-        contains('This only moves if you stop being the only one pushing it forward.'),
-        contains('Whatever potential exists here does not show in isolated replies'),
-        contains('The potential is not in one big sign'),
-      ),
+      isIn(softenedTemplatesFor(
+        family: TemplateKeys.teaserPotential,
+        input: input,
+        profile: draft.signalProfile,
+        language: AppLanguage.en,
+      )),
     );
     expect(
       draft.insightTeaser.lockedHook,
-      anyOf(
-        contains('Whether replies are already the maximum here'),
-        contains('What happens if this connection stops being carried by one side.'),
-        contains('Whether these signals are really directed at you'),
-      ),
+      isIn(softenedTemplatesFor(
+        family: TemplateKeys.teaserLockedHook,
+        input: input,
+        profile: draft.signalProfile,
+        language: AppLanguage.en,
+      )),
     );
   });
 

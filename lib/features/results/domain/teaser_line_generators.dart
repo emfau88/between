@@ -22,7 +22,7 @@ class TeaserLineGenerators {
     final pattern = _detector.detect(input: input, profile: profile);
     final templates = DeterministicTemplateLibrary.teaserTension(pattern, language);
     return softenStatement(
-      templates[_severityVariant(input: input, profile: profile).clamp(0, templates.length - 1)],
+      templates[bandVariantIndex(severityBand(input: input, profile: profile), templates.length)],
       language,
     );
   }
@@ -35,7 +35,7 @@ class TeaserLineGenerators {
     final pattern = _detector.detect(input: input, profile: profile);
     final templates = DeterministicTemplateLibrary.teaserPotential(pattern, language);
     return softenStatement(
-      templates[_futureVariant(profile).clamp(0, templates.length - 1)],
+      templates[bandVariantIndex(profile.futurePullBand, templates.length)],
       language,
     );
   }
@@ -48,31 +48,28 @@ class TeaserLineGenerators {
     final pattern = _detector.detect(input: input, profile: profile);
     final templates = DeterministicTemplateLibrary.teaserLockedHook(pattern, language);
     return softenStatement(
-      templates[_severityVariant(input: input, profile: profile).clamp(0, templates.length - 1)],
+      templates[bandVariantIndex(severityBand(input: input, profile: profile), templates.length)],
       language,
     );
   }
 
-  int _severityVariant({
+  /// Severity-Dimension pro Beziehungstyp: In frühen/unklaren Konstellationen
+  /// trägt die Schieflage die Spannung, in etablierten die Tension selbst.
+  SignalScoreBand severityBand({
     required ScanInput input,
     required SignalProfile profile,
   }) {
-    final relationshipType = _normalizedType(input.relationshipType);
-    switch (relationshipType) {
+    switch (_normalizedType(input.relationshipType)) {
       case RelationshipType.crush:
       case RelationshipType.talkingStage:
       case RelationshipType.situationship:
-        return profile.imbalanceBand.index >= SignalScoreBand.active.index ? 0 : 1;
+        return profile.imbalanceBand;
       case RelationshipType.breakupEx:
       case RelationshipType.relationship:
       case RelationshipType.undefined:
       case RelationshipType.dating:
-        return profile.tensionBand.index >= SignalScoreBand.active.index ? 0 : 1;
+        return profile.tensionBand;
     }
-  }
-
-  int _futureVariant(SignalProfile profile) {
-    return profile.futurePullBand.index >= SignalScoreBand.active.index ? 0 : 1;
   }
 
   RelationshipType _normalizedType(RelationshipType? relationshipType) {

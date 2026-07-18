@@ -65,6 +65,8 @@ class CurrentScanDraftFactory {
       insightTeaser: insightTeaser,
       generatorVersion: insightGeneratorVersion,
       coreDynamic: coreDynamic,
+      savedScanId:
+          '${signalProfile.seed}-${DateTime.now().toUtc().millisecondsSinceEpoch}',
     );
   }
 

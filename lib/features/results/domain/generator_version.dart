@@ -1,1 +1,1 @@
-const insightGeneratorVersion = 'mvp_v1';
+const insightGeneratorVersion = 'answers_v2';

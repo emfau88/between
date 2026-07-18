@@ -30,7 +30,7 @@ void main() {
     expect(first.generatorVersion, insightGeneratorVersion);
   });
 
-  test('small meaningful changes can alter profile within bounds', () {
+  test('different names with same answers only shift scores slightly', () {
     const baseInput = ScanInput(
       personAName: 'Anna',
       personBName: 'Ben',
@@ -38,8 +38,8 @@ void main() {
       currentConcern: CurrentConcern.general,
     );
     const changedInput = ScanInput(
-      personAName: 'Anna',
-      personBName: 'Bena',
+      personAName: 'Charlotte',
+      personBName: 'Sebastian',
       relationshipType: RelationshipType.relationship,
       currentConcern: CurrentConcern.general,
     );
@@ -47,18 +47,19 @@ void main() {
     final baseProfile = generator.generate(baseInput);
     final changedProfile = generator.generate(changedInput);
 
-    expect(baseProfile, isNot(changedProfile));
+    expect(baseProfile.seed, isNot(changedProfile.seed));
     expect(
       _scores(baseProfile).every((score) => score >= 0 && score <= 100),
       isTrue,
     );
-    expect(
-      _scores(baseProfile).asMap().entries.any(
-        (entry) =>
-            (_scores(changedProfile)[entry.key] - entry.value).abs() <= 30,
-      ),
-      isTrue,
-    );
+    // Antworten dominieren: Namens-Rauschen bewegt jede Dimension nur wenig
+    // (±4 Rauschen je Profil, plus mögliche Guardrail-Verschiebung).
+    for (var i = 0; i < 6; i++) {
+      expect(
+        (_scores(changedProfile)[i] - _scores(baseProfile)[i]).abs(),
+        lessThanOrEqualTo(12),
+      );
+    }
   });
 
   test('guardrails prevent impossible score combinations', () {

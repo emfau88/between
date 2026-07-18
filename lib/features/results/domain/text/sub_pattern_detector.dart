@@ -31,27 +31,24 @@ class SubPatternDetector {
     }
   }
 
+  // Nur Muster, deren Texte keine Kontakt-Initiative unterstellen —
+  // die Crush-Fragen erheben nicht, wer den Kontakt startet.
   SubPattern _detectCrush(ScanInput input) {
-    final consistency = input.contactConsistency;
     final reaction = input.personReaction;
-    final initiative = input.contactInitiative;
     final clarity = input.signalClarity;
 
-    if (initiative == ContactInitiative.mostlyMe &&
-        consistency == ContactConsistency.comesInWaves) {
-      return SubPattern.inconsistent_warmth;
-    }
+    // Kein Echo von der anderen Seite → das Interesse lebt vor allem im Kopf
     if (reaction == PersonReaction.noReaction ||
         clarity == SignalClarity.nothing) {
-      return SubPattern.inconsistent_warmth;
+      return SubPattern.projection_bias;
     }
-    if (initiative == ContactInitiative.mostlyMe &&
-        reaction == PersonReaction.friendlyNeutral) {
-      return SubPattern.reactive_interest;
+
+    // Klar positive Signale, aber nichts davon ist benannt
+    if (clarity == SignalClarity.clearlyPositive) {
+      return SubPattern.emotional_openness_no_action;
     }
-    if (consistency == ContactConsistency.comesInWaves) {
-      return SubPattern.inconsistent_warmth;
-    }
+
+    // Zweideutige oder wechselhafte Signale
     return SubPattern.inconsistent_warmth;
   }
 

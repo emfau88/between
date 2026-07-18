@@ -1,9 +1,13 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../app/router/app_router.dart';
 import '../../../app/theme/app_colors.dart';
+import '../../../core/review/review_prompt_controller.dart';
 import '../../../shared/widgets/app_scaffold.dart';
 import '../../../shared/widgets/error_state.dart';
 import '../../../shared/widgets/loading_state.dart';
@@ -48,10 +52,6 @@ class _PaywallScreenState extends ConsumerState<PaywallScreen> {
               personAName: draft?.input.personAName,
               personBName: draft?.input.personBName,
             ),
-            const SizedBox(height: 16),
-
-            // Testimonial
-            _TestimonialCard(isDe: isDe),
             const SizedBox(height: 16),
 
             // Geblurrtes Preview-Snippet
@@ -161,6 +161,8 @@ class _PaywallScreenState extends ConsumerState<PaywallScreen> {
           .unlockCurrentDraft(offerId: offerId, locale: locale);
 
       if (savedScan != null && mounted) {
+        HapticFeedback.mediumImpact();
+        unawaited(ref.read(reviewPromptControllerProvider).promptAfterUnlock());
         context.goNamed(AppRoute.premiumReport.name);
       }
     } finally {
@@ -174,52 +176,6 @@ class _PaywallScreenState extends ConsumerState<PaywallScreen> {
 }
 
 // ─── Subwidgets ────────────────────────────────────────────────────────────────
-
-class _TestimonialCard extends StatelessWidget {
-  const _TestimonialCard({required this.isDe});
-
-  final bool isDe;
-
-  @override
-  Widget build(BuildContext context) {
-    final quote = isDe
-        ? '"Ich hab nicht erwartet, dass das so trifft. Es hat in Worte gefasst, was ich selbst nicht benennen konnte."'
-        : '"I didn\'t expect it to be this accurate. It put words to exactly what I couldn\'t figure out."';
-
-    return Card(
-      color: Colors.transparent,
-      shadowColor: Colors.transparent,
-      elevation: 0,
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(16),
-        side: BorderSide(color: AppColors.cardBorder, width: 0.5),
-      ),
-      child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Row(
-              children: List.generate(
-                5,
-                (_) => const Icon(Icons.star, size: 12, color: Colors.amber),
-              ),
-            ),
-            const SizedBox(height: 8),
-            Text(
-              quote,
-              style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                color: AppColors.textSecondary,
-                fontStyle: FontStyle.italic,
-                height: 1.5,
-              ),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-}
 
 class _PaywallHeroSection extends StatelessWidget {
   const _PaywallHeroSection({

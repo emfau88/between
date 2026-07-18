@@ -21,11 +21,13 @@ class TimingOutlookGenerator {
   }) {
     final pattern = _detector.detect(input: input, profile: profile);
     final templates = DeterministicTemplateLibrary.timing(pattern, language);
-    final variant = profile.futurePullBand.index >= SignalScoreBand.active.index ? 0 : 1;
 
     return PremiumInsightSection(
       title: language == AppLanguage.de ? 'Timing und Ausblick' : 'Timing and outlook',
-      body: softenStatement(templates[variant.clamp(0, templates.length - 1)], language),
+      body: softenStatement(
+        templates[bandVariantIndex(profile.futurePullBand, templates.length)],
+        language,
+      ),
     );
   }
 }

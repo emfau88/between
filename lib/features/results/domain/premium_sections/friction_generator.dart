@@ -21,11 +21,13 @@ class FrictionGenerator {
   }) {
     final pattern = _detector.detect(input: input, profile: profile);
     final templates = DeterministicTemplateLibrary.friction(pattern, language);
-    final variant = profile.trustFrictionBand.index >= SignalScoreBand.active.index ? 0 : 1;
 
     return PremiumInsightSection(
       title: language == AppLanguage.de ? 'Was Reibung erzeugt' : 'What creates friction',
-      body: softenStatement(templates[variant.clamp(0, templates.length - 1)], language),
+      body: softenStatement(
+        templates[bandVariantIndex(profile.trustFrictionBand, templates.length)],
+        language,
+      ),
     );
   }
 }

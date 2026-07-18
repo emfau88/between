@@ -5,6 +5,10 @@ class TemplateKeys {
   static const String crushTeaserHeadlines = 'crushTeaserHeadlines';
   static const String breakupTeaserHeadlines = 'breakupTeaserHeadlines';
 
+  /// Muster-spezifische Headlines: `teaserHeadline_<subPattern>`.
+  /// Vertrag für alle Varianten-Listen: Reihenfolge ruhig→intensiv.
+  static const String teaserHeadlinePrefix = 'teaserHeadline_';
+
   static const String teaserTension = 'teaserTension';
   static const String teaserPotential = 'teaserPotential';
   static const String teaserLockedHook = 'teaserLockedHook';

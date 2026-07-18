@@ -11,10 +11,14 @@ import 'package:love_insight_scanner/features/results/domain/premium_sections/co
 import 'package:love_insight_scanner/features/results/domain/signal_profile_generator.dart';
 import 'package:love_insight_scanner/features/results/domain/signal_profile_guardrails.dart';
 import 'package:love_insight_scanner/features/results/domain/teaser_line_generators.dart';
+import 'package:love_insight_scanner/features/results/domain/text/app_language.dart';
+import 'package:love_insight_scanner/features/results/domain/text/template_keys.dart';
 import 'package:love_insight_scanner/features/scanner/domain/crush_signal_enums.dart';
 import 'package:love_insight_scanner/features/scanner/domain/relationship_type.dart';
 import 'package:love_insight_scanner/features/scanner/domain/scan_input.dart';
 import 'package:love_insight_scanner/features/scanner/domain/scan_seed_deriver.dart';
+
+import 'template_test_helpers.dart';
 
 void main() {
   final factory = CurrentScanDraftFactory(
@@ -66,25 +70,30 @@ void main() {
 
     expect(
       draft.insightTeaser.tensionLine,
-      anyOf(
-        contains('Diese Verbindung existiert noch fast nur in dir.'),
-        contains('Mal kommt etwas auf dich zu, dann wieder gar nichts.'),
-      ),
+      isIn(softenedTemplatesFor(
+        family: TemplateKeys.teaserTension,
+        input: input,
+        profile: draft.signalProfile,
+        language: AppLanguage.de,
+      )),
     );
     expect(
       draft.insightTeaser.potentialLine,
-      anyOf(
-        contains('Wenn hier ueberhaupt etwas entsteht, dann nicht durch weiteres Nachdenken'),
-        contains('Mehr Oberflaeche wuerde schneller zeigen, woran du bist.'),
-        contains('Das Potenzial liegt nicht in einem großen Zeichen'),
-      ),
+      isIn(softenedTemplatesFor(
+        family: TemplateKeys.teaserPotential,
+        input: input,
+        profile: draft.signalProfile,
+        language: AppLanguage.de,
+      )),
     );
     expect(
       draft.insightTeaser.lockedHook,
-      anyOf(
-        contains('Ob diese Signale wirklich auf dich gerichtet sind'),
-        contains('Was an diesem Verhalten wirklich Gegenseitigkeit ist'),
-      ),
+      isIn(softenedTemplatesFor(
+        family: TemplateKeys.teaserLockedHook,
+        input: input,
+        profile: draft.signalProfile,
+        language: AppLanguage.de,
+      )),
     );
   });
 
@@ -121,10 +130,12 @@ void main() {
 
       expect(
         draft.insightTeaser.tensionLine,
-        anyOf(
-          contains('Diese Verbindung existiert noch fast nur in dir.'),
-          contains('Mal kommt etwas auf dich zu, dann wieder gar nichts.'),
-        ),
+        isIn(softenedTemplatesFor(
+          family: TemplateKeys.teaserTension,
+          input: input,
+          profile: draft.signalProfile,
+          language: AppLanguage.de,
+        )),
       );
       expect(
         draft.insightTeaser.tensionLine,

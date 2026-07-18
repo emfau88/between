@@ -10,6 +10,7 @@ class CurrentScanDraft {
     required this.insightTeaser,
     required this.generatorVersion,
     this.coreDynamic,
+    this.savedScanId = '',
   });
 
   final ScanInput input;
@@ -17,4 +18,8 @@ class CurrentScanDraft {
   final InsightTeaser insightTeaser;
   final String generatorVersion;
   final PremiumInsightSection? coreDynamic;
+
+  /// History-Eintrags-Id; wird beim Erzeugen des Drafts gemintet, damit
+  /// Teaser-Speicherung und späterer Unlock denselben Eintrag treffen.
+  final String savedScanId;
 }

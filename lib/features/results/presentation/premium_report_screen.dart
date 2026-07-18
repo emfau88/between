@@ -50,6 +50,7 @@ class PremiumReportScreen extends ConsumerWidget {
               child: Padding(
                 padding: const EdgeInsets.all(20),
                 child: EmptyState(
+                  icon: Icons.lock_outline,
                   title: l10n.premiumReportMissingTitle,
                   body: l10n.premiumReportMissingBody,
                 ),

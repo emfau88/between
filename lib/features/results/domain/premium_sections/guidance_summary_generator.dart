@@ -26,14 +26,13 @@ class GuidanceSummaryGenerator {
   }) {
     final pattern = _detector.detect(input: input, profile: profile);
     final templates = DeterministicTemplateLibrary.guidance(pattern, language);
-    final variant = profile.tensionBand.index >= SignalScoreBand.active.index ? 0 : 1;
     final contradiction = _contradictionGenerator.generate(
       input: input,
       profile: profile,
       language: language,
     );
     final guidanceText = softenStatement(
-      templates[variant.clamp(0, templates.length - 1)],
+      templates[bandVariantIndex(profile.tensionBand, templates.length)],
       language,
     );
 
@@ -50,11 +49,13 @@ class GuidanceSummaryGenerator {
   }) {
     final pattern = _detector.detect(input: input, profile: profile);
     final templates = DeterministicTemplateLibrary.summary(pattern, language);
-    final variant = profile.futurePullBand.index >= SignalScoreBand.active.index ? 0 : 1;
 
     return PremiumInsightSection(
       title: language == AppLanguage.de ? 'Kernaussage' : 'Bottom line',
-      body: softenStatement(templates[variant.clamp(0, templates.length - 1)], language),
+      body: softenStatement(
+        templates[bandVariantIndex(profile.futurePullBand, templates.length)],
+        language,
+      ),
     );
   }
 }
