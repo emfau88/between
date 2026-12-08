@@ -20,12 +20,21 @@ class CoreDynamicGenerator {
     required AppLanguage language,
   }) {
     final pattern = _detector.detect(input: input, profile: profile);
-    final templates = DeterministicTemplateLibrary.coreDynamic(pattern, language);
+    final templates = DeterministicTemplateLibrary.coreDynamic(
+      pattern,
+      language,
+      relationshipType: input.relationshipType,
+    );
 
     return PremiumInsightSection(
-      title: language == AppLanguage.de ? 'Kerndynamik' : 'Core dynamic',
-      body: softenStatement(
+      title: language.pick(
+        de: 'Kerndynamik',
+        en: 'Core dynamic',
+        fa: 'پویایی اصلی',
+      ),
+      body: finalizeTemplate(
         templates[bandVariantIndex(profile.tensionBand, templates.length)],
+        input,
         language,
       ),
     );

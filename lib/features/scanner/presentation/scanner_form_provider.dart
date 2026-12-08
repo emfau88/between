@@ -101,11 +101,11 @@ class ScannerFormController extends AutoDisposeNotifier<ScannerFormState> {
         clearSignalClarity: value != RelationshipType.crush,
         clearBlockadeType: value != RelationshipType.crush,
         clearSituationDirection: value != RelationshipType.crush,
-        clearContactInitiative: value != RelationshipType.talkingStage,
-        clearInterestQuality: value != RelationshipType.talkingStage,
-        clearContactConsistency: value != RelationshipType.talkingStage,
-        clearTalkingStageBlockade: value != RelationshipType.talkingStage,
-        clearTalkingStageDirection: value != RelationshipType.talkingStage,
+        clearContactInitiative: !_usesTalkingStageQuestions(value),
+        clearInterestQuality: !_usesTalkingStageQuestions(value),
+        clearContactConsistency: !_usesTalkingStageQuestions(value),
+        clearTalkingStageBlockade: !_usesTalkingStageQuestions(value),
+        clearTalkingStageDirection: !_usesTalkingStageQuestions(value),
         clearSituationshipClarity: value != RelationshipType.situationship,
         clearCommitmentAvoidance: value != RelationshipType.situationship,
         clearEmotionalBalance: value != RelationshipType.situationship,
@@ -394,3 +394,7 @@ class ScannerFormController extends AutoDisposeNotifier<ScannerFormState> {
     state = state.copyWith(input: input, validationResult: validationResult);
   }
 }
+
+/// Dating wird mit den Kennenlern-Fragen erfasst.
+bool _usesTalkingStageQuestions(RelationshipType? type) =>
+    type == RelationshipType.talkingStage || type == RelationshipType.dating;

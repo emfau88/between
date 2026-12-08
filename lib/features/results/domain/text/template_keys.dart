@@ -12,6 +12,8 @@ class TemplateKeys {
   static const String teaserTension = 'teaserTension';
   static const String teaserPotential = 'teaserPotential';
   static const String teaserLockedHook = 'teaserLockedHook';
+  /// Gratis-Abschnitt „Erste Beobachtung“; bewusst nicht die Kerndynamik.
+  static const String freeInsight = 'freeInsight';
   static const String coreDynamic = 'coreDynamic';
   static const String attraction = 'attraction';
   static const String friction = 'friction';

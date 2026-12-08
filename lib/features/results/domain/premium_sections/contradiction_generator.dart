@@ -19,9 +19,14 @@ class ContradictionGenerator {
     required AppLanguage language,
   }) {
     final pattern = _detector.detect(input: input, profile: profile);
-    final templates = DeterministicTemplateLibrary.contradiction(pattern, language);
-    return softenStatement(
+    final templates = DeterministicTemplateLibrary.contradiction(
+      pattern,
+      language,
+      relationshipType: input.relationshipType,
+    );
+    return finalizeTemplate(
       templates[bandVariantIndex(profile.imbalanceBand, templates.length)],
+      input,
       language,
     );
   }

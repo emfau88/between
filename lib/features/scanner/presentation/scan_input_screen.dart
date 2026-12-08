@@ -222,9 +222,8 @@ class _ScanInputScreenState extends ConsumerState<ScanInputScreen> {
         onChanged: (value) {
           controller.updateRelationshipType(value);
           if (value != null) {
-            // Neue Typwahl ändert die Schrittzahl → für den Sprung neu ableiten
-            final newCount = value == RelationshipType.dating ? 6 : 11;
-            _scheduleAdvance(newCount);
+            // Alle Typen haben 5 Fragen: 4 feste Schritte + 5 Fragen + 2
+            _scheduleAdvance(11);
           }
         },
       ),
@@ -350,7 +349,10 @@ class _ScanInputScreenState extends ConsumerState<ScanInputScreen> {
             update: controller.updateSituationDirection,
           ),
         ];
+      // Dating nutzt die Kennenlern-Fragen; Erkennung und Scoring behandeln
+      // Dating bereits wie Kennenlernen.
       case RelationshipType.talkingStage:
+      case RelationshipType.dating:
         return [
           chipStep<ContactInitiative>(
             headline: l10n.talkingStageContactInitiativeQuestion,
@@ -502,7 +504,6 @@ class _ScanInputScreenState extends ConsumerState<ScanInputScreen> {
             update: controller.updateRelationshipDirection,
           ),
         ];
-      case RelationshipType.dating:
       case RelationshipType.undefined:
       case null:
         return const [];
@@ -518,7 +519,7 @@ class _ScanInputScreenState extends ConsumerState<ScanInputScreen> {
         input.blockadeType,
         input.situationDirection,
       ],
-      RelationshipType.talkingStage => [
+      RelationshipType.talkingStage || RelationshipType.dating => [
         input.contactInitiative,
         input.interestQuality,
         input.contactConsistency,

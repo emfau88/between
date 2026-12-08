@@ -149,7 +149,8 @@ class CurrentScanDraftFactory {
   }
 
   SignalProfile _applyTalkingStageSignals(SignalProfile base, ScanInput input) {
-    if (input.relationshipType != RelationshipType.talkingStage) {
+    if (input.relationshipType != RelationshipType.talkingStage &&
+        input.relationshipType != RelationshipType.dating) {
       return base.copyWith(
         clearInitiativeBand: true,
         clearInterestBand: true,

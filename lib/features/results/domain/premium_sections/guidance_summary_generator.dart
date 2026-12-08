@@ -25,19 +25,28 @@ class GuidanceSummaryGenerator {
     required AppLanguage language,
   }) {
     final pattern = _detector.detect(input: input, profile: profile);
-    final templates = DeterministicTemplateLibrary.guidance(pattern, language);
+    final templates = DeterministicTemplateLibrary.guidance(
+      pattern,
+      language,
+      relationshipType: input.relationshipType,
+    );
     final contradiction = _contradictionGenerator.generate(
       input: input,
       profile: profile,
       language: language,
     );
-    final guidanceText = softenStatement(
+    final guidanceText = finalizeTemplate(
       templates[bandVariantIndex(profile.tensionBand, templates.length)],
+      input,
       language,
     );
 
     return PremiumInsightSection(
-      title: language == AppLanguage.de ? 'Orientierung' : 'Guidance',
+      title: language.pick(
+        de: 'Orientierung',
+        en: 'Guidance',
+        fa: 'راهنمایی',
+      ),
       body: '$contradiction $guidanceText',
     );
   }
@@ -48,12 +57,21 @@ class GuidanceSummaryGenerator {
     required AppLanguage language,
   }) {
     final pattern = _detector.detect(input: input, profile: profile);
-    final templates = DeterministicTemplateLibrary.summary(pattern, language);
+    final templates = DeterministicTemplateLibrary.summary(
+      pattern,
+      language,
+      relationshipType: input.relationshipType,
+    );
 
     return PremiumInsightSection(
-      title: language == AppLanguage.de ? 'Kernaussage' : 'Bottom line',
-      body: softenStatement(
+      title: language.pick(
+        de: 'Kernaussage',
+        en: 'Bottom line',
+        fa: 'جمع‌بندی',
+      ),
+      body: finalizeTemplate(
         templates[bandVariantIndex(profile.futurePullBand, templates.length)],
+        input,
         language,
       ),
     );

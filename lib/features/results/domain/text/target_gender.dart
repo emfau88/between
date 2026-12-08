@@ -16,5 +16,11 @@ String getTargetLabel(TargetGender gender, AppLanguage language) {
         TargetGender.female => 'she',
         TargetGender.neutral => 'the person',
       };
+    case AppLanguage.fa:
+      return switch (gender) {
+        TargetGender.male => 'او',
+        TargetGender.female => 'او',
+        TargetGender.neutral => 'طرف مقابل',
+      };
   }
 }

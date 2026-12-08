@@ -20,12 +20,21 @@ class TimingOutlookGenerator {
     required AppLanguage language,
   }) {
     final pattern = _detector.detect(input: input, profile: profile);
-    final templates = DeterministicTemplateLibrary.timing(pattern, language);
+    final templates = DeterministicTemplateLibrary.timing(
+      pattern,
+      language,
+      relationshipType: input.relationshipType,
+    );
 
     return PremiumInsightSection(
-      title: language == AppLanguage.de ? 'Timing und Ausblick' : 'Timing and outlook',
-      body: softenStatement(
+      title: language.pick(
+        de: 'Timing und Ausblick',
+        en: 'Timing and outlook',
+        fa: 'زمان‌بندی و چشم‌انداز',
+      ),
+      body: finalizeTemplate(
         templates[bandVariantIndex(profile.futurePullBand, templates.length)],
+        input,
         language,
       ),
     );

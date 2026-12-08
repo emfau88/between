@@ -20,9 +20,14 @@ class TeaserLineGenerators {
     required AppLanguage language,
   }) {
     final pattern = _detector.detect(input: input, profile: profile);
-    final templates = DeterministicTemplateLibrary.teaserTension(pattern, language);
-    return softenStatement(
+    final templates = DeterministicTemplateLibrary.teaserTension(
+      pattern,
+      language,
+      relationshipType: input.relationshipType,
+    );
+    return finalizeTemplate(
       templates[bandVariantIndex(severityBand(input: input, profile: profile), templates.length)],
+      input,
       language,
     );
   }
@@ -33,9 +38,14 @@ class TeaserLineGenerators {
     required AppLanguage language,
   }) {
     final pattern = _detector.detect(input: input, profile: profile);
-    final templates = DeterministicTemplateLibrary.teaserPotential(pattern, language);
-    return softenStatement(
+    final templates = DeterministicTemplateLibrary.teaserPotential(
+      pattern,
+      language,
+      relationshipType: input.relationshipType,
+    );
+    return finalizeTemplate(
       templates[bandVariantIndex(profile.futurePullBand, templates.length)],
+      input,
       language,
     );
   }
@@ -46,9 +56,14 @@ class TeaserLineGenerators {
     required AppLanguage language,
   }) {
     final pattern = _detector.detect(input: input, profile: profile);
-    final templates = DeterministicTemplateLibrary.teaserLockedHook(pattern, language);
-    return softenStatement(
+    final templates = DeterministicTemplateLibrary.teaserLockedHook(
+      pattern,
+      language,
+      relationshipType: input.relationshipType,
+    );
+    return finalizeTemplate(
       templates[bandVariantIndex(severityBand(input: input, profile: profile), templates.length)],
+      input,
       language,
     );
   }

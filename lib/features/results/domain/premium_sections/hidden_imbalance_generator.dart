@@ -20,12 +20,21 @@ class HiddenImbalanceGenerator {
     required AppLanguage language,
   }) {
     final pattern = _detector.detect(input: input, profile: profile);
-    final templates = DeterministicTemplateLibrary.imbalance(pattern, language);
+    final templates = DeterministicTemplateLibrary.imbalance(
+      pattern,
+      language,
+      relationshipType: input.relationshipType,
+    );
 
     return PremiumInsightSection(
-      title: language == AppLanguage.de ? 'Verdeckte Schieflage' : 'Hidden imbalance',
-      body: softenStatement(
+      title: language.pick(
+        de: 'Verdeckte Schieflage',
+        en: 'Hidden imbalance',
+        fa: 'عدم‌توازن پنهان',
+      ),
+      body: finalizeTemplate(
         templates[bandVariantIndex(profile.imbalanceBand, templates.length)],
+        input,
         language,
       ),
     );

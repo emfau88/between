@@ -20,18 +20,25 @@ class AttractionGlueGenerator {
     required AppLanguage language,
   }) {
     final pattern = _detector.detect(input: input, profile: profile);
-    final templates = DeterministicTemplateLibrary.attraction(pattern, language);
+    final templates = DeterministicTemplateLibrary.attraction(
+      pattern,
+      language,
+      relationshipType: input.relationshipType,
+    );
     // Beide Dimensionen müssen tragen: das schwächere Band bestimmt die Stufe.
     final band = profile.attractionBand.index <= profile.futurePullBand.index
         ? profile.attractionBand
         : profile.futurePullBand;
 
     return PremiumInsightSection(
-      title: language == AppLanguage.de
-          ? 'Was euch zusammenzieht'
-          : 'What pulls you together',
-      body: softenStatement(
+      title: language.pick(
+        de: 'Was euch zusammenzieht',
+        en: 'What pulls you together',
+        fa: 'آنچه شما را به هم نزدیک می‌کند',
+      ),
+      body: finalizeTemplate(
         templates[bandVariantIndex(band, templates.length)],
+        input,
         language,
       ),
     );
