@@ -45,6 +45,7 @@ Wenig Aufwand, große Wirkung. Das meiste geht in einem Sprint. ✅ = erledigt (
 | **Update C** | Optik-Redesign (E), Share-Karte (D3), Server-Prüfung der Käufe | Premium-Look, Reichweite |
 
 Die Reihenfolge ist nicht beliebig:
+- **Bezahl-Fix nicht an die Inhalte koppeln.** Bezahl-Fix und Quick Wins gehen als eigenes kleines Update raus, sobald der manuelle Kauftest bestanden ist. Danach Content-Update 1a, dann der Rest von Update A.
 - **Share (D3) erst nach B1/B2.** Sonst teilen Freundinnen identische Texte und machen den Baukasten öffentlich.
 - **Klarheitsreise (C2) erst nach B2.** Ohne mehr Inhalt wiederholt sie sich nach drei Tagen.
 
@@ -89,18 +90,24 @@ Die Reihenfolge ist nicht beliebig:
 | Dating | 4 | 1 | 100 % (keine Fragen) |
 | **Gesamt** | **147** | | |
 
-**Drei Fälle sind nicht nur generisch, sondern falsch** (mit dem echten Generator geprüft):
+**In allen fünf Typen behauptet der Text in einem Teil der Fälle das Gegenteil dessen, was die Nutzerin angegeben hat** (mit dem echten Generator geprüft):
 
-| Eingabe | Was die Nutzerin bekommt (Premium-Kerndynamik) |
-|---|---|
-| **Schwarm**, keine Reaktion (56 % aller Schwarm-Eingaben) | „**Die Trennung ist passiert**, aber in dir ist sie noch nicht zu Ende …“ |
-| **Glückliche Beziehung** (stabil, nah, wir sprechen Dinge an) | „Ihr funktioniert noch miteinander, aber **nicht mehr mit derselben Aufmerksamkeit** …“ |
-| **Ex**, ich habe beendet, schließe ab, wird klarer | „Nach außen ist es vorbei, aber **innen läuft es weiter** …“ |
+| Typ und Eingabe | Was die Nutzerin bekommt | Anteil der Antwortkombinationen |
+|---|---|---|
+| **Schwarm**, keine Reaktion oder gar keine Signale | „**Die Trennung ist passiert**, aber in dir ist sie noch nicht zu Ende …“. Der ganze Report handelt von einer Trennung, auch der Gratis-Teil. | 56 % |
+| **Kennenlernen**, die andere Person schreibt meist zuerst oder beide gleich viel | „Du hältst den Kontakt eher am Laufen … Von der anderen Seite kommt Reaktion, aber **kaum eigener Antrieb**.“ | 59 % |
+| **Situationship**, ich weiche mehr aus oder die andere Person investiert mehr | „… gibt **der anderen Person** den Vorteil der Offenheit, während **du** die Unsicherheit mittragen musst.“ | 56 % |
+| **Ex**, ich schließe ab, es wird klarer | „Nach außen ist es vorbei, aber **innen läuft es weiter** …“ | 12 % |
+| **Beziehung**, nah und verbunden, kein Auseinanderdriften | „Ihr funktioniert noch miteinander, aber **nicht mehr mit derselben Aufmerksamkeit** …“ | 15 % |
+
+Die Anteile zählen jede Antwortkombination gleich. Wie oft echte Nutzerinnen diese Fälle treffen, zeigt erst die Messung (A2).
 
 **Ursachen**
 - Das Muster `projection_bias` enthält Trennungstexte, wird aber auch für Schwarm genutzt.
 - Bei Beziehungen gibt es kein positives Muster, die Standardantwort ist `silent_drift`.
 - Bei Ex fehlt ein Muster für „ich schließe ab“.
+- Bei Kennenlernen ist `reactive_interest` („du trägst es allein“) die Standardantwort für fast alles, auch wenn die andere Person mehr schreibt.
+- Bei Situationship gibt es kein Muster für „ich bremse“ oder „die andere Person investiert mehr“. Die Texte unterstellen immer, dass die andere Seite ausweicht.
 - Außerdem: Namen kommen im Fließtext nicht vor, das „Anliegen“ beeinflusst nur unsichtbar die Zahlen, und die Kerndynamik steht dreimal wortgleich in der App.
 
 ### Content-Update 1 („das Schlimmste“) — P0, gehört in Update A
@@ -111,7 +118,36 @@ Ziel und Abnahme:
 - kein Muster deckt mehr als 45 % der Antworten eines Typs ab
 - keine Wiederholung zwischen Gratis-Teil und Premium
 
-Aufwand: **2–3 PT Entwicklung + 8–10 Text-PT** (DE schreiben, EN übertragen, Lektorat).
+Aufwand gesamt: **2,5–3 PT Entwicklung + 9–11 Text-PT** (DE schreiben, EN übertragen, Lektorat). Wird in zwei Schritten geliefert: **1a** (Light) und **1b** (Rest).
+
+#### Content-Update 1a „Light: nichts Falsches mehr“ — P0, eigenes kleines Update
+Ziel: **0 % Texte, die das Gegenteil der Antwort behaupten**, in allen Typen. Die Gleichförmigkeit wird hier noch nicht gelöst. 1a ist eine reine Teilmenge von 1b (gleiche Musternamen und Schlüssel), es wird nichts weggeworfen.
+- [ ] Regeln für 5 neue Muster in `sub_pattern_detector.dart` *(0,5 PT)*:
+  - Schwarm: keine Reaktion oder gar keine Signale → ★ `crush_no_echo` (vorerst für alle; die Aufteilung mit `crush_from_afar` folgt in 1b)
+  - Kennenlernen: `reactive_interest` nur noch, wenn ich meistens schreibe. Interesse echt, Kontakt reißt nicht ab, kein Stillstand → ★ `slow_but_real`. Sonst `inconsistent_warmth`.
+  - Situationship: Ich weiche mehr aus oder die andere Person investiert mehr → ★ `own_hesitation` (vorerst beides zusammen; in 1b getrennt in `own_hesitation` und `they_lead`)
+  - Ex: Ich schließe ab, und es zieht mich nicht zurück → ★ `letting_go`
+  - Beziehung: nah und verbunden, kein Auseinanderdriften, keine Eskalation → ★ `stable_with_question`
+- [ ] Texte für die 5 Muster: 5 × 25 = **125 DE + 125 EN**. *ca. 3 Text-PT*
+- [ ] Plausibilitätstest mit den fünf Gegenteil-Prüfungen aus der Tabelle oben (B1.2). *0,5 PT*
+- [ ] ⚡ Dating-Fragen anzeigen (B1.1). Die Erkennung behandelt Dating schon wie Kennenlernen, es fehlen nur die Fragen.
+- [ ] ⚡ Text-Prüftest (B1.5), damit die neuen Texte ohne Komma- und Umlautfehler hereinkommen.
+
+Aufwand 1a: **ca. 1,5–2 PT + 3–4 Text-PT**.
+
+Ergebnis (durchgerechnet):
+
+| Typ | Falsche Aussagen heute → nach 1a | Größtes Muster nach 1a |
+|---|---|---|
+| Schwarm | 56 % → 0 % | 56 % |
+| Kennenlernen | 59 % → 0 % | 63 % |
+| Situationship | 56 % → 0 % | 56 % |
+| Ex | 12 % → 0 % | 44 % |
+| Beziehung | 15 % → 0 % | 44 % |
+
+Optional **1a+**: zusätzlich `stalled_momentum` und `stay_out_of_fear` (+50 Texte je Sprache, ca. 1 Text-PT). Dann liegt das größte Muster bei Kennenlernen bei 37 % statt 63 %.
+
+**1b** ist alles Folgende (B1.1–B1.5), soweit es nicht schon in 1a erledigt ist.
 
 #### B1.1 Muster-Erkennung neu aufteilen und falsche Zuordnungen beheben
 Datei: `lib/features/results/domain/text/sub_pattern_detector.dart`, Enum: `sub_pattern.dart`. Neue Muster sind mit ★ markiert. Die Prozente sind über alle 243 Antwortkombinationen je Typ durchgerechnet.
@@ -127,11 +163,13 @@ Datei: `lib/features/results/domain/text/sub_pattern_detector.dart`, Enum: `sub_
   2. Richtung „stagniert“ → ★ `stalled_momentum` (26 %)
   3. Das Interesse fühlt sich echt an, und der Kontakt reißt nicht ab → ★ `slow_but_real`, **das erste positive Muster** (15 %)
   4. Sonst → `inconsistent_warmth` (37 %)
-- [ ] **Situationship** (danach max. 35 %):
-  1. Ich bleibe aus Angst, es zu verlieren → ★ `stay_out_of_fear` (33 %)
-  2. Ich investiere mehr, und es ist nicht von beiden benannt → ★ `one_sided_investment` (15 %)
-  3. Beide weichen aus → ★ `mutual_avoidance` (17 %)
-  4. Sonst → `emotional_openness_no_action` (35 %; ★ `named_but_open` in Update 2 senkt das auf 20 %)
+- [ ] **Situationship** (danach max. 33 %; korrigiert, die erste Fassung hatte für „ich weiche aus“ kein Muster):
+  1. Ich weiche mehr aus → ★ `own_hesitation` (33 %)
+  2. Die andere Person investiert mehr → ★ `they_lead` (22 %, aus Update 2 vorgezogen)
+  3. Ich bleibe aus Angst, es zu verlieren → ★ `stay_out_of_fear` (15 %)
+  4. Ich investiere mehr, und es ist nicht von beiden benannt → ★ `one_sided_investment` (10 %)
+  5. Beide weichen aus → ★ `mutual_avoidance` (10 %)
+  6. Sonst → `emotional_openness_no_action` (10 %)
 - [ ] **Ex** (danach max. 44 %):
   1. Ich schließe ab, und es zieht mich nicht zurück → ★ `letting_go` (22 %)
   2. Danach die bestehenden Regeln für `abandoned`, `mutual_dissolution` und `generic_misalignment`. Der Rest bekommt die alten `projection_bias`-Texte, die tatsächlich zu Trennungen passen.
@@ -141,13 +179,13 @@ Datei: `lib/features/results/domain/text/sub_pattern_detector.dart`, Enum: `sub_
   3. Einer von uns hat sich verändert → ★ `one_changed` (23 %)
   4. Sonst → `silent_drift` (32 %)
 - [ ] ⚡ **Dating**: Kennenlern-Fragen anzeigen (`scan_input_screen.dart`, `_questionStepsFor`, Schrittzahl `dating ? 6 : 11`). Alternativ Dating mit Kennenlernen zusammenlegen. Heute gibt es keine Fragen, und das Ergebnis ist immer gleich.
-- [ ] **Textbausteine für die 10 neuen Muster** (`assets/templates_de.json` / `_en.json`). Je Muster ein schlanker Satz von **25 Texten pro Sprache**: 3× Teaser-Überschrift, je 2× Spannung, Potenzial und Haken, je 2× Kerndynamik, Anziehung, Reibung, Schieflage, Timing, Widerspruch, Orientierung, Fazit. Insgesamt **250 Texte DE + 250 EN**. *ca. 6–7 Text-PT*
+- [ ] **Textbausteine für die 12 neuen Muster** (`assets/templates_de.json` / `_en.json`). Je Muster ein schlanker Satz von **25 Texten pro Sprache**: 3× Teaser-Überschrift, je 2× Spannung, Potenzial und Haken, je 2× Kerndynamik, Anziehung, Reibung, Schieflage, Timing, Widerspruch, Orientierung, Fazit. Insgesamt **300 Texte DE + 300 EN**, davon 125 + 125 schon in 1a. *ca. 7–8 Text-PT*
   - Schreibregeln: Namen statt „die andere Person“ ({name}, siehe B1.3). Für positive Muster gilt: ehrlich bleiben, nicht schönreden („Die Basis trägt, und genau deshalb lohnt sich der Blick auf …“).
 - [ ] **Texte nach Typ überschreibbar machen**: Der Schlüssel wird zuerst als `coreDynamic_<muster>_<typ>` gesucht, sonst `coreDynamic_<muster>`. Dann kann ein geteiltes Muster nie wieder Texte für den falschen Typ liefern. `template_repository.dart`, `deterministic_template_library.dart` *0,5 PT*
 
 #### B1.2 Wächter-Tests, damit es so bleibt
 - [ ] **Verteilungstest**: Alle Antwortkombinationen je Typ durchrechnen. Der Test schlägt fehl, wenn ein Muster mehr als 45 % hat oder ein Typ weniger als 4 Muster. *0,5 PT* (Vorlage: dieselbe Durchrechnung wie in der Analyse)
-- [ ] **Plausibilitätstest**: Erlaubte Muster pro Typ als feste Liste (Schwarm darf nie `projection_bias`, Beziehung braucht `stable_with_question`). *0,25 PT*
+- [ ] **Plausibilitätstest**: Erlaubte Muster pro Typ als feste Liste (Schwarm darf nie `projection_bias`, Beziehung braucht `stable_with_question`), dazu die fünf Gegenteil-Prüfungen aus der Tabelle (z. B. Kennenlernen: `reactive_interest` nur, wenn ich meistens schreibe). *0,25 PT, in 1a enthalten*
 - [ ] **Vielfalt als Messwert**: Anzahl verschiedener Reports und verschiedener Kerndynamik-Texte je Typ ausgeben (Namen herausgerechnet). Untergrenze festschreiben, sodass sie nur steigen darf. *0,25 PT*
   - Der Hauptgewinn von Update A ist Korrektheit und Verteilung, nicht die reine Anzahl. Die Anzahl springt erst mit dem Antwort-Echo (B2.2).
 
@@ -180,8 +218,8 @@ Ziel und Abnahme:
 Aufwand: **3–4 PT Entwicklung + 12–14 Text-PT**.
 
 #### B2.1 Restliche Muster (★)
-- [ ] `crush_self_block` (Signale positiv, die Bremse ist die Nutzerin selbst), `they_lead` (die andere Seite investiert mehr, die Nutzerin zögert), `named_but_open` (benannt, aber offen), `ex_contact_loop` (regelmäßiger Kontakt hält es offen). Je 25 Texte pro Sprache. *2,5 Text-PT*
-  - Danach liegt jeder Typ bei höchstens 30 %.
+- [ ] `crush_self_block` (Signale positiv, die Bremse ist die Nutzerin selbst), `they_lead` für Kennenlernen (die andere Seite investiert mehr, die Nutzerin zögert; für Situationship schon in 1b), `named_but_open` (benannt, aber offen), `ex_contact_loop` (regelmäßiger Kontakt hält es offen). Je 25 Texte pro Sprache. *2,5 Text-PT*
+  - Danach liegt jeder Typ bei höchstens etwa 33 %.
 
 #### B2.2 Antwort-Echo („Was du beschrieben hast“)
 - [ ] Je Antwortoption **ein Satz, der die Antwort aufgreift und einordnet**: 5 Typen × 5 Fragen × 3 Optionen = **75 Sätze × 2 Varianten × 2 Sprachen = 300 Texte**. *3 Text-PT*
@@ -264,9 +302,9 @@ Grundsatz: Neue Tiefe gibt es nur aus **neuen Daten der Nutzerin**, nicht aus t�
 
 | Messgröße | Heute | Nach Update A | Nach Update B |
 |---|---|---|---|
-| Größtes Muster je Typ | bis 93 % (Dating 100 %) | ≤ 45 % | ≤ 30 % |
+| Größtes Muster je Typ | bis 93 % (Dating 100 %) | ≤ 45 % (nach 1a noch bis 63 %) | ≤ 33 % |
 | Muster je Typ | 2–4 (Dating 1) | ≥ 4 | ≥ 5 |
-| Falsch zugeordnete Texte | 3 Fälle (Schwarm, Beziehung, Ex) | 0 | 0 |
+| Texte, die das Gegenteil der Antwort behaupten | Schwarm 56 %, Kennenlernen 59 %, Situationship 56 %, Ex 12 %, Beziehung 15 % | 0 % (schon nach 1a) | 0 % |
 | Verschiedene Premium-Reports (ohne Namen gezählt) | 147 | ≈ 250 | ≥ 1.000 |
 | Report greift eigene Antworten auf | nein | Namen ja | ≥ 3 Antworten |
 | Wiederkehr nach 1 / 7 Tagen, Teaser→Kauf | nicht gemessen | gemessen | Zielwerte festlegen |
