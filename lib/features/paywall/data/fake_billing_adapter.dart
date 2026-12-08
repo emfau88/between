@@ -1,7 +1,8 @@
 import '../domain/billing_adapter.dart';
 import '../domain/billing_product.dart';
-import '../domain/billing_purchase_result.dart';
+import '../domain/store_purchase.dart';
 
+/// Inerter Adapter ohne Store: keine Produkte, keine Käufe.
 class FakeBillingAdapter implements BillingAdapter {
   const FakeBillingAdapter();
 
@@ -9,12 +10,21 @@ class FakeBillingAdapter implements BillingAdapter {
   Future<List<BillingProduct>> loadProducts() async => const [];
 
   @override
-  Future<BillingPurchaseResult> purchase(String offerId) async {
-    return BillingPurchaseResult.failed;
-  }
+  Stream<StorePurchase> get purchaseUpdates => const Stream.empty();
 
   @override
-  Future<BillingPurchaseResult> restorePurchases() async {
-    return BillingPurchaseResult.failed;
-  }
+  Future<bool> launchPurchase(
+    String productId, {
+    required bool consumable,
+  }) async => false;
+
+  @override
+  Future<OwnedPurchases> queryOwnedPurchases() async =>
+      const OwnedPurchases.unavailable();
+
+  @override
+  Future<bool> finalizePurchase(
+    StorePurchase purchase, {
+    required bool consume,
+  }) async => false;
 }

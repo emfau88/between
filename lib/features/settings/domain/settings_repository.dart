@@ -21,6 +21,17 @@ abstract interface class SettingsRepository {
 
   Future<void> savePremiumAccess(bool hasPremiumAccess);
 
+  /// Bezahlte, noch nicht eingelöste Einzel-Reports.
+  int loadUnlockCredits();
+
+  Future<void> saveUnlockCredits(int credits);
+
+  /// Kauf-Tokens, die bereits gutgeschrieben wurden (verhindert doppelte
+  /// Gutschrift, wenn der Store einen Kauf erneut meldet).
+  List<String> loadProcessedPurchaseTokens();
+
+  Future<void> saveProcessedPurchaseTokens(List<String> tokens);
+
   String? loadUserName();
 
   Future<void> saveUserName(String name);

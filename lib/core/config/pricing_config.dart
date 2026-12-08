@@ -22,6 +22,23 @@ const pricingPlans = [
   ),
 ];
 
+/// Früher angebotene Abo-IDs. Werden nicht mehr verkauft, aber ein noch
+/// laufendes Abo muss weiterhin Zugang geben.
+const legacySubscriptionProductIds = {'subscription_yearly'};
+
+/// Abo-Produkt laut Konfiguration (inklusive [legacySubscriptionProductIds]).
+bool isSubscriptionProductId(String productId) =>
+    legacySubscriptionProductIds.contains(productId) ||
+    pricingPlans.any(
+      (plan) => plan.productId == productId && plan.isSubscription,
+    );
+
+/// Einmalkauf, der genau einen Report freischaltet und danach beim Store
+/// verbraucht wird, damit er erneut gekauft werden kann.
+bool isSingleUnlockProductId(String productId) => pricingPlans.any(
+  (plan) => plan.productId == productId && !plan.isSubscription,
+);
+
 class StaticPricingPlan {
   const StaticPricingPlan({
     required this.productId,

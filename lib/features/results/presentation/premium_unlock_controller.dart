@@ -2,7 +2,6 @@ import 'dart:ui';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../../core/config/pricing_config.dart';
 import '../../history/domain/history_repository_provider.dart';
 import '../../history/domain/saved_scan.dart';
 import '../../history/presentation/recent_history_provider.dart';
@@ -20,34 +19,65 @@ final premiumUnlockControllerProvider = Provider<PremiumUnlockController>((
   return PremiumUnlockController(ref);
 });
 
+enum PremiumUnlockStatus {
+  unlocked,
+  canceled,
+
+  /// Zahlung beim Store eingegangen, aber noch nicht bestätigt. Wird
+  /// gutgeschrieben, sobald sie durch ist.
+  pending,
+
+  failed,
+  noDraft,
+}
+
+class PremiumUnlockResult {
+  const PremiumUnlockResult(this.status, [this.savedScan]);
+
+  final PremiumUnlockStatus status;
+  final SavedScan? savedScan;
+}
+
 class PremiumUnlockController {
   PremiumUnlockController(this._ref);
 
   final Ref _ref;
 
-  Future<SavedScan?> unlockCurrentDraft({
-    required String offerId,
+  /// Reihenfolge: aktives Abo → offener bezahlter Report → neuer Kauf von
+  /// [offerId]. Ein Einzelkauf schaltet genau diesen einen Report frei.
+  /// [offerId] darf `null` sein, wenn bereits Zugang besteht.
+  Future<PremiumUnlockResult> unlockCurrentDraft({
+    required String? offerId,
     required Locale locale,
   }) async {
     final draft = _ref.read(currentScanDraftProvider);
     if (draft == null) {
-      return null;
+      return const PremiumUnlockResult(PremiumUnlockStatus.noDraft);
     }
 
-    final hasPremiumAccess = _ref.read(entitlementProvider).hasPremiumAccess;
+    final entitlement = _ref.read(entitlementProvider.notifier);
 
-    if (!hasPremiumAccess) {
-      final purchaseResult = await _ref.read(billingAdapterProvider).purchase(
-        offerId,
-      );
-      if (purchaseResult != BillingPurchaseResult.purchased &&
-          purchaseResult != BillingPurchaseResult.restored) {
-        return null;
+    if (!_ref.read(entitlementProvider).canUnlockWithoutPurchase) {
+      if (offerId == null) {
+        return const PremiumUnlockResult(PremiumUnlockStatus.failed);
+      }
+      final purchaseResult = await entitlement.purchase(offerId);
+      switch (purchaseResult) {
+        case BillingPurchaseResult.purchased:
+          break;
+        case BillingPurchaseResult.pending:
+          return const PremiumUnlockResult(PremiumUnlockStatus.pending);
+        case BillingPurchaseResult.canceled:
+          return const PremiumUnlockResult(PremiumUnlockStatus.canceled);
+        case BillingPurchaseResult.failed:
+          return const PremiumUnlockResult(PremiumUnlockStatus.failed);
       }
     }
 
-    if (_isSubscriptionOffer(offerId)) {
-      await _ref.read(entitlementProvider.notifier).grantPremiumAccess();
+    final access = _ref.read(entitlementProvider);
+    final usesCredit = !access.hasPremiumAccess;
+    if (usesCredit && access.unlockCredits <= 0) {
+      return const PremiumUnlockResult(PremiumUnlockStatus.failed);
     }
 
     final report = _ref
@@ -64,15 +94,13 @@ class PremiumUnlockController {
       locale: locale,
     );
     await _ref.read(historyRepositoryProvider).saveScan(savedScan);
+    // Guthaben erst einlösen, wenn der Report sicher gespeichert ist.
+    if (usesCredit) {
+      await entitlement.consumeUnlockCredit();
+    }
     _ref.invalidate(recentHistoryProvider);
     _ref.read(currentPremiumScanProvider.notifier).setScan(savedScan);
-    return savedScan;
-  }
-
-  bool _isSubscriptionOffer(String offerId) {
-    return pricingPlans
-        .where((plan) => plan.productId == offerId)
-        .any((plan) => plan.isSubscription);
+    return PremiumUnlockResult(PremiumUnlockStatus.unlocked, savedScan);
   }
 
   SavedScan _buildSavedScan({

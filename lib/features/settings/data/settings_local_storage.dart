@@ -23,6 +23,9 @@ class SettingsLocalStorage {
   static const _onboardingCompletedKey = 'settings.onboarding.completed';
   static const _localeLanguageCodeKey = 'settings.locale.language_code';
   static const _premiumAccessKey = 'settings.billing.premium_access';
+  static const _unlockCreditsKey = 'settings.billing.unlock_credits';
+  static const _processedPurchaseTokensKey =
+      'settings.billing.processed_purchase_tokens';
   static const _userNameKey = 'settings.user.name';
   static const _reviewPromptedKey = 'settings.review.prompted';
   static const _completedScanCountKey = 'settings.review.completed_scans';
@@ -96,6 +99,26 @@ class SettingsLocalStorage {
 
   Future<void> savePremiumAccess(bool hasPremiumAccess) {
     return _sharedPreferences.setBool(_premiumAccessKey, hasPremiumAccess);
+  }
+
+  int loadUnlockCredits() {
+    return _sharedPreferences.getInt(_unlockCreditsKey) ?? 0;
+  }
+
+  Future<void> saveUnlockCredits(int credits) {
+    return _sharedPreferences.setInt(_unlockCreditsKey, credits);
+  }
+
+  List<String> loadProcessedPurchaseTokens() {
+    return _sharedPreferences.getStringList(_processedPurchaseTokensKey) ??
+        const [];
+  }
+
+  Future<void> saveProcessedPurchaseTokens(List<String> tokens) {
+    return _sharedPreferences.setStringList(
+      _processedPurchaseTokensKey,
+      tokens,
+    );
   }
 
   String? loadUserName() {

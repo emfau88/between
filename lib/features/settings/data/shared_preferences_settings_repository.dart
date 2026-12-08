@@ -62,6 +62,26 @@ class SharedPreferencesSettingsRepository implements SettingsRepository {
   }
 
   @override
+  int loadUnlockCredits() {
+    return _storage.loadUnlockCredits();
+  }
+
+  @override
+  Future<void> saveUnlockCredits(int credits) {
+    return _storage.saveUnlockCredits(credits);
+  }
+
+  @override
+  List<String> loadProcessedPurchaseTokens() {
+    return _storage.loadProcessedPurchaseTokens();
+  }
+
+  @override
+  Future<void> saveProcessedPurchaseTokens(List<String> tokens) {
+    return _storage.saveProcessedPurchaseTokens(tokens);
+  }
+
+  @override
   String? loadUserName() {
     return _storage.loadUserName();
   }

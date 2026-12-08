@@ -10,9 +10,6 @@ import 'package:love_insight_scanner/app/router/app_router.dart';
 import 'package:love_insight_scanner/core/analytics/analytics_events.dart';
 import 'package:love_insight_scanner/core/analytics/analytics_service.dart';
 import 'package:love_insight_scanner/core/seed/seed_builder.dart';
-import 'package:love_insight_scanner/features/paywall/domain/billing_adapter.dart';
-import 'package:love_insight_scanner/features/paywall/domain/billing_product.dart';
-import 'package:love_insight_scanner/features/paywall/domain/billing_purchase_result.dart';
 import 'package:love_insight_scanner/features/paywall/domain/entitlement_provider.dart';
 import 'package:love_insight_scanner/features/paywall/presentation/paywall_screen.dart';
 import 'package:love_insight_scanner/features/results/domain/current_scan_draft.dart';
@@ -36,6 +33,8 @@ import 'package:love_insight_scanner/features/scanner/domain/scan_seed_deriver.d
 import 'package:love_insight_scanner/features/settings/data/settings_local_storage.dart';
 import 'package:love_insight_scanner/shared/widgets/signal_radar_chart.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+
+import 'support/scripted_billing_adapter.dart';
 
 // ─── Shared Factory ──────────────────────────────────────────────────────────
 
@@ -238,7 +237,7 @@ Future<void> _pumpPaywall(
     ProviderScope(
       overrides: [
         sharedPreferencesProvider.overrideWithValue(prefs),
-        billingAdapterProvider.overrideWithValue(_FakeBillingAdapter()),
+        billingAdapterProvider.overrideWithValue(ScriptedBillingAdapter()),
         if (draft != null)
           currentScanDraftProvider.overrideWith(() => _TestDraftController(draft)),
       ],
@@ -272,35 +271,6 @@ class _TestDraftController extends CurrentScanDraftController {
 class _NoopAnalytics implements AnalyticsService {
   @override
   Future<void> track(AnalyticsEvent event) async {}
-}
-
-class _FakeBillingAdapter implements BillingAdapter {
-  @override
-  Future<List<BillingProduct>> loadProducts() async => const [
-    BillingProduct(
-      id: 'single_unlock',
-      title: 'Unlock this reading',
-      subtitle: 'One-time clarity',
-      priceLabel: 'EUR 3.99',
-      isSubscription: false,
-      isHighlighted: false,
-    ),
-    BillingProduct(
-      id: 'subscription_monthly',
-      title: 'Unlimited readings',
-      subtitle: 'Unlimited',
-      priceLabel: 'EUR 9.99',
-      isSubscription: true,
-      isHighlighted: true,
-    ),
-  ];
-
-  @override
-  Future<BillingPurchaseResult> purchase(String offerId) async =>
-      BillingPurchaseResult.purchased;
-
-  @override
-  Future<BillingPurchaseResult> restorePurchases() async => BillingPurchaseResult.restored;
 }
 
 // ─── Tests ───────────────────────────────────────────────────────────────────

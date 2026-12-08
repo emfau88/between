@@ -4,15 +4,15 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:love_insight_scanner/app/app.dart';
 import 'package:love_insight_scanner/core/analytics/analytics_events.dart';
 import 'package:love_insight_scanner/core/analytics/analytics_service.dart';
-import 'package:love_insight_scanner/features/paywall/domain/billing_adapter.dart';
 import 'package:love_insight_scanner/features/paywall/domain/billing_product.dart';
-import 'package:love_insight_scanner/features/paywall/domain/billing_purchase_result.dart';
 import 'package:love_insight_scanner/features/paywall/domain/entitlement_provider.dart';
 import 'package:love_insight_scanner/features/results/domain/text/template_repository.dart';
 import 'package:love_insight_scanner/features/scanner/domain/relationship_type.dart';
 import 'package:love_insight_scanner/features/scanner/presentation/scan_prefill_provider.dart';
 import 'package:love_insight_scanner/features/settings/data/settings_local_storage.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+
+import 'support/scripted_billing_adapter.dart';
 
 void main() {
   setUpAll(() async {
@@ -39,7 +39,9 @@ void main() {
       overrides: [
         sharedPreferencesProvider.overrideWithValue(sharedPreferences),
         analyticsServiceProvider.overrideWithValue(testAnalyticsService),
-        billingAdapterProvider.overrideWithValue(TestBillingAdapter()),
+        billingAdapterProvider.overrideWithValue(
+          ScriptedBillingAdapter(products: _scannerTestProducts),
+        ),
       ],
     );
     addTearDown(container.dispose);
@@ -353,44 +355,29 @@ class TestAnalyticsService implements AnalyticsService {
   }
 }
 
-class TestBillingAdapter implements BillingAdapter {
-  @override
-  Future<List<BillingProduct>> loadProducts() async {
-    return const [
-      BillingProduct(
-        id: 'single_unlock',
-        title: 'Unlock this reading',
-        subtitle: 'Single-use access',
-        priceLabel: 'EUR 3.99',
-        isSubscription: false,
-        isHighlighted: false,
-      ),
-      BillingProduct(
-        id: 'subscription_monthly',
-        title: 'Unlimited readings',
-        subtitle: 'Get clarity without limits',
-        priceLabel: 'EUR 9.99',
-        isSubscription: true,
-        isHighlighted: true,
-      ),
-      BillingProduct(
-        id: 'subscription_yearly',
-        title: 'Unlimited readings',
-        subtitle: 'Best yearly value',
-        priceLabel: 'EUR 39.99',
-        isSubscription: true,
-        isHighlighted: false,
-      ),
-    ];
-  }
-
-  @override
-  Future<BillingPurchaseResult> purchase(String offerId) async {
-    return BillingPurchaseResult.purchased;
-  }
-
-  @override
-  Future<BillingPurchaseResult> restorePurchases() async {
-    return BillingPurchaseResult.restored;
-  }
-}
+const _scannerTestProducts = [
+  BillingProduct(
+    id: 'single_unlock',
+    title: 'Unlock this reading',
+    subtitle: 'Single-use access',
+    priceLabel: 'EUR 3.99',
+    isSubscription: false,
+    isHighlighted: false,
+  ),
+  BillingProduct(
+    id: 'subscription_monthly',
+    title: 'Unlimited readings',
+    subtitle: 'Get clarity without limits',
+    priceLabel: 'EUR 9.99',
+    isSubscription: true,
+    isHighlighted: true,
+  ),
+  BillingProduct(
+    id: 'subscription_yearly',
+    title: 'Unlimited readings',
+    subtitle: 'Best yearly value',
+    priceLabel: 'EUR 39.99',
+    isSubscription: true,
+    isHighlighted: false,
+  ),
+];

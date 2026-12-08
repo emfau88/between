@@ -1,28 +1,42 @@
 import 'dart:async';
 
+import 'package:flutter/foundation.dart';
 import 'package:in_app_purchase/in_app_purchase.dart';
+import 'package:in_app_purchase_android/billing_client_wrappers.dart';
+import 'package:in_app_purchase_android/in_app_purchase_android.dart';
 
 import '../../../core/config/pricing_config.dart';
 import '../domain/billing_adapter.dart';
 import '../domain/billing_product.dart';
-import '../domain/billing_purchase_result.dart';
+import '../domain/store_purchase.dart';
 
+/// Google-Play-Anbindung. Vergibt selbst keinen Zugang – das macht allein der
+/// EntitlementController anhand von [purchaseUpdates] und
+/// [queryOwnedPurchases].
 class PlayBillingAdapter implements BillingAdapter {
   PlayBillingAdapter({InAppPurchase? inAppPurchase})
     : _inAppPurchase = inAppPurchase ?? InAppPurchase.instance {
-    _purchaseSubscription = _inAppPurchase.purchaseStream.listen(
-      _handlePurchaseUpdates,
-      onError: _handlePurchaseStreamError,
+    _storeSubscription = _inAppPurchase.purchaseStream.listen(
+      _handleStoreUpdates,
+      onError: (Object _, StackTrace _) {},
     );
   }
 
   final InAppPurchase _inAppPurchase;
-  late final StreamSubscription<List<PurchaseDetails>> _purchaseSubscription;
+  late final StreamSubscription<List<PurchaseDetails>> _storeSubscription;
+  final StreamController<StorePurchase> _updates =
+      StreamController<StorePurchase>.broadcast();
   final Map<String, ProductDetails> _productDetailsById = {};
 
-  Completer<BillingPurchaseResult>? _purchaseCompleter;
-  String? _pendingOfferId;
-  Completer<BillingPurchaseResult>? _restoreCompleter;
+  /// Native Kaufobjekte nach Kauf-Token – nötig, um Käufe später zu
+  /// bestätigen bzw. zu verbrauchen.
+  final Map<String, PurchaseDetails> _detailsByToken = {};
+
+  static bool get _isAndroid =>
+      !kIsWeb && defaultTargetPlatform == TargetPlatform.android;
+
+  @override
+  Stream<StorePurchase> get purchaseUpdates => _updates.stream;
 
   @override
   Future<List<BillingProduct>> loadProducts() async {
@@ -65,137 +79,164 @@ class PlayBillingAdapter implements BillingAdapter {
   }
 
   @override
-  Future<BillingPurchaseResult> purchase(String offerId) async {
-    final product = await _loadProductById(offerId);
+  Future<bool> launchPurchase(
+    String productId, {
+    required bool consumable,
+  }) async {
+    final product = await _loadProductById(productId);
     if (product == null) {
-      return BillingPurchaseResult.failed;
+      return false;
     }
 
-    final existingCompleter = _purchaseCompleter;
-    if (existingCompleter != null && !existingCompleter.isCompleted) {
-      return BillingPurchaseResult.failed;
-    }
-
-    _pendingOfferId = offerId;
-    final completer = Completer<BillingPurchaseResult>();
-    _purchaseCompleter = completer;
-
+    final param = PurchaseParam(productDetails: product);
     try {
-      final launched = await _inAppPurchase.buyNonConsumable(
-        purchaseParam: PurchaseParam(productDetails: product),
-      );
-      if (!launched) {
-        return BillingPurchaseResult.failed;
-      }
-
-      return await completer.future.timeout(
-        const Duration(minutes: 1),
-        onTimeout: () => BillingPurchaseResult.failed,
-      );
-    } finally {
-      _pendingOfferId = null;
-      _purchaseCompleter = null;
+      return consumable
+          // Verbraucht wird erst nach der Gutschrift (finalizePurchase),
+          // nie automatisch – sonst kann ein bezahlter Kauf verloren gehen.
+          ? await _inAppPurchase.buyConsumable(
+              purchaseParam: param,
+              autoConsume: false,
+            )
+          : await _inAppPurchase.buyNonConsumable(purchaseParam: param);
+    } catch (_) {
+      return false;
     }
   }
 
   @override
-  Future<BillingPurchaseResult> restorePurchases() async {
-    final existingCompleter = _restoreCompleter;
-    if (existingCompleter != null && !existingCompleter.isCompleted) {
-      return BillingPurchaseResult.failed;
+  Future<OwnedPurchases> queryOwnedPurchases() async {
+    // Nur Google Play liefert hier verlässlich „aktuell aktiv“. Auf anderen
+    // Plattformen bleibt der gespeicherte Zugang unverändert.
+    if (!_isAndroid) {
+      return const OwnedPurchases.unavailable();
     }
 
-    final completer = Completer<BillingPurchaseResult>();
-    _restoreCompleter = completer;
+    try {
+      if (!await _inAppPurchase.isAvailable()) {
+        return const OwnedPurchases.unavailable();
+      }
+
+      final response = await _inAppPurchase
+          .getPlatformAddition<InAppPurchaseAndroidPlatformAddition>()
+          .queryPastPurchases();
+      if (response.error != null) {
+        return const OwnedPurchases.unavailable();
+      }
+
+      // Liefert aktive Abos (auch gekündigte bis Laufzeitende) und noch
+      // nicht verbrauchte Einmalkäufe, jeweils mit echtem Status
+      // (purchased/pending).
+      return OwnedPurchases(
+        purchases: response.pastPurchases.map(_remember).toList(),
+        isReliable: true,
+      );
+    } catch (_) {
+      return const OwnedPurchases.unavailable();
+    }
+  }
+
+  @override
+  Future<bool> finalizePurchase(
+    StorePurchase purchase, {
+    required bool consume,
+  }) async {
+    final details = _detailsByToken[purchase.purchaseToken];
+    if (details == null) {
+      return false;
+    }
 
     try {
-      await _inAppPurchase.restorePurchases();
+      if (consume && _isAndroid) {
+        final result = await _inAppPurchase
+            .getPlatformAddition<InAppPurchaseAndroidPlatformAddition>()
+            .consumePurchase(details);
+        final done =
+            result.responseCode == BillingResponse.ok ||
+            result.responseCode == BillingResponse.itemNotOwned;
+        if (done) {
+          _detailsByToken.remove(purchase.purchaseToken);
+        }
+        return done;
+      }
 
-      return await completer.future.timeout(
-        const Duration(seconds: 10),
-        onTimeout: () => BillingPurchaseResult.failed,
-      );
-    } finally {
-      _restoreCompleter = null;
+      // Android: bestätigt nur, wenn noch nicht bestätigt (idempotent).
+      if (_isAndroid || details.pendingCompletePurchase) {
+        await _inAppPurchase.completePurchase(details);
+      }
+      _detailsByToken.remove(purchase.purchaseToken);
+      return true;
+    } catch (_) {
+      return false;
     }
   }
 
   Future<void> dispose() async {
-    await _purchaseSubscription.cancel();
+    await _storeSubscription.cancel();
+    await _updates.close();
   }
 
-  Future<ProductDetails?> _loadProductById(String offerId) async {
-    final cached = _productDetailsById[offerId];
+  Future<ProductDetails?> _loadProductById(String productId) async {
+    final cached = _productDetailsById[productId];
     if (cached != null) {
       return cached;
     }
 
-    await loadProducts();
-    return _productDetailsById[offerId];
+    try {
+      await loadProducts();
+    } catch (_) {
+      return null;
+    }
+    return _productDetailsById[productId];
   }
 
-  void _handlePurchaseUpdates(List<PurchaseDetails> purchaseDetailsList) {
-    for (final purchase in purchaseDetailsList) {
-      unawaited(_completePendingPurchase(purchase));
+  void _handleStoreUpdates(List<PurchaseDetails> purchaseDetailsList) {
+    for (final details in purchaseDetailsList) {
+      final purchase = _remember(details);
 
-      final result = _mapPurchaseResult(purchase);
-      if (result == null) {
-        continue;
+      // Abbrüche/Fehler direkt abschließen (iOS verlangt das); sie geben
+      // keinen Zugang, daher muss der Controller sie nicht bestätigen.
+      final isTerminalFailure =
+          purchase.status == StorePurchaseStatus.canceled ||
+          purchase.status == StorePurchaseStatus.failed;
+      if (isTerminalFailure && details.pendingCompletePurchase) {
+        unawaited(
+          _inAppPurchase.completePurchase(details).catchError((Object _) {}),
+        );
       }
 
-      if (_pendingOfferId == purchase.productID) {
-        final completer = _purchaseCompleter;
-        if (completer != null && !completer.isCompleted) {
-          completer.complete(result);
-        }
-      }
-
-      if (purchase.status == PurchaseStatus.restored ||
-          purchase.status == PurchaseStatus.purchased) {
-        final restoreCompleter = _restoreCompleter;
-        if (restoreCompleter != null && !restoreCompleter.isCompleted) {
-          restoreCompleter.complete(BillingPurchaseResult.restored);
-        }
+      if (!_updates.isClosed) {
+        _updates.add(purchase);
       }
     }
   }
 
-  void _handlePurchaseStreamError(Object error, StackTrace stackTrace) {
-    final purchaseCompleter = _purchaseCompleter;
-    if (purchaseCompleter != null && !purchaseCompleter.isCompleted) {
-      purchaseCompleter.complete(BillingPurchaseResult.failed);
+  StorePurchase _remember(PurchaseDetails details) {
+    final token = details.verificationData.serverVerificationData;
+    if (token.isNotEmpty) {
+      _detailsByToken[token] = details;
     }
-
-    final restoreCompleter = _restoreCompleter;
-    if (restoreCompleter != null && !restoreCompleter.isCompleted) {
-      restoreCompleter.complete(BillingPurchaseResult.failed);
-    }
+    return StorePurchase(
+      productId: details.productID,
+      purchaseToken: token,
+      status: _mapStatus(details),
+    );
   }
 
-  Future<void> _completePendingPurchase(PurchaseDetails purchase) async {
-    if (!purchase.pendingCompletePurchase) {
-      return;
-    }
-
-    await _inAppPurchase.completePurchase(purchase);
-  }
-
-  BillingPurchaseResult? _mapPurchaseResult(PurchaseDetails purchase) {
-    switch (purchase.status) {
+  StorePurchaseStatus _mapStatus(PurchaseDetails details) {
+    switch (details.status) {
       case PurchaseStatus.pending:
-        return null;
+        return StorePurchaseStatus.pending;
       case PurchaseStatus.purchased:
-        return BillingPurchaseResult.purchased;
+        return StorePurchaseStatus.purchased;
       case PurchaseStatus.restored:
-        return BillingPurchaseResult.restored;
-      case PurchaseStatus.error:
-        final code = purchase.error?.code.toLowerCase() ?? '';
-        if (code.contains('cancel')) {
-          return BillingPurchaseResult.canceled;
-        }
-        return BillingPurchaseResult.failed;
+        return StorePurchaseStatus.restored;
       case PurchaseStatus.canceled:
-        return BillingPurchaseResult.canceled;
+        return StorePurchaseStatus.canceled;
+      case PurchaseStatus.error:
+        final code = details.error?.code.toLowerCase() ?? '';
+        return code.contains('cancel')
+            ? StorePurchaseStatus.canceled
+            : StorePurchaseStatus.failed;
     }
   }
 }

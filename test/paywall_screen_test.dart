@@ -5,8 +5,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:love_insight_scanner/app/l10n/generated/app_localizations.dart';
 import 'package:love_insight_scanner/features/paywall/domain/billing_adapter.dart';
-import 'package:love_insight_scanner/features/paywall/domain/billing_product.dart';
-import 'package:love_insight_scanner/features/paywall/domain/billing_purchase_result.dart';
 import 'package:love_insight_scanner/features/paywall/domain/entitlement_provider.dart';
 import 'package:love_insight_scanner/features/paywall/presentation/paywall_screen.dart';
 import 'package:love_insight_scanner/features/results/domain/current_scan_draft.dart';
@@ -17,6 +15,8 @@ import 'package:love_insight_scanner/features/results/presentation/current_scan_
 import 'package:love_insight_scanner/features/scanner/domain/scan_input.dart';
 import 'package:love_insight_scanner/features/settings/data/settings_local_storage.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+
+import 'support/scripted_billing_adapter.dart';
 
 void main() {
   testWidgets('paywall handles missing current draft without crashing', (
@@ -45,7 +45,9 @@ void main() {
     await _pumpPaywallScreen(
       tester,
       draft: _sampleDraft(),
-      billingAdapter: TestBillingAdapter(onRestore: () => completer.future),
+      billingAdapter: ScriptedBillingAdapter(
+        onQueryOwned: () => completer.future,
+      ),
     );
 
     await tester.ensureVisible(find.text('Restore purchases'));
@@ -93,7 +95,7 @@ Future<void> _pumpPaywallScreen(
             () => TestCurrentScanDraftController(draft),
           ),
         billingAdapterProvider.overrideWithValue(
-          billingAdapter ?? TestBillingAdapter(),
+          billingAdapter ?? ScriptedBillingAdapter(),
         ),
       ],
       child: MaterialApp(
@@ -164,44 +166,3 @@ class TestCurrentScanDraftController extends CurrentScanDraftController {
   CurrentScanDraft? build() => _draft;
 }
 
-class TestBillingAdapter implements BillingAdapter {
-  TestBillingAdapter({this.onRestore});
-
-  final Future<void> Function()? onRestore;
-
-  @override
-  Future<List<BillingProduct>> loadProducts() async {
-    return const [
-      BillingProduct(
-        id: 'single_unlock',
-        title: 'Unlock this reading',
-        subtitle: 'One-time clarity',
-        priceLabel: 'EUR 3.99',
-        isSubscription: false,
-        isHighlighted: false,
-      ),
-      BillingProduct(
-        id: 'subscription_monthly',
-        title: 'Unlimited readings',
-        subtitle: 'Get clarity without limits',
-        priceLabel: 'EUR 9.99',
-        isSubscription: true,
-        isHighlighted: true,
-      ),
-    ];
-  }
-
-  @override
-  Future<BillingPurchaseResult> purchase(String offerId) async {
-    return BillingPurchaseResult.purchased;
-  }
-
-  @override
-  Future<BillingPurchaseResult> restorePurchases() async {
-    final callback = onRestore;
-    if (callback != null) {
-      await callback();
-    }
-    return BillingPurchaseResult.restored;
-  }
-}

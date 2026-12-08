@@ -17,6 +17,7 @@ import '../../results/presentation/premium_unlock_controller.dart';
 import '../domain/entitlement_provider.dart';
 import '../domain/entitlement_state.dart';
 import '../domain/paywall_offer.dart';
+import '../domain/restore_outcome.dart';
 import 'paywall_offers_provider.dart';
 import 'widgets/paywall_offer_card.dart';
 import 'widgets/paywall_restore_entry.dart';
@@ -69,6 +70,12 @@ class _PaywallScreenState extends ConsumerState<PaywallScreen> {
             // Offer Cards + CTA
             if (draft == null)
               _NoScanError(isDe: isDe)
+            else if (entitlementState.canUnlockWithoutPurchase)
+              ..._buildExistingAccessSection(
+                entitlementState: entitlementState,
+                locale: locale,
+                isDe: isDe,
+              )
             else
               ...offersAsync.when(
                 data: (offers) => _buildOffersSection(
@@ -139,7 +146,10 @@ class _PaywallScreenState extends ConsumerState<PaywallScreen> {
             : (isDe ? 'Report freischalten' : 'Unlock report'),
         onPressed: (_isLoading || selectedOffer == null)
             ? null
-            : () => _handleUnlockTap(locale: locale, offerId: selectedOffer.id),
+            : () => _handleUnlockTap(
+                locale: locale,
+                offerId: selectedOffer.id,
+              ),
       ),
       const SizedBox(height: 16),
       PaywallRestoreEntry(
@@ -150,20 +160,73 @@ class _PaywallScreenState extends ConsumerState<PaywallScreen> {
     ];
   }
 
+  List<Widget> _buildExistingAccessSection({
+    required EntitlementState entitlementState,
+    required Locale locale,
+    required bool isDe,
+  }) {
+    final credits = entitlementState.unlockCredits;
+    final String message;
+    if (entitlementState.hasPremiumAccess) {
+      message = isDe
+          ? 'Dein Abo ist aktiv – dieser Report ist inklusive.'
+          : 'Your subscription is active – this reading is included.';
+    } else if (credits == 1) {
+      message = isDe
+          ? 'Du hast noch einen bezahlten Report offen.'
+          : 'You have one paid reading available.';
+    } else {
+      message = isDe
+          ? 'Du hast noch $credits bezahlte Reports offen.'
+          : 'You have $credits paid readings available.';
+    }
+
+    return [
+      _AccessInfoCard(message: message),
+      const SizedBox(height: 16),
+      PrimaryButton(
+        label: isDe ? 'Report freischalten' : 'Unlock report',
+        onPressed: _isLoading
+            ? null
+            : () => _handleUnlockTap(locale: locale, offerId: null),
+      ),
+    ];
+  }
+
   Future<void> _handleUnlockTap({
     required Locale locale,
-    required String offerId,
+    required String? offerId,
   }) async {
+    final isDe = locale.languageCode == 'de';
     setState(() => _isLoading = true);
     try {
-      final savedScan = await ref
+      final result = await ref
           .read(premiumUnlockControllerProvider)
           .unlockCurrentDraft(offerId: offerId, locale: locale);
+      if (!mounted) return;
 
-      if (savedScan != null && mounted) {
-        HapticFeedback.mediumImpact();
-        unawaited(ref.read(reviewPromptControllerProvider).promptAfterUnlock());
-        context.goNamed(AppRoute.premiumReport.name);
+      switch (result.status) {
+        case PremiumUnlockStatus.unlocked:
+          HapticFeedback.mediumImpact();
+          unawaited(
+            ref.read(reviewPromptControllerProvider).promptAfterUnlock(),
+          );
+          context.goNamed(AppRoute.premiumReport.name);
+        case PremiumUnlockStatus.pending:
+          _showMessage(
+            isDe
+                ? 'Google Play bestätigt deinen Kauf noch. Sobald er durch ist, kannst du den Report hier freischalten.'
+                : 'Google Play is still confirming your purchase. Once it is through, you can unlock the reading here.',
+          );
+        case PremiumUnlockStatus.failed:
+          _showMessage(
+            isDe
+                ? 'Der Kauf konnte nicht abgeschlossen werden. Bitte versuch es noch einmal.'
+                : 'The purchase could not be completed. Please try again.',
+          );
+        case PremiumUnlockStatus.canceled:
+        case PremiumUnlockStatus.noDraft:
+          break;
       }
     } finally {
       if (mounted) setState(() => _isLoading = false);
@@ -171,7 +234,32 @@ class _PaywallScreenState extends ConsumerState<PaywallScreen> {
   }
 
   Future<void> _handleRestoreTap() async {
-    await ref.read(entitlementProvider.notifier).restorePurchases();
+    final isDe = Localizations.localeOf(context).languageCode == 'de';
+    final outcome = await ref
+        .read(entitlementProvider.notifier)
+        .restorePurchases();
+    if (!mounted || outcome == null) return;
+
+    _showMessage(switch (outcome) {
+      RestoreOutcome.subscriptionActive =>
+        isDe ? 'Dein Abo ist aktiv.' : 'Your subscription is active.',
+      RestoreOutcome.unlockRestored =>
+        isDe
+            ? 'Ein bezahlter Report wurde wiederhergestellt.'
+            : 'A paid reading was restored.',
+      RestoreOutcome.nothingFound =>
+        isDe ? 'Keine aktiven Käufe gefunden.' : 'No active purchases found.',
+      RestoreOutcome.storeUnavailable =>
+        isDe
+            ? 'Google Play ist gerade nicht erreichbar. Bitte versuch es später noch einmal.'
+            : 'Google Play is not reachable right now. Please try again later.',
+    });
+  }
+
+  void _showMessage(String message) {
+    ScaffoldMessenger.of(context)
+      ..hideCurrentSnackBar()
+      ..showSnackBar(SnackBar(content: Text(message)));
   }
 }
 
@@ -434,6 +522,42 @@ class _UnlockBulletList extends StatelessWidget {
             ],
           ],
         ),
+      ),
+    );
+  }
+}
+
+class _AccessInfoCard extends StatelessWidget {
+  const _AccessInfoCard({required this.message});
+
+  final String message;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.all(16),
+      decoration: BoxDecoration(
+        color: AppColors.cardBackground,
+        borderRadius: BorderRadius.circular(12),
+        border: Border.all(color: AppColors.cardBorder),
+      ),
+      child: Row(
+        children: [
+          const Icon(
+            Icons.verified_outlined,
+            color: AppColors.primaryAccent,
+            size: 20,
+          ),
+          const SizedBox(width: 12),
+          Expanded(
+            child: Text(
+              message,
+              style: Theme.of(
+                context,
+              ).textTheme.bodyMedium?.copyWith(color: AppColors.textPrimary),
+            ),
+          ),
+        ],
       ),
     );
   }
