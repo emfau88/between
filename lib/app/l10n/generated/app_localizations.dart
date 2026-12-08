@@ -779,7 +779,7 @@ abstract class AppLocalizations {
   /// No description provided for @resultsDraftMissingBody.
   ///
   /// In en, this message translates to:
-  /// **'Start a scan first so the current teaser flow has something to show.'**
+  /// **'Start a scan first, then your result will appear here.'**
   String get resultsDraftMissingBody;
 
   /// No description provided for @resultsHeadlineCardLabel.
@@ -875,7 +875,7 @@ abstract class AppLocalizations {
   /// No description provided for @premiumReportMissingBody.
   ///
   /// In en, this message translates to:
-  /// **'Complete the unlock flow first so the premium report has content to show.'**
+  /// **'Unlock a report first, then it will appear here.'**
   String get premiumReportMissingBody;
 
   /// No description provided for @paywallTitle.
@@ -1265,7 +1265,7 @@ abstract class AppLocalizations {
   /// No description provided for @onboardingIntroCardThreeBody.
   ///
   /// In en, this message translates to:
-  /// **'Your early MVP data stays local on the device while the experience remains fast and focused.'**
+  /// **'Your answers stay on your device. No account needed, the reading runs right inside the app.'**
   String get onboardingIntroCardThreeBody;
 
   /// No description provided for @continueLabel.

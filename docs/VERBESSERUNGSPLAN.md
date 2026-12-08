@@ -16,15 +16,15 @@ Stand: 08.12.2026 · Grundlage: Code-Analyse, Screenshots aller Screens, Durchre
 
 ## 1. Quick Wins auf einen Blick
 
-Wenig Aufwand, große Wirkung. Das meiste geht in einem Sprint.
+Wenig Aufwand, große Wirkung. Das meiste geht in einem Sprint. ✅ = erledigt (08.12.2026).
 
 | # | Was | Aufwand | Warum es sich lohnt | Abschnitt |
 |---|---|---|---|---|
-| 1 | „MVP-Daten“ aus dem Onboarding-Text entfernen | 5 min | Interne Entwicklersprache im ersten Screen zerstört das Premium-Gefühl | A3 |
-| 2 | Radar-Label „Vertrauen“ korrigieren | 15 min | Zeigt „Vertrauen 61“, gemeint ist hohe **Reibung**. Die Aussage ist ins Gegenteil verkehrt. | A3 |
-| 3 | Kommafehler auf Paywall und gesperrten Kacheln | 30 min | Fehler genau auf dem Geld-Screen | A3 |
-| 4 | „/ Monat“ an den Abo-Preis | 15 min | Klarheit und Vorgabe von Google Play | D2 |
-| 5 | Verlauf: zusammenklebender Text („68Freigeschaltet“) | 30 min | Sichtbarer Layoutfehler | A3 |
+| 1 | ✅ „MVP-Daten“ aus dem Onboarding-Text entfernen | 5 min | Interne Entwicklersprache im ersten Screen zerstört das Premium-Gefühl | A3 |
+| 2 | ✅ Radar-Label „Vertrauen“ korrigieren | 15 min | Zeigt „Vertrauen 61“, gemeint ist hohe **Reibung**. Die Aussage ist ins Gegenteil verkehrt. | A3 |
+| 3 | ✅ Kommafehler auf Paywall und gesperrten Kacheln | 30 min | Fehler genau auf dem Geld-Screen | A3 |
+| 4 | ✅ „/ Monat“ an den Abo-Preis | 15 min | Klarheit und Vorgabe von Google Play | D2 |
+| 5 | ✅ Verlauf: zusammenklebender Text („68Freigeschaltet“) | 30 min | Sichtbarer Layoutfehler | A3 |
 | 6 | Paywall-Vorschau zeigt nicht mehr den Gratis-Text | 1–2 h | Bisher wird verschwommen ein Text gezeigt, den die Nutzerin schon gelesen hat | B1.4 |
 | 7 | „Dating“ bekommt die Kennenlern-Fragen | 2–4 h | Heute 0 Fragen → immer dasselbe Ergebnis | B1.1 |
 | 8 | Push-Erlaubnis direkt nach dem Ergebnis anfragen | ≤1 PT | Heute nur in den Einstellungen, standardmäßig aus. Der Erinnerungs-Check erreicht praktisch niemanden. | C1 |
@@ -32,7 +32,7 @@ Wenig Aufwand, große Wirkung. Das meiste geht in einem Sprint.
 | 10 | Schriften in die App packen statt zur Laufzeit von Google laden | 1–2 h | Widerspricht „bleibt lokal“, springende Schrift beim ersten Start | E3 |
 | 11 | Mindestgröße 12 px für Radar-Beschriftung und gesperrte Kacheln | 1 h | 9–11 px sind auf dem Handy nicht lesbar | E1 |
 | 12 | Text-Prüftest für alle Textbausteine (siehe B1.5) | 2–3 h | Verhindert, dass solche Fehler je wieder ausgeliefert werden | B1.5 |
-| 13 | Ungenutztes `assets/images/background.png` (525 KB) entfernen | 5 min | Kleinere App | E3 |
+| 13 | ✅ Ungenutztes `assets/images/background.png` (525 KB) entfernen | 5 min | Kleinere App | E3 |
 
 ---
 
@@ -66,11 +66,12 @@ Die Reihenfolge ist nicht beliebig:
 - [ ] Wöchentliche Auswertung festlegen: Abbruch pro Scan-Schritt, Teaser→Paywall, Paywall→Kauf, Wiederkehr nach 1 und 7 Tagen. *0,5 PT*
 
 ### A3. Glaubwürdigkeits-Fehler — P0
-- [ ] ⚡ `onboardingIntroCardThreeBody` (DE+EN): „MVP-Daten“ entfernen. `lib/app/l10n/arb/app_*.arb`
-- [ ] ⚡ Radar: Achse `trustFriction` heißt „Vertrauen“ und hat kein Reibungs-Symbol. Umbenennen in „Unsicherheit“ bzw. „Vertrauensreibung“ und mit ↓ als Belastung markieren. `lib/shared/widgets/signal_radar_chart.dart` (Label ca. Z. 81, Erklärtext ca. Z. 302/311, Pfeil-Logik ca. Z. 392)
-- [ ] ⚡ Kommafehler auf der Paywall: „Du weißt, was du fühlst.“ / „Schalte frei, um …“ / gesperrte Kacheln „…, wenn …“. `paywall_screen.dart`, `locked_teaser_items_generator.dart`
-- [ ] ⚡ Verlauf: „Anziehung 48 · Reibung 68“ klebt an „Freigeschaltet“. Abstand bzw. Umbruch in `history_screen.dart` (`_ScanRow`).
-- [ ] Latenter Umlaut-Fehler: `softenStatement` ersetzt mit „fuer“ statt „für“. `lib/features/results/domain/text/safe_interpretation.dart` *(5 min)*
+- [x] ⚡ `onboardingIntroCardThreeBody` (DE+EN): „MVP-Daten“ entfernen. `lib/app/l10n/arb/app_*.arb`
+- [x] ⚡ Radar: Achse `trustFriction` heißt „Vertrauen“ und hat kein Reibungs-Symbol. Umbenennen in „Unsicherheit“ bzw. „Vertrauensreibung“ und mit ↓ als Belastung markieren. `lib/shared/widgets/signal_radar_chart.dart` (Label ca. Z. 81, Erklärtext ca. Z. 302/311, Pfeil-Logik ca. Z. 392)
+- [x] ⚡ Kommafehler auf der Paywall: „Du weißt, was du fühlst.“ / „Schalte frei, um …“ / gesperrte Kacheln „…, wenn …“. `paywall_screen.dart`, `locked_teaser_items_generator.dart`
+- [x] ⚡ Verlauf: „Anziehung 48 · Reibung 68“ klebt an „Freigeschaltet“. Abstand bzw. Umbruch in `history_screen.dart` (`_ScanRow`).
+- [x] Latenter Umlaut-Fehler: `softenStatement` ersetzt mit „fuer“ statt „für“. `lib/features/results/domain/text/safe_interpretation.dart` *(5 min)*
+- [x] Beim Umsetzen gefunden und mit behoben: Entwicklersprache in zwei Leer-Hinweisen („Teaser-Flow“, „Unlock-Flow“), falscher Umbruch der Radar-Achse „Ungleichgewich / t“, Tautologie in einer gesperrten Kachel („vermeidet, wenn Klarheit vermieden wird“).
 
 ---
 
@@ -229,7 +230,7 @@ Grundsatz: Neue Tiefe gibt es nur aus **neuen Daten der Nutzerin**, nicht aus t�
 - [ ] **D1 Das Abo neu begründen.** Heute heißt „Unbegrenzt“: unbegrenzt fast dieselben Texte. Künftig enthält das Abo Check-ins, einen wöchentlichen Muster-Report, beliebig viele Personen und den Verlaufsvergleich. Preise erst testen, wenn A2 steht. *P1 · 2–3 PT, nach C2/C4*
 - [ ] **D2 Paywall umbauen** *(P0 · 1–2 PT)*:
   - [ ] ⚡ Preis und Kaufbutton beim Öffnen sichtbar, die Liste der 7 Punkte darunter
-  - [ ] ⚡ „/ Monat“ am Abo-Preis
+  - [x] ⚡ „/ Monat“ am Abo-Preis
   - [ ] Die generische 7-Punkte-Liste durch die **persönlichen gesperrten Teaser** ersetzen („Was {name} vermeidet, wenn …“)
 - [ ] **D3 Teilbare Ergebniskarte** im Story-Format, mit Option „nur Initialen“. *P2 · 2–3 PT, **erst nach B1 + B2***
 
@@ -248,7 +249,7 @@ Grundsatz: Neue Tiefe gibt es nur aus **neuen Daten der Nutzerin**, nicht aus t�
   - [ ] ⚡ Schriften in die App packen (`google_fonts` lädt sie zur Laufzeit von Google)
   - [ ] Hintergrund-Glows sichtbar machen (die Vignette in `app_background_painter.dart` verschluckt sie fast komplett)
   - [ ] Weniger Karte-in-Karte
-  - [ ] ⚡ Ungenutztes `background.png` entfernen
+  - [x] ⚡ Ungenutztes `background.png` entfernen
 - [ ] **E4 Onboarding auf einen Screen kürzen**: emotionale Frage + Name, „Weiter“ im sichtbaren Bereich. Die drei Feature-Karten entfallen. *P2 · 1 PT*
 
 ---

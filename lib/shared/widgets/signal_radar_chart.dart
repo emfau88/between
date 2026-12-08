@@ -78,7 +78,7 @@ class _SignalRadarChartState extends State<SignalRadarChart>
       value: p.tension,
     ),
     _RadarAxis(
-      label: de ? 'Vertrauen' : 'Trust',
+      label: de ? 'Unsicherheit' : 'Uncertainty',
       value: p.trustFriction,
     ),
     _RadarAxis(
@@ -86,7 +86,7 @@ class _SignalRadarChartState extends State<SignalRadarChart>
       value: p.futurePull,
     ),
     _RadarAxis(
-      label: de ? 'Ungleichgewicht' : 'Imbalance',
+      label: de ? 'Ungleich-\ngewicht' : 'Imbalance',
       value: p.imbalance,
     ),
   ];
@@ -299,7 +299,7 @@ class _AnimatedChip extends StatelessWidget {
     ('Attraction', 'How strongly this dynamic pulls toward each other.'),
     ('Emotional Align', 'How well emotional needs and responses match between you.'),
     ('Tension', 'The level of unresolved friction or unspoken pressure.'),
-    ('Trust', 'How much uncertainty is affecting openness between you.'),
+    ('Uncertainty', 'How much uncertainty is holding back openness between you. A high value means more strain.'),
     ('Future Pull', 'How much energy is pointing toward a shared future.'),
     ('Imbalance', 'How uneven the emotional investment appears on both sides.'),
   ];
@@ -308,7 +308,7 @@ class _AnimatedChip extends StatelessWidget {
     ('Anziehung', 'Wie stark diese Dynamik euch zueinander zieht.'),
     ('Emotionale Ausrichtung', 'Wie gut emotionale Bedürfnisse und Reaktionen übereinstimmen.'),
     ('Spannung', 'Das Ausmaß ungelöster Reibung oder unausgesprochenen Drucks.'),
-    ('Vertrauen', 'Wie sehr Unsicherheit die Offenheit zwischen euch beeinflusst.'),
+    ('Unsicherheit', 'Wie stark Unsicherheit die Offenheit zwischen euch bremst. Ein hoher Wert bedeutet mehr Belastung.'),
     ('Zukunft', 'Wie viel Energie auf eine gemeinsame Zukunft gerichtet ist.'),
     ('Ungleichgewicht', 'Wie ungleich das emotionale Investment auf beiden Seiten erscheint.'),
   ];
@@ -342,13 +342,15 @@ class _AnimatedChip extends StatelessWidget {
     );
   }
 
-  // indices 2 (Tension) and 5 (Imbalance) are friction signals
-  static bool _isFriction(int index) => index == 2 || index == 5;
+  // indices 2 (Tension), 3 (Uncertainty) and 5 (Imbalance) are friction
+  // signals: a higher value means more strain, not more of something good.
+  static bool _isFriction(int index) =>
+      index == 2 || index == 3 || index == 5;
   static const _frictionColor = Color(0xFFE8A045);
 
   @override
   Widget build(BuildContext context) {
-    final chipLabel = axis.label.replaceAll('\n', ' ');
+    final chipLabel = axis.label.replaceAll('-\n', '').replaceAll('\n', ' ');
     final friction = _isFriction(axisIndex);
     final accentColor = friction ? _frictionColor : AppColors.primaryAccent;
     final borderColor = friction

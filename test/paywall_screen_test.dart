@@ -36,7 +36,7 @@ void main() {
     expect(find.text('Recommended'), findsOneWidget);
     expect(find.text('Restore purchases'), findsOneWidget);
     expect(find.text('EUR 3.99'), findsOneWidget);
-    expect(find.text('EUR 9.99'), findsOneWidget);
+    expect(find.text('EUR 9.99 / month'), findsOneWidget);
   });
 
   testWidgets('restore entry can be tapped without crashing', (tester) async {

@@ -397,7 +397,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get resultsDraftMissingBody =>
-      'Starte zuerst einen Scan, damit der aktuelle Teaser-Flow etwas anzeigen kann.';
+      'Starte zuerst einen Scan, dann erscheint hier dein Ergebnis.';
 
   @override
   String get resultsHeadlineCardLabel => 'Das passiert hier gerade';
@@ -454,10 +454,10 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get premiumReportMissingBody =>
-      'Schließe zuerst den Unlock-Flow ab, damit der Premium-Report Inhalte anzeigen kann.';
+      'Schalte zuerst einen Report frei, dann erscheint er hier.';
 
   @override
-  String get paywallTitle => 'Sieh was wirklich passiert';
+  String get paywallTitle => 'Sieh, was wirklich passiert';
 
   @override
   String get paywallHeadline => 'Du spürst, dass da mehr ist.';
@@ -667,7 +667,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get onboardingIntroCardThreeBody =>
-      'Die frühen MVP-Daten bleiben lokal auf dem Gerät, während die Erfahrung schnell und fokussiert bleibt.';
+      'Deine Antworten bleiben auf deinem Gerät. Du brauchst kein Konto, die Auswertung läuft direkt in der App.';
 
   @override
   String get continueLabel => 'Weiter';

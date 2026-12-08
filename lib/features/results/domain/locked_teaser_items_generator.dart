@@ -62,21 +62,21 @@ class LockedTeaserItemsGenerator {
       return switch (relationshipType) {
         RelationshipType.crush => const LockedTeaserItem(
           id: 'mutuality',
-          title: 'Was passiert wenn du aufhörst den ersten Schritt zu machen',
+          title: 'Was passiert, wenn du aufhörst, den ersten Schritt zu machen',
           previewText:
-              'Hier wird sichtbar, ob überhaupt etwas von der anderen Seite zurückkommt wenn du den Kontakt nicht mehr anschiebst.',
+              'Hier wird sichtbar, ob überhaupt etwas von der anderen Seite zurückkommt, wenn du den Kontakt nicht mehr anschiebst.',
           premiumTargetKey: 'attraction_glue',
         ),
         RelationshipType.talkingStage => const LockedTeaserItem(
           id: 'signal_pattern',
-          title: 'Was passiert wenn du eine Woche lang nicht initiierst',
+          title: 'Was passiert, wenn du eine Woche lang nicht initiierst',
           previewText:
               'Hier liegt die fehlende Wahrheit: ob diese Sache ohne deinen Einsatz überhaupt eigenen Zug entwickelt oder einfach still fällt.',
           premiumTargetKey: 'attraction_glue',
         ),
         RelationshipType.situationship => const LockedTeaserItem(
           id: 'naming_pattern',
-          title: 'Was die Person vermeidet wenn Klarheit vermieden wird',
+          title: 'Was die Person vermeidet, sobald es um Klarheit geht',
           previewText:
               'Hier zeigt sich, welche konkrete Festlegung gerade umgangen wird — und welchen Vorteil das Dazwischen weiterhin gibt.',
           premiumTargetKey: 'friction',
@@ -85,21 +85,21 @@ class LockedTeaserItemsGenerator {
           id: 'unfinished_ending',
           title: 'Was am Ende offen geblieben ist — und ob das geschlossen werden kann',
           previewText:
-              'Hier wird sichtbar, ob es ein echter offener Punkt ist oder ob dein Kopf versucht eine Rückkehr zur Lösung für etwas zu machen das anders verarbeitet werden muss.',
+              'Hier wird sichtbar, ob es ein echter offener Punkt ist oder ob dein Kopf versucht, eine Rückkehr zur Lösung für etwas zu machen, das anders verarbeitet werden muss.',
           premiumTargetKey: 'friction',
         ),
         RelationshipType.relationship => const LockedTeaserItem(
           id: 'stability_shift',
           title: 'Was ihr beide nicht ansprecht — und warum',
           previewText:
-              'Hier zeigt sich, welches Thema länger schon zwischen euch steht und warum es immer wieder ausgespart wird obwohl genau dort der Druck sitzt.',
+              'Hier zeigt sich, welches Thema länger schon zwischen euch steht und warum es immer wieder ausgespart wird, obwohl genau dort der Druck sitzt.',
           premiumTargetKey: 'friction',
         ),
         _ => const LockedTeaserItem(
           id: 'emotional_pattern',
-          title: 'Was dir hier wie Hoffnung vorkommt obwohl es Stillstand ist',
+          title: 'Was dir hier wie Hoffnung vorkommt, obwohl es Stillstand ist',
           previewText:
-              'Hier wird klarer, welcher Teil sich nach Potenzial anfühlt obwohl er vielleicht nur offene Entscheidungslosigkeit ist.',
+              'Hier wird klarer, welcher Teil sich nach Potenzial anfühlt, obwohl er vielleicht nur offene Entscheidungslosigkeit ist.',
           premiumTargetKey: 'attraction_glue',
         ),
       };
@@ -122,7 +122,7 @@ class LockedTeaserItemsGenerator {
       ),
       RelationshipType.situationship => const LockedTeaserItem(
         id: 'naming_pattern',
-        title: 'What the person is avoiding when clarity keeps getting avoided',
+        title: 'What the person avoids whenever it comes to clarity',
         previewText:
             'This shows which concrete commitment is being avoided right now and what benefit the in-between still keeps providing.',
         premiumTargetKey: 'friction',
@@ -173,9 +173,9 @@ class LockedTeaserItemsGenerator {
         ),
         RelationshipType.situationship => const LockedTeaserItem(
           id: 'hidden_imbalance',
-          title: 'Ob das was dich hält Verbindung ist — oder die Angst vor dem Schnitt',
+          title: 'Ob das, was dich hält, Verbindung ist — oder die Angst vor dem Schnitt',
           previewText:
-              'Hier wird klarer, ob dich reale Gegenseitigkeit hält — oder ob du auf eine Version wartest die bisher nur möglich, aber nicht bestätigt ist.',
+              'Hier wird klarer, ob dich reale Gegenseitigkeit hält — oder ob du auf eine Version wartest, die bisher nur möglich, aber nicht bestätigt ist.',
           premiumTargetKey: 'hidden_imbalance',
         ),
         RelationshipType.breakupEx => const LockedTeaserItem(
@@ -187,7 +187,7 @@ class LockedTeaserItemsGenerator {
         ),
         RelationshipType.relationship => const LockedTeaserItem(
           id: 'hidden_imbalance',
-          title: 'Ob die Beziehung noch aktiv gewählt wird — oder läuft weil sie läuft',
+          title: 'Ob die Beziehung noch aktiv gewählt wird — oder läuft, weil sie läuft',
           previewText:
               'Hier wird sichtbar, ob ihr beide noch bewusst investiert oder ob Gewohnheit bereits mehr trägt als echte Entscheidung füreinander.',
           premiumTargetKey: 'hidden_imbalance',
@@ -196,7 +196,7 @@ class LockedTeaserItemsGenerator {
           id: 'hidden_imbalance',
           title: 'Wer hier den emotionalen Preis bereits zahlt',
           previewText:
-              'Hier zeigt sich, wer mehr wartet, mehr interpretiert und mehr Risiko trägt während die andere Seite beweglicher bleibt.',
+              'Hier zeigt sich, wer mehr wartet, mehr interpretiert und mehr Risiko trägt, während die andere Seite beweglicher bleibt.',
           premiumTargetKey: 'hidden_imbalance',
         ),
       };
@@ -256,42 +256,42 @@ class LockedTeaserItemsGenerator {
       return switch (relationshipType) {
         RelationshipType.crush => const LockedTeaserItem(
           id: 'timing',
-          title: 'Ob dieses Verhalten ein Muster ist das die Person mit mehreren zeigt',
+          title: 'Ob dieses Verhalten ein Muster ist, das die Person auch bei anderen zeigt',
           previewText:
-              'Hier wird sichtbar, ob du auf etwas reagierst das wirklich zwischen euch entsteht — oder auf ein Verhalten das auch anderswo gleich aussehen würde.',
+              'Hier wird sichtbar, ob du auf etwas reagierst, das wirklich zwischen euch entsteht — oder auf ein Verhalten, das auch anderswo gleich aussehen würde.',
           premiumTargetKey: 'timing_outlook',
         ),
         RelationshipType.talkingStage => const LockedTeaserItem(
           id: 'timing',
           title: 'Warum der Rhythmus sich nie stabilisiert',
           previewText:
-              'Hier zeigt sich, welcher Mechanismus den Kontakt immer wieder auf ein Niveau zurückzieht das offen genug bleibt und trotzdem nie sicher wird.',
+              'Hier zeigt sich, welcher Mechanismus den Kontakt immer wieder auf ein Niveau zurückzieht, das offen genug bleibt und trotzdem nie sicher wird.',
           premiumTargetKey: 'timing_outlook',
         ),
         RelationshipType.situationship => const LockedTeaserItem(
           id: 'timing',
-          title: 'Was sich ändert wenn du aufhörst auf Initiative von der anderen Seite zu warten',
+          title: 'Was sich ändert, wenn du aufhörst, auf Initiative von der anderen Seite zu warten',
           previewText:
-              'Hier wird deutlich, ob überhaupt eigener Zug übrig bleibt sobald du den Zwischenzustand nicht mehr mitträgst.',
+              'Hier wird deutlich, ob überhaupt eigener Zug übrig bleibt, sobald du den Zwischenzustand nicht mehr mitträgst.',
           premiumTargetKey: 'timing_outlook',
         ),
         RelationshipType.breakupEx => const LockedTeaserItem(
           id: 'timing',
           title: 'Was du anders machen würdest — und ob das an der Grundkonstellation etwas ändert',
           previewText:
-              'Hier wird klarer, ob dein Rückblick auf echte Einflussstellen zeigt oder ob du Verantwortung für etwas übernimmst das strukturell gar nicht bei dir lag.',
+              'Hier wird klarer, ob dein Rückblick auf echte Einflussstellen zeigt oder ob du Verantwortung für etwas übernimmst, das strukturell gar nicht bei dir lag.',
           premiumTargetKey: 'timing_outlook',
         ),
         RelationshipType.relationship => const LockedTeaserItem(
           id: 'timing',
-          title: 'Was passiert wenn das nächste schwierige Gespräch wieder nicht geführt wird',
+          title: 'Was passiert, wenn das nächste schwierige Gespräch wieder nicht geführt wird',
           previewText:
-              'Hier zeigt sich, wie sich das Muster weiterentwickelt wenn Schweigen erneut den Platz einer Entscheidung einnimmt.',
+              'Hier zeigt sich, wie sich das Muster weiterentwickelt, wenn Schweigen erneut den Platz einer Entscheidung einnimmt.',
           premiumTargetKey: 'timing_outlook',
         ),
         _ => const LockedTeaserItem(
           id: 'timing',
-          title: 'Was passiert wenn niemand den nächsten klaren Schritt macht',
+          title: 'Was passiert, wenn niemand den nächsten klaren Schritt macht',
           previewText:
               'Hier wird sichtbar, ob die Situation dann still kippt, offen bleibt oder sich einfach im selben Muster wiederholt.',
           premiumTargetKey: 'timing_outlook',
@@ -353,35 +353,35 @@ class LockedTeaserItemsGenerator {
       return switch (relationshipType) {
         RelationshipType.crush => const LockedTeaserItem(
           id: 'guidance',
-          title: 'Was du gerade als Gegenseitigkeit schützt obwohl es Hoffnung sein könnte',
+          title: 'Was du gerade als Gegenseitigkeit schützt, obwohl es Hoffnung sein könnte',
           previewText:
               'Hier wird klar, welchen inneren Vorteil dir das Warten noch gibt — und warum genau das dich länger in dieser Schleife hält.',
           premiumTargetKey: 'guidance',
         ),
         RelationshipType.talkingStage => const LockedTeaserItem(
           id: 'guidance',
-          title: 'Was du erlaubst solange du immer wieder weitermachst',
+          title: 'Was du erlaubst, solange du immer wieder weitermachst',
           previewText:
               'Hier zeigt sich, welche Botschaft dein Durchhalten sendet — auch dann, wenn du sie nie offen so sagen würdest.',
           premiumTargetKey: 'guidance',
         ),
         RelationshipType.situationship => const LockedTeaserItem(
           id: 'guidance',
-          title: 'Was du über diese Nähe glaubst obwohl sie nie geklärt wurde',
+          title: 'Was du über diese Nähe glaubst, obwohl sie nie geklärt wurde',
           previewText:
-              'Hier wird die Fehlinterpretation sichtbar die dich in dieser Nähe hält obwohl ihre Richtung weiter offen bleibt.',
+              'Hier wird die Fehlinterpretation sichtbar, die dich in dieser Nähe hält, obwohl ihre Richtung weiter offen bleibt.',
           premiumTargetKey: 'guidance',
         ),
         RelationshipType.breakupEx => const LockedTeaserItem(
           id: 'guidance',
-          title: 'Was du noch verarbeitest obwohl du es für Liebe hältst',
+          title: 'Was du noch verarbeitest, obwohl du es für Liebe hältst',
           previewText:
               'Hier wird klarer, welcher Teil aus Schmerz, Unterbrechung oder offenem Ende kommt — nicht aus der Person selbst.',
           premiumTargetKey: 'guidance',
         ),
         RelationshipType.relationship => const LockedTeaserItem(
           id: 'guidance',
-          title: 'Was ihr mit Schweigen schützt obwohl es euch weiter voneinander entfernt',
+          title: 'Was ihr mit Schweigen schützt, obwohl es euch weiter voneinander entfernt',
           previewText:
               'Hier wird deutlich, welche Illusion von Stabilität gerade bewahrt wird und was euch das bereits kostet.',
           premiumTargetKey: 'guidance',
@@ -390,7 +390,7 @@ class LockedTeaserItemsGenerator {
           id: 'guidance',
           title: 'Was du hier mit Potenzial verwechselst',
           previewText:
-              'Hier wird sichtbar, welche Deutung dich noch festhält obwohl das Muster selbst längst deutlicher ist als die Hoffnung darauf.',
+              'Hier wird sichtbar, welche Deutung dich noch festhält, obwohl das Muster selbst längst deutlicher ist als die Hoffnung darauf.',
           premiumTargetKey: 'guidance',
         ),
       };

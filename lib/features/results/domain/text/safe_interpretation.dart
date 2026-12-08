@@ -12,8 +12,8 @@ String softenStatement(String input, AppLanguage language) {
             'Sie will keine Beziehung',
             'Ihr Verhalten spricht eher gegen verbindliches Interesse',
           )
-          .replaceAll('Er will', 'Sein Verhalten spricht eher fuer')
-          .replaceAll('Sie will', 'Ihr Verhalten spricht eher fuer');
+          .replaceAll('Er will', 'Sein Verhalten spricht eher für')
+          .replaceAll('Sie will', 'Ihr Verhalten spricht eher für');
     case AppLanguage.en:
       return input
           .replaceAll(

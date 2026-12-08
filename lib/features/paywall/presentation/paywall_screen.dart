@@ -124,7 +124,9 @@ class _PaywallScreenState extends ConsumerState<PaywallScreen> {
       for (final offer in offers) ...[
         PaywallOfferCard(
           title: offer.title,
-          priceLabel: offer.priceLabel,
+          priceLabel: offer.kind == PaywallOfferKind.subscription
+              ? '${offer.priceLabel} / ${isDe ? 'Monat' : 'month'}'
+              : offer.priceLabel,
           subtitle: offer.subtitle,
           selected: offer.id == selectedOfferId,
           isRecommended: offer.isHighlighted,
@@ -283,7 +285,7 @@ class _PaywallHeroSection extends StatelessWidget {
       children: [
         Text(
           isDe
-              ? 'Du weißt was du fühlst.\nJetzt versteh warum.'
+              ? 'Du weißt, was du fühlst.\nJetzt versteh, warum.'
               : 'You know what you feel.\nNow understand why.',
           style: Theme.of(context).textTheme.headlineMedium?.copyWith(
             color: AppColors.textPrimary,
@@ -420,7 +422,7 @@ class _BlurredPreviewCard extends StatelessWidget {
             const SizedBox(height: 10),
             Text(
               isDe
-                  ? 'Schalte frei um den vollständigen Einblick zu lesen.'
+                  ? 'Schalte frei, um den vollständigen Einblick zu lesen.'
                   : 'Unlock to read the full insight.',
               style: Theme.of(context).textTheme.bodySmall?.copyWith(
                 color: AppColors.primaryAccent,

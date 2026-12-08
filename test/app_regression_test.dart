@@ -499,7 +499,7 @@ void main() {
         locale: _localeDe,
         draft: _sampleDraftWithCoreDynamic(),
       );
-      expect(find.textContaining('Du weißt was du fühlst'), findsOneWidget);
+      expect(find.textContaining('Du weißt, was du fühlst'), findsOneWidget);
     });
 
     testWidgets('shows person names on paywall when draft has input', (tester) async {

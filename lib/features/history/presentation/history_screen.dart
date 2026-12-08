@@ -200,22 +200,16 @@ class _ScanRow extends ConsumerWidget {
           children: [
             Row(
               children: [
-                Text(
-                  date,
-                  style: Theme.of(context).textTheme.labelMedium?.copyWith(
-                    color: AppColors.textMuted,
+                Expanded(
+                  child: Text(
+                    date,
+                    overflow: TextOverflow.ellipsis,
+                    style: Theme.of(context).textTheme.labelMedium?.copyWith(
+                      color: AppColors.textMuted,
+                    ),
                   ),
                 ),
-                const SizedBox(width: 8),
-                Text(
-                  isDe
-                      ? 'Anziehung $attraction · Reibung $friction'
-                      : 'Attraction $attraction · Friction $friction',
-                  style: Theme.of(context).textTheme.labelMedium?.copyWith(
-                    color: AppColors.textSecondary,
-                  ),
-                ),
-                const Spacer(),
+                const SizedBox(width: 12),
                 Text(
                   isUnlocked
                       ? (isDe ? 'Freigeschaltet' : 'Unlocked')
@@ -234,6 +228,15 @@ class _ScanRow extends ConsumerWidget {
               maxLines: 2,
               overflow: TextOverflow.ellipsis,
               style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                color: AppColors.textSecondary,
+              ),
+            ),
+            const SizedBox(height: 4),
+            Text(
+              isDe
+                  ? 'Anziehung $attraction · Reibung $friction'
+                  : 'Attraction $attraction · Friction $friction',
+              style: Theme.of(context).textTheme.labelMedium?.copyWith(
                 color: AppColors.textSecondary,
               ),
             ),
